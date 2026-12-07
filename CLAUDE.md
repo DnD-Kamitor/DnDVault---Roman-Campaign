@@ -1,9 +1,15 @@
 # CLAUDE.md — The Shadow of Mars Campaign Workbook
 
+## Third-party material (rule since 2026-12-07)
+
+This repo is PUBLIC. Never commit publisher PDFs (e.g. Lex Arcana), Patreon/Dice Grimorium maps, MapTool `.cmpgn` saves or
+artist-watermarked images. They were removed from the repo and its history on 2026-12-07. Local copies stay in the working tree
+(gitignored) and in `~/Nextcloud/Github/_derden-materiaal/Roman-Campaign/`. Report: `K-Libary/Projects/opschonen-roman-campaign-2026-12-07.md`.
+
 ## ALWAYS COMMIT AND PUSH (non-negotiable)
 
-After EVERY change to any file in this repo (docs, tokens, maps, scripts, MapTool .cmpgn saves, token
-folders), immediately `git add` it, commit, and `git push`, then confirm with
+After EVERY change to any file in this repo (docs, tokens, own maps, scripts, token
+folders; NOT MapTool .cmpgn saves, third-party maps or publisher PDFs: those are gitignored, see below), immediately `git add` it, commit, and `git push`, then confirm with
 `git status --short` (must be empty apart from the dnd5e-art submodule) and
 `git ls-remote origin refs/heads/main` == `git rev-parse HEAD`. The GM switches machines; anything not
 pushed is missing at the table. Never end a turn with uncommitted or unpushed work, and never wait to be asked.
@@ -87,7 +93,7 @@ Maptool/            ← MapTool VTT standalone install (see Milestone 67)
   setup.sh          ← Run once to extract, configure, and download addons
   maptool.sh        ← Launch MapTool (data stays in Maptool/data/)
   tokentool.sh      ← Launch TokenTool
-  campaigns/5e/     ← Campaign .cmpgn files
+  campaigns/5e/     ← Campaign .cmpgn files (LOCAL ONLY, gitignored: they embed third-party maps; synced via Nextcloud)
   addons/           ← .rptok library tokens and .mtlib add-ons
   macros/           ← MTScript macro source files (.mts)
   tokens/npcs/      ← NPC token portrait HTML previews

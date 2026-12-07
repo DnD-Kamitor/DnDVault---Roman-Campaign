@@ -27,3 +27,12 @@ Maptool/maps/Public/
 .swarm/
 ruvector.db
 
+# Third-party material (removed from the public repo and its history 2026-12-07).
+# Local copies live in ~/Nextcloud/Github/_derden-materiaal/Roman-Campaign/ and in the working tree.
+Lex_Arcana_Quickstarter_Set_English_Version_1.2.pdf
+# MapTool saves embed Dice Grimorium maps and token packs: keep local, never commit.
+Maptool/campaigns/5e/*.cmpgn
+# Watermarked map images (Patreon: DiceGrimorium, AtaraxianBear)
+Maptool/maps/1w07p4rqqmr51.jpg
+Maptool/maps/Germanic Camp-45x50-grid.jpg
+Maptool/maps/campaign/**/*Public.jpg
