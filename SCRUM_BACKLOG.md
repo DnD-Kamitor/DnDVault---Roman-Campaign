@@ -964,3 +964,26 @@ and `chapter03_print.html` were never brought current. Found and fixed:
 
 
 
+## Epic 16: MapTool begrijpen en testbaar maken (Milestone 96)
+
+**Waarom:** Eerdere sessies misten kaart- en MapTool-fouten (kapotte asset-records, ontbrekende tokenplaatjes, schaal 40/60 px tegen 100 px raster, verwarring over de nieuwste save). Doel: Claude leest een `.cmpgn` zoals MapTool het doet en test voordat het "werkt" zegt.
+**Status: DONE** (2026-12-10), met één open punt (16.4).
+
+### Story 16.1 — `cmpgn_inspect.py` (alleen lezen)
+- **Test:** `tests/test_cmpgn_tools.py` (synthetische campagne in code: GM-laag, Lib-token met macro, XStream-verwijzing, ontbrekend en kapot asset). 11/11 groen.
+- **Demo/bewijs:** `15nov.cmpgn --check` geeft exit 1: 2 MISSING (5 Zombies + Janus op BloodOmenss). MapTool's eigen log meldt bij het laden precies dezelfde twee MD5's. `3nov.cmpgn --check` geeft exit 0. md5 van het origineel is ongewijzigd.
+
+### Story 16.2 — `cmpgn_diff.py`
+- **Test:** pytest (verplaatst, GM naar Token, toegevoegd/verwijderd, macro weg, kaart hernoemd).
+- **Demo/bewijs:** 15nov → 3nov: +2 assets, de 2 ontbrekende plaatjes opgelost, iets meer VBL op Tombe en Fort Vindula, geen tokens verplaatst. 3nov is dus de nieuwste save.
+
+### Story 16.3 — `cmpgn_render.py` (kaart zien zonder MapTool)
+- **Test:** pytest (afmetingen en raster van de fixture).
+- **Demo/bewijs:** render van BloodOmenss uit 3nov: kaart, Zombies/Janus op rij 9-13, VBL op de muren, MBL-band over de gang op rij 16-17. De Blood Cult-kaart ligt op 28,76×42,70 vakjes in plaats van 29×43.
+
+### Story 16.4 — `mt_screenshot.sh` (echte app in sandbox)
+- **Test:** gedraaid op een kopie van 15nov in /tmp. MapTool laadt via `--file`; het venster heet "[campaign]-Fort Vindula"; de log toont de 2 ontbrekende assets. Prefs, autosave en origineel zijn onaangetast; het proces is weg en de sandbox verwijderd.
+- **OPEN:** de vensterinhoud bleef wit of doorzichtig op de schermafbeelding. Waarschijnlijke oorzaak: NVIDIA userspace 620.85 is vandaag geïnstalleerd, maar kernelmodule 620.70 draait nog, en kernel 7.3.8 wacht op een herstart. `/opt/maptool/bin/MapTool` crasht nu ook (SIGSEGV in setenv). Na een herstart opnieuw testen.
+
+### Story 16.5 — `gm_tools/MAPTOOL-HANDBOEK.md`
+- Formaat, lagen, pixel-vakje-regel met echte voorbeelden, macro's/Lib-tokens, startopties, testprotocol, eerdere fouten. Bronnen: wiki.rptools.info + MapTool-broncode 1.18.8.

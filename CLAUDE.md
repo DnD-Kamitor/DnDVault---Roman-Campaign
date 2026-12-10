@@ -6,6 +6,13 @@ This repo is PUBLIC. Never commit publisher PDFs (e.g. Lex Arcana), Patreon/Dice
 artist-watermarked images. They were removed from the repo and its history on 2026-12-07. Local copies stay in the working tree
 (gitignored) and in `~/Nextcloud/Github/_derden-materiaal/Roman-Campaign/`. Report: `K-Libary/Projects/opschonen-roman-campaign-2026-12-07.md`.
 
+## MapTool: read the handbook, test before claiming (since 2026-12-10)
+
+Before touching maps, tokens or `.cmpgn` files read `gm_tools/MAPTOOL-HANDBOEK.md`. Never say
+something "works in MapTool" without: `scripts/maptool/cmpgn_inspect.py --check`, `cmpgn_diff.py`
+(old vs new save) and a look at `cmpgn_render.py` output (or `mt_screenshot.sh`). Renders and
+screenshots of third-party maps stay in /tmp.
+
 ## ALWAYS COMMIT AND PUSH (non-negotiable)
 
 After EVERY change to any file in this repo (docs, tokens, own maps, scripts, token
