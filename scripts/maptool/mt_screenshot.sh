@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Visual test: open a COPY of a MapTool campaign in a sandbox, take a screenshot, close MapTool.
+# EXPERIMENTAL visual test: open a COPY of a MapTool campaign in a sandbox, screenshot it, close MapTool.
+# Exit 0 only if the window title names the campaign's start map AND the window actually painted.
 #
 #   bash scripts/maptool/mt_screenshot.sh Maptool/campaigns/5e/3nov.cmpgn /tmp/shot.png [wait_seconds]
 #
@@ -45,6 +46,11 @@ if pgrep -a -x java | grep -q "net.rptools.maptool.client" || pgrep -x MapTool >
   exit 2
 fi
 
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CURZONE="$(python3 "$HERE/cmpgn_inspect.py" "$SRC" --json \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin)["current_zone"] or "")')"
+echo "campaign should open on map: $CURZONE"
+
 SB="$(mktemp -d /tmp/mt-sandbox.XXXXXX)"
 mkdir -p "$SB/home/.java/.userPrefs/MapTool/prefs"
 # fresh prefs: no update-check dialog (AppPreferences "skipAutoUpdate")
@@ -65,6 +71,8 @@ export DISPLAY="${DISPLAY:-:0}"
 export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
 
 echo "sandbox: $SB"
+# reference grab BEFORE MapTool starts: used below to detect a window that never painted
+spectacle -b -n -f -o "$SB/before.png" >/dev/null 2>&1 || true
 "$JAVA" "${JOPTS[@]}" ${EXTRA_JOPTS:-} -Duser.home="$SB/home" -DMAPTOOL_DATADIR=.maptool-rptools \
   -cp "$CP" net.rptools.maptool.client.LaunchInstructions $VERSION_ARG --file "$SB/campaign.cmpgn" \
   >"$SB/stdout.log" 2>&1 &
@@ -95,31 +103,45 @@ for w in $(xdotool search --pid "$PID" 2>/dev/null); do
 done
 # 4. errors MapTool logged while loading
 grep -E "ERROR|not found|Referenced asset" "$LOG" | tail -10 | sed 's/^/log: /' || true
-# 5. screenshot of the MapTool window
+# 5. the main window title must name the map the campaign opens on
 WID="$(xdotool search --name "^MapTool" 2>/dev/null | head -1 || true)"
-if [ -n "$WID" ]; then
-  xdotool windowactivate --sync "$WID" 2>/dev/null || true
-  # a resize forces Swing to lay out and repaint; on XWayland the first frame can stay white
-  xdotool windowsize "$WID" "${WIN_W:-1600}" "${WIN_H:-1000}" 2>/dev/null || true
-fi
+TITLE="$(xdotool getwindowname "$WID" 2>/dev/null || true)"
+case "$TITLE" in
+  *"-$CURZONE") echo "title OK: $TITLE" ;;
+  *) echo "FAIL: main window title '$TITLE' does not end in map '$CURZONE'"; exit 1 ;;
+esac
+# 6. screenshot of the MapTool window
+xdotool windowactivate --sync "$WID" 2>/dev/null || true
+# a resize forces Swing to lay out and repaint
+xdotool windowsize "$WID" "${WIN_W:-1600}" "${WIN_H:-1000}" 2>/dev/null || true
 sleep "${SETTLE:-5}"
-# Capture the full screen and crop to the MapTool window. (Spectacle's active-window mode
-# returns a transparent buffer for XWayland windows; full-screen mode does show them.)
+# Full screen, cropped to the window. (Spectacle's active-window mode returns a transparent
+# buffer for XWayland windows.) The same crop of the BEFORE grab tells us if MapTool painted:
+# if the window area hardly changed, we are looking at the desktop behind an empty window.
 spectacle -b -n -f -o "$SB/full.png" >/dev/null 2>&1
 GEOM="$(xdotool getwindowgeometry --shell "$WID" 2>/dev/null || true)"
-python3 - "$SB/full.png" "$OUT" "$GEOM" <<'PY'
+python3 - "$SB/before.png" "$SB/full.png" "$OUT" "$GEOM" <<'PY' || { rm -f "$OUT"; exit 1; }
 import sys
-from PIL import Image
-full, out, geom = sys.argv[1], sys.argv[2], dict(l.split("=", 1) for l in sys.argv[3].split() if "=" in l)
-im = Image.open(full).convert("RGB")
+from PIL import Image, ImageChops, ImageStat
+before, full, out, geom = sys.argv[1], sys.argv[2], sys.argv[3], dict(
+    l.split("=", 1) for l in sys.argv[4].split() if "=" in l)
+after = Image.open(full).convert("RGB")
+box = (0, 0, after.width, after.height)
 if geom:
     x, y, w, h = (int(geom[k]) for k in ("X", "Y", "WIDTH", "HEIGHT"))
-    im = im.crop((max(x, 0), max(y, 0), min(x + w, im.width), min(y + h, im.height)))
-im.save(out)
-inner = im.crop((im.width // 5, im.height // 5, 4 * im.width // 5, 4 * im.height // 5)).convert("L")
-colours = len(inner.getcolors(1 << 20) or [])
-print(f"window crop {im.size}, distinct grey levels in centre: {colours}"
-      + ("  <-- looks EMPTY" if colours < 8 else ""))
+    box = (max(x, 0), max(y, 0), min(x + w, after.width), min(y + h, after.height))
+win = after.crop(box)
+try:
+    ref = Image.open(before).convert("RGB").crop(box)
+    change = sum(ImageStat.Stat(ImageChops.difference(win, ref)).mean) / 3
+except (OSError, ValueError):
+    change = None
+print(f"window crop {win.size}, mean change vs before launch: {change}")
+if change is not None and change < 25:
+    print("FAIL: window area barely changed: MapTool did not paint (screenshot deleted)")
+    sys.exit(1)
+win.save(out)
 PY
-[ -s "$OUT" ] && echo "screenshot: $OUT" || { echo "FAIL: no screenshot"; exit 1; }
+[ -s "$OUT" ] && echo "screenshot: $OUT (now LOOK at it: map visible, tokens in rooms, grid on squares)" \
+  || { echo "FAIL: no screenshot"; exit 1; }
 [ "$(md5sum < "$SRC")" = "$SRC_MD5" ] && echo "original campaign unchanged: OK"

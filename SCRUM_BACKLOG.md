@@ -967,7 +967,7 @@ and `chapter03_print.html` were never brought current. Found and fixed:
 ## Epic 16: MapTool begrijpen en testbaar maken (Milestone 96)
 
 **Waarom:** Eerdere sessies misten kaart- en MapTool-fouten (kapotte asset-records, ontbrekende tokenplaatjes, schaal 40/60 px tegen 100 px raster, verwarring over de nieuwste save). Doel: Claude leest een `.cmpgn` zoals MapTool het doet en test voordat het "werkt" zegt.
-**Status: DONE** (2026-12-10), met één open punt (16.4).
+**Status: DONE** (2026-12-10). Los open punt: de MapTool-launcher crasht (zie 16.4).
 
 ### Story 16.1 — `cmpgn_inspect.py` (alleen lezen)
 - **Test:** `tests/test_cmpgn_tools.py` (synthetische campagne in code: GM-laag, Lib-token met macro, XStream-verwijzing, ontbrekend en kapot asset). 11/11 groen.
@@ -979,11 +979,14 @@ and `chapter03_print.html` were never brought current. Found and fixed:
 
 ### Story 16.3 — `cmpgn_render.py` (kaart zien zonder MapTool)
 - **Test:** pytest (afmetingen en raster van de fixture).
-- **Demo/bewijs:** render van BloodOmenss uit 3nov: kaart, Zombies/Janus op rij 9-13, VBL op de muren, MBL-band over de gang op rij 16-17. De Blood Cult-kaart ligt op 28,76×42,70 vakjes in plaats van 29×43.
+- **Test:** pytest met een rechthoek als VBL: binnen gevuld, buiten niet. MBL bestaat uit XStream-verwijzingen naar de VBL-randen.
+- **Demo/bewijs:** render van BloodOmenss uit 3nov: de kaart, Zombies/Janus op rij 9-13, VBL op de muren. Een eerdere "MBL-band over de gang" was een leesfout: verwijzingen werden niet opgelost (232 van de 710 randen). Die fout is hersteld, en nu hebben alle scanlijnen een even aantal randen. Het Blood Cult-plaatje is 4060×6020 px (29×43 vakjes van 140 px) en ligt op 2876×4270 px vanaf (291,288). Het getekende raster wijkt daardoor tot ongeveer 0,3 vakje af.
 
 ### Story 16.4 — `mt_screenshot.sh` (echte app in sandbox)
-- **Test:** gedraaid op een kopie van 15nov in /tmp. MapTool laadt via `--file`; het venster heet "[campaign]-Fort Vindula"; de log toont de 2 ontbrekende assets. Prefs, autosave en origineel zijn onaangetast; het proces is weg en de sandbox verwijderd.
-- **OPEN:** de vensterinhoud bleef wit of doorzichtig op de schermafbeelding. Waarschijnlijke oorzaak: NVIDIA userspace 620.85 is vandaag geïnstalleerd, maar kernelmodule 620.70 draait nog, en kernel 7.3.8 wacht op een herstart. `/opt/maptool/bin/MapTool` crasht nu ook (SIGSEGV in setenv). Na een herstart opnieuw testen.
+- **Test:** het script slaagt alleen als (a) de log "Loading initial campaign" toont, (b) de venstertitel eindigt op de startkaart uit `cmpgn_inspect`, en (c) het venstergebied echt veranderd is ten opzichte van een opname van vóór de start. Zonder (c) is het venster leeg.
+- **Demo/bewijs:** gedraaid op kopieën van 15nov en 3nov. De titel is "...[campaign]-Fort Vindula". Op de schermafbeelding staat de Fort Vindula-kaart met de kaartafbeeldingen, het Campaign-paneel en de chat "Lib:... - Loaded". De MapTool-log van 15nov meldt dezelfde 2 ontbrekende assets. Prefs, autosave en origineel bleven ongewijzigd (md5). Het proces is daarna weg en de sandbox verwijderd.
+- **Lessen:** de eerste runs gaven een wit of doorzichtig venster. Spectacle `-a` geeft bij XWayland een leeg beeld, en daarom zit check (c) er nu in. Java 25 werkt niet (Swing NoSuchMethodError), dus Temurin 21 is via dnf geïnstalleerd.
+- **OPEN (los van dit epic):** `/opt/maptool/bin/MapTool` crasht met SIGSEGV in `setenv` voordat de JVM start, ook met een lege omgeving en onder systemd-run. Chris: start MapTool via het menu. Crasht het, herstart dan de laptop (de kernel- en NVIDIA-update wacht nog) en probeer opnieuw.
 
 ### Story 16.5 — `gm_tools/MAPTOOL-HANDBOEK.md`
 - Formaat, lagen, pixel-vakje-regel met echte voorbeelden, macro's/Lib-tokens, startopties, testprotocol, eerdere fouten. Bronnen: wiki.rptools.info + MapTool-broncode 1.18.8.

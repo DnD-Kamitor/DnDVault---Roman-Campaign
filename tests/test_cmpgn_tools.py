@@ -75,9 +75,12 @@ def build(path, tokens=None, zone_name="Test Map"):
 <initiativeList><tokens><net.rptools.maptool.model.InitiativeList_-TokenInitiative><id><baGUID>TOK1</baGUID></id>
 </net.rptools.maptool.model.InitiativeList_-TokenInitiative></tokens></initiativeList>
 <hasFog>true</hasFog>
-<topology><curves><sun.awt.geom.Order0><direction>1</direction><x>10.0</x><y>20.0</y></sun.awt.geom.Order0>
-<sun.awt.geom.Order1><direction>1</direction><x0>10.0</x0><y0>20.0</y0><x1>260.0</x1><y1>120.0</y1></sun.awt.geom.Order1>
-</curves></topology><hillVbl/><pitVbl/><coverVbl/><topologyTerrain/>
+<topology><curves><sun.awt.geom.Order0><direction>1</direction><x>60.0</x><y>70.0</y></sun.awt.geom.Order0>
+<sun.awt.geom.Order1><direction>1</direction><x0>60.0</x0><y0>70.0</y0><x1>60.0</x1><y1>170.0</y1></sun.awt.geom.Order1>
+<sun.awt.geom.Order1><direction>-1</direction><x0>160.0</x0><y0>70.0</y0><x1>160.0</x1><y1>170.0</y1></sun.awt.geom.Order1>
+</curves></topology><hillVbl/><pitVbl/><coverVbl/>
+<topologyTerrain><curves><sun.awt.geom.Order1 reference="../../../topology/curves/sun.awt.geom.Order1"/>
+<sun.awt.geom.Order1 reference="../../../topology/curves/sun.awt.geom.Order1[2]"/></curves></topologyTerrain>
 <backgroundPaint class="net.rptools.maptool.model.drawing.DrawableColorPaint"><color>-1</color></backgroundPaint>
 <name>{zone_name}</name><isVisible>true</isVisible><visionType>OFF</visionType><lightingStyle>OVERTOP</lightingStyle>
 </net.rptools.maptool.model.Zone></entry></m></default></java.util.Collections_-SynchronizedMap></zones>
@@ -164,9 +167,11 @@ def test_missing_and_broken_assets(camp):
 
 def test_vbl_detected_with_cell_bbox(camp):
     z = Campaign(camp).report()["zones"][0]
-    assert z["vbl"]["topology"]["present"] and z["vbl"]["topology"]["curves"] == 2
-    assert z["vbl"]["topology"]["bbox_cells"] == [0, 0, 5, 2]
-    assert z["vbl"]["topologyTerrain"]["present"] is False
+    assert z["vbl"]["topology"]["present"] and z["vbl"]["topology"]["curves"] == 3
+    assert z["vbl"]["topology"]["bbox_cells"] == [1, 1, 3, 3]
+    # MBL made of XStream references to the VBL edges must resolve to the same box
+    assert z["vbl"]["topologyTerrain"]["curves"] == 2
+    assert z["vbl"]["topologyTerrain"]["bbox_cells"] == [1, 1, 3, 3]
 
 
 def test_inspect_is_read_only_and_check_flag(camp):
@@ -217,3 +222,7 @@ def test_render_draws_map_and_grid(camp, tmp_path):
     # background image is 1000x500 MapTool px = 20x10 cells -> 200x100 output px at 10 px/cell
     assert abs(im.width - 201) <= 1 and abs(im.height - 101) <= 1
     assert "grid 50px offset (10,20)" in res.stdout
+    # VBL rectangle x 60..160, y 70..170 is filled inside and not outside (0.2 output px per MapTool px)
+    px = im.convert("RGB").load()
+    inside, outside = px[(115 - 10) * 0.2, (125 - 20) * 0.2], px[(400 - 10) * 0.2, (300 - 20) * 0.2]
+    assert inside != outside and inside[2] > outside[2]

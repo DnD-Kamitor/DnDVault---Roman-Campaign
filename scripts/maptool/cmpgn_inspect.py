@@ -12,6 +12,7 @@ The file is never modified.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -91,6 +92,9 @@ def print_text(r, only_map=None, max_tokens=None):
     print(f"\nLib tokens ({len(r['lib_tokens'])}):")
     for lt in r["lib_tokens"]:
         print(f"  {lt['name']} on {lt['zone']!r}: {len(lt['macros'])} macros")
+        if lt["macros"]:
+            names = [re.sub(r"<[^>]+>", "", m).strip() or "(no label)" for m in lt["macros"]]
+            print("     " + ", ".join(names))
 
 
 def main():

@@ -27,7 +27,7 @@ Image.MAX_IMAGE_PIXELS = None
 LAYER_ORDER = {"BACKGROUND": 0, "OBJECT": 1, "GM": 2, "TOKEN": 3}
 
 
-def curve_segments(area_el):
+def curve_segments(area_el, xs=None):
     """Edges of a serialized java.awt.geom.Area. Area stores only y-monotone edges
     (sun.awt.geom.Order1/2/3; curves approximated by their chords); horizontal edges are
     implicit, so the shape must be filled by scanline, not drawn as lines."""
@@ -35,7 +35,9 @@ def curve_segments(area_el):
     if area_el is None or area_el.find("curves") is None:
         return segs
     for c in area_el.find("curves"):
-        if c.tag.endswith("Order0"):
+        if xs is not None:
+            c = xs.deref(c)
+        if c is None or c.tag.endswith("Order0"):
             continue
         v = {f.tag: float(f.text) for f in c if f.text and re.match(r"^c?[xy]\d+$", f.tag)}
         if "x0" in v and "x1" in v:
@@ -140,7 +142,7 @@ def main():
         row += 1
     # VBL / MBL: even-odd scanline fill of the Area edges, as a translucent overlay
     for field, colour in (("topologyTerrain", (255, 0, 255, 90)), ("topology", (0, 255, 255, 110))):
-        edges = [(P(x0, y0), P(x1, y1)) for x0, y0, x1, y1 in curve_segments(zel.find(field))]
+        edges = [(P(x0, y0), P(x1, y1)) for x0, y0, x1, y1 in curve_segments(zel.find(field), camp.xs)]
         if not edges:
             continue
         over = Image.new("RGBA", (W, H), (0, 0, 0, 0))

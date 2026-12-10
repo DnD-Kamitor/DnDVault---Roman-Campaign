@@ -52,8 +52,10 @@ Bronnen: [PersistenceUtil.java](https://github.com/RPTools/maptool/blob/1.18.8/s
 - Schaal breedte en hoogte **gelijk**. Voorbeeld uit 3nov: `vault_s1_overview` op *Tombe* is 30,0 vakjes
   breed (goed) maar 62,17 hoog in plaats van 62,5. Onderaan schuift het getekende raster dus een derde
   vakje weg.
-- Voorbeeld *BloodOmenss*: de Blood Cult-kaart heeft 29×43 getekende vakjes, maar ligt er als
-  28,76×42,70 MapTool-vakjes. Onderaan zit het verschil op ongeveer 0,3 vakje.
+- Voorbeeld *BloodOmenss*: het Blood Cult-plaatje is 4060×6020 px, dus 29×43 getekende vakjes van
+  140 px zonder rand. In MapTool is het 2876×4270 px groot. Eén getekend vakje is dan 99,2 px, maar
+  het MapTool-vakje is 100 px. Het plaatje begint ook niet op een rasterlijn: het staat op (291, 288).
+  Onderaan wijkt het getekende raster daardoor ongeveer 0,3 vakje af.
 - Tokengrootte komt uit de "footprint": Medium = 1 vakje, Large = 2×2, Huge = 3×3.
 
 ## 3. Tokens, macro's en bibliotheken
@@ -83,6 +85,19 @@ Bronnen: [PersistenceUtil.java](https://github.com/RPTools/maptool/blob/1.18.8/s
   App" staat nog alleen als tekst in de vertaalbestanden. Testen van buitenaf kan dus alleen door het
   bestand te lezen of door de echte app te starten.
 
+### Overige onderdelen van een campagne (kort)
+
+- **Initiatief**: per kaart een `initiativeList` met token-ID's. `cmpgn_inspect` toont de namen.
+  Bron: [InitiativeList.java](https://github.com/RPTools/maptool/blob/1.18.8/src/main/java/net/rptools/maptool/model/InitiativeList.java).
+- **Campagne-eigenschappen** gelden voor de hele campagne: token-eigenschappen per type (`tokenTypeMap`,
+  bij ons "Basic"), states, bars, zichttypes, lichtbronnen en tabellen.
+  Bron: [CampaignProperties.java](https://github.com/RPTools/maptool/blob/1.18.8/src/main/java/net/rptools/maptool/model/CampaignProperties.java).
+- **Tekeningen en labels**: `drawables` per laag en `labels` per kaart. Die tellen alleen mee in de inspectie.
+- **Fog of War**: `hasFog` per kaart plus de onthulde gebieden (`exposedArea`). Tokens met zicht
+  (`hasSight`) onthullen bij het spelen.
+  Bron: [ExposedAreaMetaData.java](https://github.com/RPTools/maptool/blob/1.18.8/src/main/java/net/rptools/maptool/model/ExposedAreaMetaData.java).
+- Niet onderzocht: forum.rptools.net. De antwoorden hier komen uit de broncode en de wiki.
+
 ## 5. Kaarten en tokens toevoegen (zo doen we het)
 
 1. Eigen kaart: SVG in `Maptool/maps/<naam>.html`, raster volgens CLAUDE.md (40/60 px, één grid-patroon),
@@ -109,8 +124,9 @@ python3 scripts/maptool/cmpgn_diff.py OUD.cmpgn NIEUW.cmpgn
 
 # 3. KIJKEN: render de kaart zonder MapTool (raster geel, VBL cyaan, MBL paars, GM-laag rood)
 python3 scripts/maptool/cmpgn_render.py Maptool/campaigns/5e/3nov.cmpgn --map BloodOmenss --out /tmp/blood.png
-#    en/of in de echte app (sandbox, raakt Chris' profiel niet):
-bash scripts/maptool/mt_screenshot.sh Maptool/campaigns/5e/3nov.cmpgn /tmp/mt.png 60
+#    en in de echte app (sandbox: raakt Chris' profiel, prefs en autosave niet; MapTool moet dicht zijn).
+#    Exit 0 alleen als de venstertitel de startkaart noemt EN het venster echt getekend is.
+bash scripts/maptool/mt_screenshot.sh Maptool/campaigns/5e/3nov.cmpgn /tmp/mt.png 45
 ```
 
 Klaar is pas klaar als:
@@ -119,6 +135,15 @@ Klaar is pas klaar als:
 - je de render (of screenshot) zelf hebt bekeken: kaart zichtbaar, tokens in het goede vakje,
   het raster valt op de getekende vakjes;
 - en Chris het in MapTool kan openen. Lukt de echte app niet, zeg dat dan eerlijk.
+
+Daarna **zelf naar de PNG kijken**. Een exit 0 betekent alleen dat er iets getekend is.
+Werkt het script niet (geen Java 21, een ander scherm), test dan met de hand:
+
+1. Start MapTool via het KDE-menu en kies File > Open Campaign > `3nov.cmpgn`.
+2. In de titel staat "Fort Vindula", en in de chat staan de regels "Lib:... - Loaded".
+3. Kies de kaart *BloodOmenss* (Select Map). Zombies en Janus hebben een plaatje en geen rood kruis.
+4. De tokens staan in de getekende kamers en de rasterlijnen vallen op de getekende vakjes.
+5. Sluit zonder opslaan, of sla op onder een **nieuwe** naam.
 
 Tests van de tools zelf: `python3 -m pytest tests/test_cmpgn_tools.py`.
 
@@ -133,4 +158,6 @@ Tests van de tools zelf: `python3 -m pytest tests/test_cmpgn_tools.py`.
 | Schaal | 40/60 px-SVG op een 100 px-raster, of breedte en hoogte niet gelijk geschaald | Regel in §2, render bekijken |
 | Verkeerde paden | Kaart- of tokennamen in `chapterNN_maptool.qmd` klopten niet (Milestone 81/82) | Namen uit `cmpgn_inspect` overnemen |
 | Library-tab | De RPTools Library-tab in 1.18 doet niets | File > Add Resource to Library > Local Directory |
+| Launcher crasht | 10 dec: `/opt/maptool/bin/MapTool` crasht direct met SIGSEGV in `setenv` (ook met een lege omgeving). `Maptool/maptool.sh` geeft "Permission denied". Oorzaak nog onbekend | Eerst via het KDE-menu proberen, anders herstarten. Noodroute: Java 21 met de jars, zie `mt_screenshot.sh` |
+| VBL/MBL verkeerd gelezen | MBL deelt randen met VBL via XStream-verwijzingen. Zonder die op te lossen leek er MBL over een gang te liggen, en dat klopte niet | `cmpgn_lib` lost verwijzingen op, met een test |
 | Data-map standalone | `Maptool/app/.../MapTool.cfg` wijst naar `/home/chris/Documents/NextCloud/...`, en die map bestaat niet | De rpm-versie gebruiken (`~/.maptool-rptools`), of `setup.sh` opnieuw draaien |

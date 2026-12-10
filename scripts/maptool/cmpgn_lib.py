@@ -105,12 +105,16 @@ def _guid(xs, el):
     return g.text.strip() if g is not None and g.text else None
 
 
-def area_info(el):
-    """Summarise a serialized java.awt.geom.Area (curves of sun.awt.geom.OrderN)."""
+def area_info(el, xs=None):
+    """Summarise a serialized java.awt.geom.Area (curves of sun.awt.geom.OrderN).
+    Curves can be XStream references to identical curves elsewhere (MBL often shares VBL edges)."""
     if el is None:
         return {"present": False, "curves": 0}
     curves = el.find("curves")
     items = list(curves) if curves is not None else []
+    if xs is not None:
+        items = [xs.deref(c) for c in items]
+        items = [c for c in items if c is not None]
     xs, ys = [], []
     for c in items:
         for f in c:
@@ -285,7 +289,7 @@ class Campaign:
             if mb is not None:
                 macros.append(xs.text(mb, "label", "") or "")
         info["macros"] = macros
-        info["vbl"] = any(area_info(tk.find(f))["present"] for f in ("vbl", "hillVbl", "pitVbl", "coverVbl", "mbl"))
+        info["vbl"] = any(area_info(tk.find(f), xs)["present"] for f in ("vbl", "hillVbl", "pitVbl", "coverVbl", "mbl"))
         info["has_sight"] = _bool(xs.text(tk, "hasSight", "false"))
         info["lights"] = len(tk.findall("lightSourceList/*"))
         return info
@@ -313,7 +317,7 @@ class Campaign:
         layers = {}
         for t in tokens:
             layers[t["layer"]] = layers.get(t["layer"], 0) + 1
-        vbl = {k: area_info(z.find(k)) for k in VBL_FIELDS}
+        vbl = {k: area_info(z.find(k), xs) for k in VBL_FIELDS}
         for k, v in vbl.items():
             if grid["size"] and "bbox_px" in v:
                 x0, y0, x1, y1 = v["bbox_px"]
