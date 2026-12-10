@@ -239,11 +239,23 @@ ended there. **Next session starts on waking in the grove:** read the "On waking
 `gm_tools/s6_grove_visions.html` (five gifts), then the South Grove (Thusnelda, the stones) and the Entrance
 (bone bridge, Bone Nagas) are still ahead. Full record: "Session 6" below.
 
-**NEXT PREP TASK (GM request, 2026-11-15):** plan the final dungeon and the ritual together. Step one is a
+**NEXT PREP TASK (GM request, 2026-11-15; status 2026-12-10: room walkthrough drafted as a PROPOSAL in `gm_tools/s7_blood_omens_rooms_PROPOSAL.md`, to be agreed with the GM):** plan the final dungeon and the ritual together. Step one is a
 room-by-room walkthrough of the Blood Omens map (Dice Grimorium "Blood Cult Dungeon", the final map) with the
 GM, so every room's contents, purpose and connections are agreed before any scene notes are rewritten. Only
 then fit the Session 6 rest and the Session 7 finale (dungeon rooms, Vercingetorix, Janus, the ritual and the
 Choice) onto those rooms, using the grove visions as the ritual's clues.
+
+**GM DECISIONS (Chris, 2026-12-10), for Session 7 on Sunday 13 Dec 2026:**
+- **Session 7 is the LAST session.** The campaign ends that evening; there is no Session 8.
+- **The party has already decided to DESTROY the spear.** The Choice (destroy / Rome / Mars) is no longer a three-way
+  decision at the table. The finale is about HOW they destroy it (the Unmaking Ritual, using the grove visions as clues;
+  Thusnelda's false unmaking vs the true way; Vercingetorix finally able to die; Janus) and WHAT IT COSTS (the guardian's
+  seat). One epilogue path (destroyed), varied by how well the ritual goes (clean / costly / near-failure).
+- **The Bone Naga combat at the entrance is skipped** (bone bridge becomes a short narrated/skill beat).
+- **Rule: if a combat doesn't add to the story, we don't do it.** Cut it, or replace it with a short narrated beat or
+  skill moment.
+- Prep for this: `gm_tools/s7_finale_plan.md` (evening timeline, cuts, ritual, endings, MapTool checklist) and
+  `gm_tools/s7_blood_omens_rooms_PROPOSAL.md` (room walkthrough, PROPOSAL awaiting GM approval).
 
 **FIXED GEOGRAPHY around the village (table canon; never reinterpret):**
 - **NORTH = the Sacred Grove.** Belatucadrus shrine, the grove-light wisps (speak in riddles), and the old
