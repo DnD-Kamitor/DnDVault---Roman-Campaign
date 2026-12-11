@@ -199,7 +199,7 @@ overtuigd, dus hij gaat niet mee naar beneden.
 
 - Eén ontsnapronde. Ieder gooit DC 13 Athletics of Acrobatics; wie Thusnelda sleept DC 15.
 - Mislukt = één Slam, **3d8+6** (gemiddeld 19), maar je komt er toch uit. Gooi die met de hand (de knop `Slam` rolt er
-  twee).
+  één).
 - **Niemand sterft hier.** Op 0 HP word je naar buiten gesleept, stabiel op 1 HP.
 - De golems komen niet verder dan 30 ft buiten de ring. Stone Golem: AC 17, HP 178 (doet er niet toe).
 - Buiten de ring, trillend: *"...Thank you."*
@@ -506,7 +506,7 @@ stapt: DC 15 Wis of bang en terug. Gelukt: je mag F inkijken, maar elke beurt in
 > *"Child of my house. You came the long way." Then, to all of you, both voices a breath apart: "A door closes from one
 > side. Who will stand on the far side?"*
 
-**MapTool:** token **Janus** (staat in de inham). Klik **niet** `Voice: Threshold of Janus`: die tekst is oud. Lees
+**MapTool:** token **Janus** (staat in de inham). De knop `Voice: Threshold of Janus` toont sinds 12 dec precies deze tekst. Lees
 de vraag hierboven.
 
 **Gevolg:** een eerlijk antwoord (een naam, of "we don't know yet, but someone will") = de deur gaat open en Julia Jana
@@ -744,7 +744,7 @@ Elke regel: **(check met GM)**. Mijn keuze staat al in deel B verwerkt.
 | C2 | **Golem Slow:** DC 17 **Wis** (cheat card ch4) of DC 17 **Con** (macro). | Wis | Komt uit het statblok op de cheat card. Met de ontsnapregel speelt Slow bijna nooit. |
 | C3 | **Shadow Demon:** +4, 2d6+2 (oude macro) of +5, 2d6+3 (statblok, nu ook in de macro). | +5, 2d6+3 | Statblok wint; de rest van de macro's volgt het statblok. Speelt alleen als Summon toch gebruikt wordt (C6). |
 | C4 | **Dretch:** de opdracht noemde "Yochlol + 2 Dretch"; plan en MapTool-audit zeggen "niet nodig". | Geen Dretch | Log 11 dec: de kerker is leeg, geen gevechten buiten J en F. |
-| C5 | **Yochlol:** plan = verschijnt altijd in ritueelronde 2 (68+40 HP, Slam 1d6+2 + **6d6** gif). Audit = alleen als de groep er bewust langs liep, 40 HP, 1 Slam 1d6+2 + **3d6** gif. De MapTool-knop rolt nog 6d6. | Audit: alleen bij bewust erlangs, 40 HP, 3d6. Bij schrappen om tijd: niets. | Schrappen om tijd mag de spelers niet straffen. Rol de 3d6 gif met de hand. |
+| C5 | **Yochlol:** plan = verschijnt altijd in ritueelronde 2 (68+40 HP, Slam 1d6+2 + **6d6** gif). Audit = alleen als de groep er bewust langs liep, 40 HP, 1 Slam 1d6+2 + **3d6** gif. De MapTool-knop rolt sinds 12 dec 3d6 (nieuwe knop `Slam (finale: 1x, 3d6)`). | Audit: alleen bij bewust erlangs, 40 HP, 3d6. Bij schrappen om tijd: niets. | Schrappen om tijd mag de spelers niet straffen. Rol de 3d6 gif met de hand. |
 | C6 | **Summon the Fallen:** plan = max 1; macro en build hebben een verborgen Shadow Demon in F; knop `Mars phase 1` zegt "Summon max 1". Audit §2.7 = vanavond niet. Sabotage K = "geen Summon". | Niet gebruiken. Knop negeren. Sabotage K is alleen sfeer. | De yochlol-regel vervangt Summon. Minder bijhouden in het drukste deel van de avond. |
 | C7 | **Tanit of Tanis.** Het PC-token heet nu "Tanit bint Abdmelqart"; in MapTool bestaan nog `Lib:Tanis`, `Lib:Tanit` en "Tanis" in eigenschappen. Fragment T-1 eindigt op *"Accurate, Tanis."* De godin heet ook Tanit. | De PC heet **Tanit**. "Tanis" in T-1 laten staan: het is het koosnaampje van haar moeder. Zeg bij de godin altijd "de godin Tanit". | Spelerbestand `players/Tanit.json` zegt Tanit. De Lib-namen zijn alleen een MapTool-detail; niet aan tafel noemen. |
 | C8 | **Myling:** token AC 12 / HP 22 / CR 1, of eindwaarden AC 11 / HP 13 / CR 1/2. | AC 11, HP 13 | De build zette de eindwaarden. Na de Rite of Rest speelt hij niet meer. |
