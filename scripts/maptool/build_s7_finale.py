@@ -310,6 +310,8 @@ def write_cmpgn(src, dst, content):
                 zout.writestr(item, content.encode("utf-8"))
             elif item.filename in extra_files:
                 continue
+            elif "libraries/libraries.json" in extra_files and item.filename.startswith("libraries/assets/"):
+                continue   # library replaced: drop the old add-on zip
             else:
                 zout.writestr(item, zin.read(item.filename))
         added = 0
@@ -755,15 +757,26 @@ def zone_names(s):
 
 def lore_mtlib():
     import io, json
-    lib = {"name": "Lore", "version": "0.1.0", "namespace": LORE_NS,
-           "description": "Lore popups (Notes, GM-released tier 2, portrait; optional audio once a URL is set)",
+    lib = {"name": "Lore", "version": "0.2.0", "namespace": LORE_NS,
+           "description": "S7: lore popups, heartbeat overlay, GM ritual panel, portal (own work; add-on layout after "
+                          "Tdue21/MapTool-Notebook, MIT, and icarean/Time_tracker, CC0)",
            "shortDescription": "Lore", "allowsUriAccess": True, "authors": ["GM"], "license": "private"}
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for name, data in (("library.json", json.dumps(lib, indent=1)),
-                           ("mts_properties.json", json.dumps({"properties": []})),
-                           ("library/mtscript/public/lore.mts", LORE_MTS),
-                           ("library/mtscript/public/listen.mts", LISTEN_MTS)):
+        sys.path.insert(0, str(HERE))
+        import s7_ritual as R
+        files = [("library.json", json.dumps(lib, indent=1)),
+                 ("mts_properties.json", json.dumps({"properties": []})),
+                 ("library/mtscript/public/lore.mts", LORE_MTS),
+                 ("library/mtscript/public/listen.mts", LISTEN_MTS),
+                 # step 8: heartbeat overlay, GM ritual panel, portal/look (s7_ritual.py)
+                 ("events.json", json.dumps({"events": [{"name": "onInit", "mts": "onInit"}], "legacyEvents": []}, indent=1)),
+                 ("library/mtscript/onInit.mts", R.ONINIT_MTS),
+                 ("library/mtscript/public/hb.mts", R.HB_MTS),
+                 ("library/mtscript/public/look.mts", R.LOOK_MTS),
+                 ("library/mtscript/public/ritual.mts", R.ritual_mts()),
+                 ("library/mtscript/public/ract.mts", R.ract_mts())]
+        for name, data in files:
             zi = zipfile.ZipInfo(name, (2026, 12, 11, 0, 0, 0))   # fixed date: same bytes every build
             z.writestr(zi, data)
     return lib, buf.getvalue()
@@ -838,13 +851,290 @@ def step7_lore_owner(s, work, log):
     return s
 
 
-STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner}
+def _transparent_png():
+    from PIL import Image
+    import io
+    b = io.BytesIO()
+    Image.new("RGBA", (64, 64), (0, 0, 0, 0)).save(b, "PNG")
+    return b.getvalue()
+
+
+def _extras():
+    """{object code: (clip, english text)} from the *Extra (clip ...)* lines in s7_kamers_ontwerp.md."""
+    doc = (BASE / "gm_tools/s7_kamers_ontwerp.md").read_text(encoding="utf-8")
+    out = {}
+    for m in re.finditer(r"^- \*\*([A-Z]\d) [^*]+\*\*.*?(?=^- \*\*|^\*\*Statisch|^## |\Z)", doc, re.S | re.M):
+        e = re.search(r"\*Extra \(clip `([^`]+)`[^\n]*?\):\*\s*\"(.+?)\"\s*$", m.group(0), re.M)
+        if e:
+            out[m.group(1)] = (e.group(1), e.group(2))
+    return out
+
+
+GM_PANEL_BTN = ("<net.rptools.maptool.model.MacroButtonProperties><macroUUID>{uuid}</macroUUID><saveLocation>GmPanel</saveLocation>"
+                "<index>{idx}</index><colorKey>maroon</colorKey><hotKey>None</hotKey><command>{cmd}</command><label>{label}</label>"
+                "<group>S7</group><sortby></sortby><autoExecute>true</autoExecute><includeLabel>false</includeLabel>"
+                "<applyToTokens>false</applyToTokens><fontColorKey>white</fontColorKey><fontSize>1.00em</fontSize><minWidth></minWidth>"
+                "<maxWidth/><allowPlayerEdits>false</allowPlayerEdits><toolTip/><displayHotKey>true</displayHotKey><commonMacro>false</commonMacro>"
+                "<compareGroup>true</compareGroup><compareSortPrefix>true</compareSortPrefix><compareCommand>true</compareCommand>"
+                "<compareIncludeLabel>true</compareIncludeLabel><compareAutoExecute>true</compareAutoExecute>"
+                "<compareApplyToSelectedTokens>true</compareApplyToSelectedTokens></net.rptools.maptool.model.MacroButtonProperties>\n      ")
+
+
+def step8_atmosphere(s, work, log):
+    """Prior-art top 10 (gm_tools/s7_maptool_prior_art.md): 1 heartbeat overlay, 2 red light from F,
+    3 portal, 4 GM ritual panel, 7 initiative Hide NPCs, 8 halos, 9 lore tier 2, 10 room view.
+    5 (night) is an optional switch in the panel, OFF by default; 6 (sound) is skipped."""
+    import hashlib, json
+    sys.path.insert(0, str(HERE))
+    import s7_ritual as R
+    # add-on library with the new macros (same namespace as the lore popups)
+    lib, data = lore_mtlib()
+    md5 = hashlib.md5(data).hexdigest()
+    extra_files["libraries/libraries.json"] = json.dumps({"libraries": [{"details": lib, "md5Hash": md5}]}, indent=1).encode()
+    extra_files[f"libraries/assets/{md5}"] = data
+    log.append(f"add-on {LORE_NS} 0.2.0: + onInit, hb (overlay), ritual + ract (GM panel), look; md5 {md5}")
+    # 2. light group S7: three red auras
+    if "<string>S7</string>\n          <linked-hash-map>" not in s:
+        i = s.index("</lightSourcesMap>")
+        i = s.rindex("\n", 0, i) + 1
+        s = s[:i] + "        " + R.light_sources_xml(guid) + "\n" + s[i:]
+        log.append("light group 'S7': S7 Red 1/2/3 (red auras 10/25/45 ft)")
+    z = Zone(s, "BloodOmenss")
+    if "<name>S7 Red Glow</name>" not in z.x:
+        e = plain_token("S7 Red Glow", _transparent_png(), "s7_red_glow", 1600, 2400, "OBJECT", True,
+                        "", "Carries the red light of the heartbeat (S7 Ritual panel). Invisible image; do not delete.", size=100)
+        append_tokens(z, [e])
+        log.append("token 'S7 Red Glow' (Object layer, transparent) on the altar in F")
+    # 8. halos in existing buttons, new halo buttons
+    halo = {"Lock chain": '[h: setHalo("#D4A017")]', "Unlock chain": '[h: setHalo("None")]',
+            "Mars phase 3": '[h: setHalo("#CC0000")]', "Mars phase 1": '[h: setHalo("None")]', "Mars phase 2": '[h: setHalo("None")]'}
+    stats = {}
+    for st, en, nm, ind in reversed(tokens_in(z.x)):
+        t0 = z.x[st:en]
+        t = t0
+        for pre, h in halo.items():
+            # a slash command must stay the first text of the macro, so the halo goes at the end
+            t = set_command(t, _starts(pre), lambda lab, cmd, h=h: cmd if h in cmd else cmd + h, stats, "halo")
+        if nm == "Vercingetorix, Bound" and "Halo: bound" not in t:
+            t = add_macro(t, "Halo: bound (grey)", '[h: setHalo("#8A8A8A")][h: broadcast("Vercingetorix: grey halo.", "gm")]', "S7", color="gray")
+            t = add_macro(t, "Halo: clear", '[h: setHalo("None")]', "S7", color="gray")
+            stats["halo buttons"] = stats.get("halo buttons", 0) + 2
+        if nm == "Aderloper" and "Halo: near" not in t:
+            t = add_macro(t, "Halo: near the box (red)", '[h: setHalo("#AA2222")][h: broadcast("Aderloper: red halo.", "gm")]', "S7", color="red")
+            t = add_macro(t, "Halo: burned (clear)", '[h: setHalo("None")]', "S7", color="gray")
+            stats["halo buttons"] = stats.get("halo buttons", 0) + 2
+        if nm == "S7 Tension" and "S7 Ritual panel" not in t:
+            t = add_macro(t, "S7 Ritual panel", '[h, macro("ritual@lib:' + LORE_NS + '"): ""]', "Ritual", color="black")
+        if t != t0:
+            z.x = z.x[:st] + t + z.x[en:]
+    log.append(f"halos: {stats}")
+    # 9. lore tier 2: the English 'Extra' text from s7_kamers_ontwerp.md, released by the GM per object
+    ex = _extras()
+    n9 = 0
+    for st, en, nm, ind in reversed(tokens_in(z.x)):
+        if not nm.startswith("S7_Obj_"):
+            continue
+        code = nm.split("_")[2]
+        if code not in ex:
+            continue
+        t = z.x[st:en]
+        if "&lt;!--tier2--&gt;" in t:
+            continue
+        clip, text = ex[code]
+        tag = xml_esc("<!--tier2-->" + text + "<!--/tier2--><!--audio:" + clip + ".wav-->")
+        t = re.sub(r"(<gmNotes>)(.*?)(</gmNotes>)", lambda m: m.group(1) + m.group(2) + "\n" + tag + m.group(3), t, count=1, flags=re.S)
+        t = add_macro(t, "Lore: tier 2 on/off", '[h: x = 1 - getState("Lore2")][h: setState("Lore2", x)]'
+                      '[h: broadcast("<b>" + getName() + "</b>: lore tier 2 " + if(x, "released (players see the extra text in the popup)", "hidden") + ".", "gm")]',
+                      "Lore", color="teal")
+        z.x = z.x[:st] + t + z.x[en:]
+        n9 += 1
+    log.append(f"lore tier 2 text + 'Lore: tier 2 on/off' button on {n9} objects (codes {sorted(ex)})")
+    s = z.put(s)
+    # 7. initiative: Hide NPCs on every map
+    n7 = s.count("<hideNPC>false</hideNPC>")
+    s = s.replace("<hideNPC>false</hideNPC>", "<hideNPC>true</hideNPC>")
+    log.append(f"initiative 'Hide NPCs' on: {n7} maps")
+    # 4. GM panel button
+    if "S7 Ritual panel</label>" not in s.split("<gmMacroButtonProperties>")[1].split("</gmMacroButtonProperties>")[0]:
+        b = GM_PANEL_BTN.format(uuid=_uuid.uuid4(), idx=900, label="S7 Ritual panel",
+                                cmd=xml_esc('[h, macro("ritual@lib:' + LORE_NS + '"): ""]'))
+        i = s.index("</gmMacroButtonProperties>")
+        i = s.rindex("\n", 0, i) + 1
+        s = s[:i] + "      " + b + s[i:]
+        log.append("GM panel button 'S7 Ritual panel'")
+    return s
+
+
+STATUS_STATES = {"Alive": (60, 170, 60), "Missing": (230, 140, 20)}
+
+
+def _state_xml(name, rgb, order):
+    """A campaign state like Lore2 (coloured dot), but players see it (showOthers)."""
+    x = LORE2_STATE.replace("<string>Lore2</string>", f"<string>{name}</string>").replace("<name>Lore2</name>", f"<name>{name}</name>")
+    x = x.replace("<order>52</order>", f"<order>{order}</order>").replace("<group>S7</group>", "<group>Status</group>")
+    x = x.replace("<showOwner>false</showOwner>", "<showOwner>true</showOwner>").replace("<showOthers>false</showOthers>", "<showOthers>true</showOthers>")
+    x = re.sub(r"<red>\d+</red>", f"<red>{rgb[0]}</red>", x)
+    x = re.sub(r"<green>\d+</green>", f"<green>{rgb[1]}</green>", x)
+    x = re.sub(r"<blue>\d+</blue>", f"<blue>{rgb[2]}</blue>", x)
+    return x.replace("<corner>SOUTH_EAST</corner>", "<corner>NORTH_EAST</corner>")
+
+
+def _asset(data, ext, label):
+    import hashlib
+    md5 = hashlib.md5(data).hexdigest()
+    new_assets[md5] = ((f"<net.rptools.maptool.model.Asset>\n  <id>\n    <id>{md5}</id>\n  </id>\n"
+                        f"  <name>{xml_esc(label)}</name>\n  <extension>{ext}</extension>\n"
+                        f"  <type>IMAGE</type>\n</net.rptools.maptool.model.Asset>\n"), ext, data)
+    return md5
+
+
+def _rptok_images(path):
+    """(image bytes, ext, portrait bytes or None) from an .rptok (zip with content.xml + assets/<md5>.<ext>)."""
+    with zipfile.ZipFile(path) as z:
+        c = z.read("content.xml").decode("utf-8", "ignore")
+        names = z.namelist()
+
+        def get(md5):
+            f = next((n for n in names if n.startswith(f"assets/{md5}.")), None)
+            return (z.read(f), f.rsplit(".", 1)[1]) if f else (None, None)
+        img = re.search(r"<imageAssetMap>.*?<id>([0-9a-f]{32})</id>", c, re.S)
+        por = re.search(r"<portraitImage>\s*<id>([0-9a-f]{32})</id>", c)
+        data, ext = get(img.group(1)) if img else (None, None)
+        pdata = get(por.group(1))[0] if por else None
+        return data, ext, pdata
+
+
+def rich_token(name, md5, w, h, layer, visible, notes, gm_notes, portrait=None, handout=None, states=(), ttype="NPC"):
+    """Like plain_token, plus width/height, Portrait, Handout and states (all built-in token fields)."""
+    st = "".join(f"<entry><string>{k}</string><boolean>true</boolean></entry>" for k in states)
+    xml = (f"<net.rptools.maptool.model.Token><id reference=\"../../net.rptools.maptool.model.GUID\"/>"
+           f"<beingImpersonated>false</beingImpersonated><exposedAreaGUID><baGUID>{guid()}</baGUID></exposedAreaGUID>"
+           f"<imageAssetMap><entry><null/><net.rptools.lib.MD5Key><id>{md5}</id></net.rptools.lib.MD5Key></entry></imageAssetMap>"
+           f"<x>{{X}}</x><y>{{Y}}</y><z>0</z><anchorX>0</anchorX><anchorY>0</anchorY><sizeScale>1.0</sizeScale>"
+           f"<lastX>0</lastX><lastY>0</lastY><snapToScale>false</snapToScale><width>{w}</width><height>{h}</height>"
+           f"<isoWidth>{w}</isoWidth><isoHeight>{h}</isoHeight><scaleX>1.0</scaleX><scaleY>1.0</scaleY><sizeMap/>"
+           f"<snapToGrid>false</snapToGrid><isVisible>{'true' if visible else 'false'}</isVisible>"
+           f"<visibleOnlyToOwner>false</visibleOnlyToOwner><vblColorSensitivity>-1</vblColorSensitivity>"
+           f"<alwaysVisibleTolerance>2</alwaysVisibleTolerance><isAlwaysVisible>false</isAlwaysVisible>"
+           f"<name>{xml_esc(name)}</name><ownerList/><ownerType>0</ownerType><tokenShape>TOP_DOWN</tokenShape>"
+           f"<tokenType>{ttype}</tokenType><layer>{layer}</layer><propertyType>Basic</propertyType>"
+           f"<tokenOpacity>1.0</tokenOpacity><isFlippedX>false</isFlippedX><isFlippedY>false</isFlippedY>"
+           f"<isFlippedIso>false</isFlippedIso>"
+           + (f"<charsheetImage><id>{handout}</id></charsheetImage>" if handout else "")
+           + (f"<portraitImage><id>{portrait}</id></portraitImage>" if portrait else "")
+           + f"<uniqueLightSources class=\"linked-hash-map\"/><lightSourceList/>"
+           f"<hasSight>false</hasSight><notes>{xml_esc(notes)}</notes><gmNotes>{xml_esc(gm_notes)}</gmNotes>"
+           f"<gmNotesType>text/plain</gmNotesType><propertyMapCI><store/></propertyMapCI>"
+           + (f"<state>{st}</state>" if st else "<state/>")
+           + f"<macroPropertiesMap/><speechMap/></net.rptools.maptool.model.Token>")
+    xml = xml.replace("><", ">\n  <")
+    return (f"<entry><net.rptools.maptool.model.GUID><baGUID>{guid()}</baGUID></net.rptools.maptool.model.GUID>"
+            f"{xml}</entry>")
+
+
+def _label(text, x, y, size=28):
+    return (f"<entry><net.rptools.maptool.model.GUID><baGUID>{guid()}</baGUID></net.rptools.maptool.model.GUID>"
+            f"<net.rptools.maptool.model.Label><id reference=\"../../net.rptools.maptool.model.GUID\"/>"
+            f"<label>{xml_esc(text)}</label><x>{x}</x><y>{y}</y><showBackground>true</showBackground>"
+            f"<showBorder>true</showBorder><borderArc>10</borderArc><borderColor>-16777216</borderColor><borderWidth>2</borderWidth>"
+            f"<foregroundColor>-16777216</foregroundColor><backgroundColor>-1323064</backgroundColor><fontSize>{size}</fontSize>"
+            f"</net.rptools.maptool.model.Label></entry>")
+
+
+def step9_handouts(s, work, log):
+    """Map 'Handouts': every handout the players received and every NPC they met (s7_handouts_people.json),
+    rows per session, built-in Handout/Portrait/Notes and status states. Old handout images go to the GM layer."""
+    import json
+    spec = json.loads((HERE / "s7_handouts_people.json").read_text(encoding="utf-8"))
+    # status states
+    for i, (nm, rgb) in enumerate(STATUS_STATES.items()):
+        if f"<string>{nm}</string>\n          <net.rptools.maptool.client.ui.token.ColorDotTokenOverlay>" not in s:
+            k = s.index("</tokenStates>")
+            k = s.rindex("\n", 0, k) + 1
+            s = s[:k] + _state_xml(nm, rgb, 60 + i) + s[k:]
+            log.append(f"campaign state '{nm}' (players see it)")
+    z = Zone(s, "Handouts")
+    if "S7 Handouts</label>" in z.x:
+        log.append("Handouts map already built: skipped")
+        return z.put(s)
+    # old handout images: keep, but GM layer and hidden
+    n_old = 0
+    for st, en, nm, ind in reversed(tokens_in(z.x)):
+        t = z.x[st:en]
+        t2 = re.sub(r"(\n" + ind + r"<layer>)\w+(</layer>)", r"\1GM\2", t, count=1)
+        t2 = re.sub(r"(\n" + ind + r"<isVisible>)\w+(</isVisible>)", r"\1false\2", t2, count=1)
+        if t2 != t:
+            z.x = z.x[:st] + t2 + z.x[en:]
+            n_old += 1
+    log.append(f"old handout tokens to GM layer, hidden: {n_old}")
+    ROW, X0, PX0 = 420, 300, 4600       # px per session row; handouts from x=300, people from x=4600
+    entries, labels = [], [_label("S7 Handouts", X0, 60, 40), _label("People we met", PX0, 60, 40)]
+    sess_y = {s_: 200 + (s_ - 1) * ROW for s_ in range(1, 7)}
+    for s_, y in sess_y.items():
+        labels.append(_label(f"Session {s_}", 40, y + 150))
+    col = {}
+    gm_row_y = 200 + 6 * ROW + 120
+    labels.append(_label("GM only: not given yet, or private (show by hand)", 40, gm_row_y - 40, 22))
+    gx = X0
+    n_h = n_hidden = 0
+    for h in spec["handouts"]:
+        private = h["notes_en"].startswith("Private")
+        if h.get("image"):
+            data = (BASE / h["image"]).read_bytes()
+            md5 = _asset(data, h["image"].rsplit(".", 1)[1].lower(), h["id"])
+        else:
+            md5 = _asset(marker_png("DOC", (60, 45, 30, 255), (230, 210, 170, 255)), "png", h["id"])
+        title = h.get("title") or h["id"]
+        notes = h["notes_en"]
+        gm = ("Gegeven aan tafel" if h["given"] else "Nog niet gegeven") + f" ({h.get('evidence', '')})."
+        if private:
+            gm += " PRIVE: alleen voor de genoemde speler. Toon het hem/haar met rechtsklik > Show Handout, of zet het token zichtbaar."
+        if h["given"] and not private:
+            s_ = h["session"] or 1
+            x = X0 + col.get(s_, 0) * 230
+            col[s_] = col.get(s_, 0) + 1
+            entries.append(rich_token(title, md5, 200, 280, "TOKEN", True, notes, gm, portrait=md5, handout=md5)
+                           .replace("{X}", str(x)).replace("{Y}", str(sess_y[s_])))
+            n_h += 1
+        else:
+            entries.append(rich_token(title, md5, 150, 210, "GM", False, notes, gm, portrait=md5, handout=md5)
+                           .replace("{X}", str(gx)).replace("{Y}", str(gm_row_y)))
+            gx += 170
+            n_hidden += 1
+    pcol = {}
+    n_p = 0
+    for p in spec["people"]:
+        img = por = None
+        if p.get("rptok"):
+            data, ext, pdata = _rptok_images(BASE / p["rptok"])
+            if data:
+                img = _asset(data, ext, p["name"])
+                por = _asset(pdata, "png", p["name"] + " portrait") if pdata else img
+        if not img:
+            initials = "".join(w[0] for w in re.sub(r"\(.*?\)", "", p["name"]).split()[:2]).upper()
+            img = por = _asset(marker_png(initials, (40, 40, 60, 255), (220, 200, 150, 255)), "png", p["name"])
+        s_ = p["session_met"] or 1
+        x = PX0 + pcol.get(s_, 0) * 170
+        pcol[s_] = pcol.get(s_, 0) + 1
+        state = {"alive": "Alive", "dead": "Dead", "missing": "Missing"}[p["status"]]
+        entries.append(rich_token(p["name"], img, 140, 140, "TOKEN", True, p["notes_en"],
+                                  p.get("gm_notes_nl", "") + f" | Bron: {p.get('evidence', '')}", portrait=por, states=(state,))
+                       .replace("{X}", str(x)).replace("{Y}", str(sess_y[s_] + 60)))
+        n_p += 1
+    append_tokens(z, entries)
+    z.x = z.x.replace('<labels class="linked-hash-map"/>', '<labels class="linked-hash-map">' + "".join(labels) + "</labels>", 1)
+    s = z.put(s)
+    log.append(f"Handouts map: {n_h} handouts visible (rows per session), {n_hidden} on the GM layer, {n_p} people with status state; {len(labels)} labels")
+    return s
+
+
+STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner, 8: step8_atmosphere, 9: step9_handouts}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default=os.environ.get("S7_WORK", "/tmp/s7_build"))
-    ap.add_argument("--steps", default="1,2,3,4,5,6,7")
+    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9")
     ap.add_argument("--fresh", action="store_true", help="start again from 3nov.cmpgn")
     a = ap.parse_args()
     work = Path(a.work)
