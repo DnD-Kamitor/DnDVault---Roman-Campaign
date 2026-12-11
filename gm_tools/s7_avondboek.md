@@ -694,7 +694,7 @@ is vrij. MapTool: hartslag `off`.
 | | Schoon | Duur | Bijna mislukt |
 |---|---|---|---|
 | **De zetel** | Vrij gekozen; de deur sluit zacht. Wakker, in vrede. | Vrij gekozen, maar de deur sluit hard. | Bij 6 Spanning nam de zetel wie de speer hield; anders vrijwillig, maar hij trekt. |
-| **De anderen** | Iedereen −1 corruptie. | Eén PC (wie de slag sloeg) krijgt Handout 10: The Mark of Mars. | Iedere PC DC 14 Wis of +1 corruptie die blijft. Wie de slag sloeg: Handout 10. |
+| **De anderen** | Iedereen −1 corruptie (alleen wie vanavond corruptie kreeg). | Eén PC (wie de slag sloeg) krijgt Handout 10: The Mark of Mars. | Iedere PC DC 14 Wis of +1 corruptie die blijft. Wie de slag sloeg: Handout 10. |
 | **Naar boven** | Rustig. | Groepsworp Athletics/Acrobatics DC 12; mislukt = 2d6. | Instortend: groepsworp DC 15; mislukt = 4d6, de gaven zijn op. |
 | **De wereld** | Vrede aan de grens, lang. | Eén laatste seizoen oorlog aan de Donau, dan rust. | De Marcomannische oorlog laait op; jaren. |
 

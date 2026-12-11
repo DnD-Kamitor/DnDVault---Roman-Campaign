@@ -488,7 +488,7 @@ Gebaseerd op `s7_audit_spelers.md:261-277`; hier met de persoonlijke bogen erbij
 *Wat alleen zij weet:* deze keer is ze vóór de ramp bij het kapotte ding.
 *Leidt naar:* §4, repareren, de box slopen of laten.
 
-> A cracked pawl. You see it before anyone else has even seen the winches. Your hands are already moving. Somewhere, a long time ago, there was a city, and a gate nobody fixed, and you were too small and too slow. This is not that city. Under the crack is a mark you know: hammer and tongs. Someone made this for exactly tonight, two hundred years early, and left one flaw, as if they knew who would come. "There," says the smith's voice, almost proud. "You are on time. For once, you are on time. Now choose what you mend it with."
+> A cracked pawl. You see it before anyone else has even seen the winches. Your hands are already moving. Somewhere, a long time ago, there was a city, and a gate nobody fixed, and you were too small and too slow. This is not that city. Under the crack, beside the charging bull of Caesar's legions, is a mark you know: hammer and tongs. Someone made this for exactly tonight, two hundred years early, and left one flaw, as if they knew who would come. "There," says the smith's voice, almost proud. "You are on time. For once, you are on time. Now choose what you mend it with."
 
 ### Ursula
 
