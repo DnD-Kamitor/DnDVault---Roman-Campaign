@@ -1140,13 +1140,20 @@ def step9_handouts(s, work, log):
     return s
 
 
-STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner, 8: step8_atmosphere, 9: step9_handouts}
+def step10_fixes(s, work, log):
+    """QA D2 (new player name) + audit fixes of 12 dec (see s7_fixes.py)."""
+    sys.path.insert(0, str(HERE))
+    import s7_fixes
+    return s7_fixes.step10(s, work, log, sys.modules[__name__])
+
+
+STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner, 8: step8_atmosphere, 9: step9_handouts, 10: step10_fixes}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default=os.environ.get("S7_WORK", "/tmp/s7_build"))
-    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9")
+    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9,10")
     ap.add_argument("--fresh", action="store_true", help="start again from 3nov.cmpgn")
     a = ap.parse_args()
     work = Path(a.work)
