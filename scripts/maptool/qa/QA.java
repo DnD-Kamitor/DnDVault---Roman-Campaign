@@ -130,6 +130,10 @@ public class QA {
             boolean err = txt.matches("(?is).*(error|exception|unknown|not found|cannot|invalid|undefined).*");
             log("RM " + (err ? "ERRMSG " : "ok ") + q[1] + " :: " + lb + " :: dlg=" + dl + " :: " + txt.substring(0, Math.min(220, txt.length()))); }
           log("RM done " + q[1]); } catch (Throwable t) { log("RM ERR " + t); } }).start(); break;
+      case "watch": new net.rptools.maptool.events.MapToolEventBus().getMainEventBus().register(new Object() {
+          @com.google.common.eventbus.Subscribe void a(net.rptools.maptool.model.zones.TokensAdded e) { for (Token t : e.tokens()) log("EV added " + t.getName() + " " + t.getId() + " zone=" + e.zone().getName()); }
+          @com.google.common.eventbus.Subscribe void r(net.rptools.maptool.model.zones.TokensRemoved e) { for (Token t : e.tokens()) log("EV removed " + t.getName() + " " + t.getId() + " zone=" + e.zone().getName()); } });
+        log("watching"); break;
       case "isgm": log("isgm " + MapTool.getPlayer().isGM() + " name=" + MapTool.getPlayer().getName()); break;
       default: log("unknown " + c);
     }

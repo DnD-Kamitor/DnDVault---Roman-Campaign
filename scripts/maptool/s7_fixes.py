@@ -41,7 +41,12 @@ YOCH_SLAM = ('/me lashes out of the red light![h: atk = 1d20][h: dmg0 = 1d6][h: 
              '+ (atk+6) + "</b>" + if(atk==20, " <b>NAT 20</b>", "") + " | dmg " + (dmg0+2) + " bludgeoning + " + dmg1 + " poison<br><i>Finale version: 40 HP, '
              'one Slam per round, Mars has one legendary action fewer while it lives.</i>", "gm")]')
 MARS_LAIR = ('[h: broadcast("<b>Lair (TUNING T1, init 20, phase 1-2, once per ritual)</b>: one locked winch slips loose unless a creature is within 5 ft of it. '
-             'Unlock it with its own button. Do not want T1? Just never click this.", "gm")]/me \'s chains groan; somewhere a pawl slips.')
+             'If it slips: click <b>Unlock chain</b> on that winch AND <b>Mars phase 1: chains loose</b> (AC 22, no Legendary Resistance back). '
+             'Do not want T1? Just never click this.", "gm")]/me \'s chains groan; somewhere a pawl slips.')
+MARS_PHASE1 = ('[h: setProperty("MarsFase", 1)][h: setProperty("AC", 22)][h: t2 = if(getProperty("MarsT2") == "0", 3, 4)]'
+               '[h: broadcast("<b>Mars phase 1: chains loose</b><br>AC 22. Divine Pilum x" + t2 + " (tuning T2 " + if(t2 == 4, "ON", "OFF") + "), 2 legendary actions.'
+               '<br>Legendary Resistance: 3/day at the start of the fight; a slipped pawl gives <b>none back</b> (use what is left).'
+               '<br>Summon the Fallen: NOT tonight (C6).", "gm")]')
 MARS_T2_ON = '[h: setProperty("MarsT2", 1)][h: broadcast("<b>Mars tuning T2 ON</b>: phase 1 = 4 Divine Pilums.", "gm")]'
 MARS_T2_OFF = '[h: setProperty("MarsT2", 0)][h: broadcast("<b>Mars tuning T2 OFF</b>: phase 1 = 3 Divine Pilums.", "gm")]'
 TWILIGHT = ("/me uses Channel Divinity: Twilight Sanctuary!<br>Temp HP: [e: 1d6 + 7]<br><i style='color:gray'>(30 ft sphere, 1 minute, "
@@ -133,8 +138,9 @@ def step10(s, work, log, B):
                            rep('[h: n = if(f==1, 3, if(f==2, 2, 1))]',
                                '[h: n = if(f==1, if(getProperty("MarsT2") == "0", 3, 4), if(f==2, 2, 1))]', "T2 pilum count"), "_")
                 t = relabel(t, "Divine Pilum", "Divine Pilum (phase: 4 / 2 / 1; T2)", "8 Mars pilum label")
-                t = setcmd(t, lambda l: _lab(l).startswith("Mars phase 1"),
-                           rep("Summon max 1.", "Summon the Fallen: NOT tonight (C6). Tuning: Pilum x4 (T2), lair 'pawl slips' (T1).", "9 Mars phase1 text"), "_")
+                t = setcmd(t, lambda l: _lab(l).startswith("Mars phase 1"), MARS_PHASE1, "9 Mars phase1 text")
+                t = B.put_prop(t, "MarsT2", "1")
+                bump("R9 MarsT2 = 1")
                 t = relabel(t, "Legendary: Summon the Fallen", "(NOT TONIGHT) Summon the Fallen", "10 Mars summon label")
                 for k in ("dexsave", "intsave"):
                     t = B.put_prop(t, k, "0")
@@ -154,6 +160,12 @@ def step10(s, work, log, B):
                 t = B.put_prop(t, "chasave", "0")
                 t = B.put_prop(t, "resistances", "necrotic; bludgeoning, piercing, and slashing from nonmagical weapons")
                 bump("14-15 Verc props")
+                # round 9: on the token layer and visible (fog hides him until J is seen), Large 2x2 at map [14-15, 16-17]
+                # = design kol 11-12, rij 13-14: beside the slab, on no object token
+                t = re.sub(r"<x>-?\d+</x><y>-?\d+</y>", "<x>1400</x><y>1600</y>", t, count=1)
+                t = re.sub(r"<layer>[^<]*</layer>", "<layer>TOKEN</layer>", t, count=1)
+                t = re.sub(r"<isVisible>[^<]*</isVisible>", "<isVisible>true</isVisible>", t, count=1)
+                bump("R9 Verc visible in J")
                 if VERC_SPATHA_LABEL not in t:
                     src = [(lab, cmd) for _a, _e, lab, cmd in B._macros(t) if _lab(lab).startswith("Dread Spatha")]
                     if src:
@@ -210,7 +222,7 @@ def step10(s, work, log, B):
             "5 Thusnelda intervene", "6 naga Lightning Bolt", "7 naga bite text", "T2 pilum count", "8 Mars pilum label", "9 Mars phase1 text",
             "10 Mars summon label", "11 Mars saves", "12 yochlol finale slam", "13 yochlol prof", "14-15 Verc props", "16 shadow demon dex",
             "17 Julia sanctuary", "19 Rivia field", "20 Rivia thunderwave", "21 Iris bolt", "22 Ursula Mary dmg", "23 Ursula reckless",
-            "24 PC level 7", "26 Tanit macros", "27 Mars lair + T2 switch", "28 Verc legendary spatha"]
+            "24 PC level 7", "26 Tanit macros", "27 Mars lair + T2 switch", "28 Verc legendary spatha", "R9 MarsT2 = 1", "R9 Verc visible in J"]
     missing = [k for k in need if not st.get(k)]
     if missing:
         raise SystemExit(f"step10: nothing changed for {missing}")
