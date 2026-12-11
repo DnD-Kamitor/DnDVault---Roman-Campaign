@@ -6,7 +6,7 @@
 > campagnelog (besluiten van 10 en 11 dec).
 >
 > **Oordeel per stuk:** OK (klopt) · GEFIKST (fout gevonden en verbeterd) · VRAAG (Chris beslist).
-> Alle fixes staan al in `s7_avondboek.md`, `s7_avondboek.html` en `s7_kamers_ontwerp.md` (commit `abb6dbc`).
+> Alle fixes staan al in `s7_avondboek.md`, `s7_avondboek.html` en `s7_kamers_ontwerp.md` (commits `abb6dbc` en `73cc372`, plus de nacorrectie in de laatste commit).
 > De lijst met "voor en na" staat in deel 5.
 
 ---
@@ -25,7 +25,8 @@ De drie grootste vondsten:
 2. **"F uit lopen kan niet"** botste met G, B en E, die alleen via F te bereiken zijn en juist tijdens het ritueel
    gebruikt worden. Nu: alleen terug naar het noorden (langs Janus) kan niet.
 3. **Eén Spanning-punt was niet te ontlopen.** De regel "+1 per ronde waarin stap 2 klaar is en niemand zit" gaf
-   altijd +1, want zitten mag pas de ronde ná stap 2. Nu telt het pas vanaf de ronde daarna.
+   altijd +1, want zitten mag pas de ronde ná stap 2. Een foutloze tafel stond dus al op 1, de bovengrens van Schoon:
+   de eerste misser maakte het Duur. Nu telt het pas vanaf de ronde daarna.
 
 Wat Chris nog moet beslissen staat in deel 6. Het belangrijkste: wat als niemand Vercingetorix wil doden (daar kon de
 avond doodlopen; er staat nu een voorstel in het avondboek).
@@ -213,7 +214,7 @@ Niets daarvan breekt het ritueel; het maakt het alleen sneller of veiliger. Goed
 - **"F uit lopen kan niet"** botste met G (de voorraadkamer van het ritueel), B (sabotage) en E (het ramsoog-zwaard).
   Nu: alleen terug naar het noorden, langs Janus, kan niet. G, gang C en de gang naar E mogen.
 - **Spanning +1 per ronde zonder iemand in de zetel** telde ook de ronde van stap 2 zelf, terwijl zitten dan nog niet
-  mag. Dat gaf een perfecte tafel altijd +1 (dus Duur in plaats van Schoon). Nu telt het pas de ronde daarna.
+  mag. Dat gaf een perfecte tafel altijd +1. Dat blijft Schoon, maar de hele marge was op vóór er iets misging. Nu telt het pas de ronde daarna.
 - **"Bij een pilaar 20 ft van het altaar":** op de kaart staan de pilaren direct naast het altaar (kol 12 en 15, altaar
   kol 13-14). Nu: "bij een pilaar, naast het altaar".
 - **Twee kapotte pallen:** het avondboek had Rivia's gebarsten pal (R-2), het kamerontwerp een vastgeroeste pal waar
@@ -330,7 +331,8 @@ tijdvreters: (1) een gebroken duel in J wordt een volledig gevecht tegen CR 11 (
 | F2 GM Notes | (los van R-2) | "Het is dezelfde winch als Rivia's gebarsten pal (R-2)." |
 | O12 | "Hier behandeld als dichtgemetseld." | "Opening (opdracht 11 dec: bruine balken in de paden zijn deuren, en de deuren zijn weg). Controleren in MapTool." |
 
-Het script `scripts/maptool/s7_objects.py` leest het kamerontwerp nog steeds goed (36 objecten, nagelopen).
+Het script `scripts/maptool/s7_objects.py` leest het kamerontwerp nog steeds goed: 36 objecten voor en na, dezelfde namen. Alleen de vier J4-schalen
+veranderen (Notes en GM Notes). I1 en F2 zijn geen object-tokens; die tekst gaat niet naar MapTool.
 
 ---
 
@@ -355,9 +357,10 @@ De overige open vragen staan al in `s7_OPEN_VRAGEN.md` en deel D van het avondbo
 
 ## 7. Voor de MapTool-agent
 
-1. **Object-tokens opnieuw bouwen uit het kamerontwerp:** de Notes van `S7_Obj_J4_Firebowl_E/_S/_W/_N` zijn veranderd
-   (zon per schaal), en de GM Notes van J4 en F2 (`S7_Caesar_Chain_Winch` heeft geen eigen object-regel; alleen als jullie
-   F2 als object bouwen). Daarna `cmpgn_inspect.py --check` en `cmpgn_diff.py`.
+1. **Object-tokens opnieuw bouwen uit het kamerontwerp:** precies vier tokens veranderen, elk in twee velden:
+   `S7_Obj_J4_Firebowl_E`, `_S`, `_W`, `_N`: **notes** (zon per schaal) en **gm_notes** (fakkel in plaats van olie uit G).
+   Verder niets: 36 objecten, zelfde namen (nagelopen met `parse()` op de oude en nieuwe versie). Daarna
+   `cmpgn_inspect.py --check` en `cmpgn_diff.py`.
 2. **`s7_kamers_audio.json`, id `s7_room_J`:** de tekst zegt nog "Sconces on both end walls". Gelijk trekken met het
    kamerontwerp (vier vuurschalen). Het is een live read-aloud, dus geen nieuwe clip nodig.
 3. **O12 (kol ca. 14, rij 35, B naar A):** controleren of de VBL daar open is, als de bruine balk een deur was.

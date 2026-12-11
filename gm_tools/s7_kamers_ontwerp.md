@@ -290,7 +290,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 - **J4 The four fire-bowls (Sun-Path)** (oost kol 13, rij 14; zuid kol 10, rij 15; west kol 7, rij 14; noord kol 10, rij 13)
   - *Doen:* Plan: aansteken in de loop van de zon (oost, zuid, west, noord), 1 actie per schaal. Fout = alles dooft, opnieuw.
   - *Notes (spelers, EN):* "Four iron bowls on short legs stand at the four sides of the hall, packed with old pitch and cold. Each has a small sun cut into its rim: on the east bowl the sun is half risen, on the south bowl it stands high, on the west bowl it is half set, and the north bowl shows only the line where the sun went down."
-  - *GM Notes:* Plan (Zonnepad, ongewijzigd). Het zonnetje op de rand is een vierde aanwijzing naast lied, droom en het heiligdom. In de machine: zon tegen oorlog, het enige dat de regelaar kan stilzetten. Een fakkel, tinderbox of vuurspreuk volstaat (de olie in G ligt achter F en is er pas in het ritueel). Elke schaal heeft in de Notes zijn eigen zon, zodat de volgorde uit het token zelf te halen is.
+  - *GM Notes:* Plan (Zonnepad, ongewijzigd). Het zonnetje op de rand is een vierde aanwijzing naast lied, droom en het heiligdom. In de machine: zon tegen oorlog, het enige dat de regelaar kan stilzetten. Een fakkel, tinderbox of vuurspreuk volstaat (de olie in G ligt achter F en is er pas in het ritueel). De Notes noemen per schaal welke zon erop staat, zodat de volgorde uit het token zelf te halen is.
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_J4_Firebowl_E / _S / _W / _N`
 - **J5 The warm crack** (kol 12-13, rij 14 (loopt naar het zuiden))
   - *Doen:* Hand erboven: geen worp. Hier hoor en voel je de hartslag het best.
