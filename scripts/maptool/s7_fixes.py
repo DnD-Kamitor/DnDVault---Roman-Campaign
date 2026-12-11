@@ -83,6 +83,40 @@ WINCH_GM = ("Lore F2 (s7_kamers_ontwerp.md): Caesars ingenieurs smeedden ze 'to 
             "Rivia of smith's tools: één pal zit vast door roest, olie uit G = voordeel op die winch.")
 SESSION5_TOKENS = ("Vercingetorix, Bound", "Bone Naga", "Chieftain Wraith", "Janus (Threshold Vision)")
 
+# ---------- round 14 (gm_tools/s7_ronde14_rodeteam.md section 6) ----------
+LEAK = re.compile(r"\bCR\b|\bHP\b|\bAC\b|\bDC\b|\.mp3|AUDIO|SECRET|\bGM\b|Session \d|Sessions \d|reveal only", re.I)
+PLAYER_NOTES = {
+    "Vercingetorix, Bound": "A tall man in rusted Gallic armour. He watches you, and says nothing. He is not breathing.",
+    "Chieftain Wraith 1": "A suit of good Germanic mail with nobody inside it.",
+    "Chieftain Wraith 2": "A suit of good Germanic mail with nobody inside it.",
+    "Janus (Threshold Vision)": "A face in the archway that looks both ways at once.",
+    "Glabrezu (bargain only)": "Something huge and patient, with four arms, two of them pincers. It would rather talk.",
+    "Mars": "A god in red light, starved and furious, held to his altar.",
+    "Thusnelda 1": "Thusnelda, the völva of the village. He sings to the stones.",
+    "Thusnelda (if with the party)": "Thusnelda, the völva of the village.",
+}
+# one-click reveal buttons for the GM panel (round 14 risk 1): label -> (map, tokens)
+REVEALS = [
+    ("Onthul: Thusnelda 1 (Gaard)", "Fort Vindula", ["Thusnelda 1"]),
+    ("Onthul: golems 3+4 (klok 0)", "Fort Vindula", ["Stone_Golem 3", "Stone_Golem 4"]),
+    ("Onthul: 2 naga's (brug)", "Fort Vindula", ["Bone Naga", "Bone Naga 1"]),
+    ("Onthul: hoofdmannen (K)", "BloodOmenss", ["Chieftain Wraith 1", "Chieftain Wraith 2"]),
+    ("Onthul: Thusnelda in K (kwam mee)", "BloodOmenss", ["Thusnelda (if with the party)"]),
+    ("Onthul: Janus (drempel)", "BloodOmenss", ["Janus (Threshold Vision)"]),
+    ("Onthul: Glabrezu (koopje)", "BloodOmenss", ["Glabrezu (bargain only)"]),
+    ("Onthul: Mars (verbergt Glabrezu)", "BloodOmenss", ["Mars"]),
+]
+
+
+def reveal_cmd(mp, names, hide=()):
+    c = '[h: m = "' + mp + '"][h: cur = getCurrentMapName()][h: setCurrentMap(m)][h: done = ""]'
+    c += '[h, foreach(n, "' + ",".join(names) + '"), code: {[h: id = findToken(n, m)][h, if(id != ""), code: {'
+    c += '[h: setLayer("TOKEN", id)][h: setVisible(1, id)][h: done = listAppend(done, n)]};{}]}]'
+    for h in hide:
+        c += '[h: id = findToken("' + h + '", m)][h, if(id != ""), code: {[h: setVisible(0, id)][h: setLayer("GM", id)]};{}]'
+    c += '[h: setCurrentMap(cur)][h: broadcast("<b>Onthuld</b> op " + m + ": " + if(done == "", "niets gevonden", done), "gm")]'
+    return c
+
 
 def _lab(lab):
     return _html.unescape(re.sub(r"<[^>]+>", "", lab)).strip()
@@ -120,6 +154,16 @@ def step10(s, work, log, B):
         return f
 
     thus1_macros = None
+    # round 14: Mars image = marble head of the war god (npcs/portraits/stone_golem_mars_relief.jpg, museum photo)
+    import io
+    from PIL import Image
+    im = Image.open(str(B.BASE / "npcs/portraits/stone_golem_mars_relief.jpg")).convert("RGB")
+    w, h = im.size
+    side = min(w, int(h * 0.62))
+    im = im.crop(((w - side) // 2, int(h * 0.12), (w - side) // 2 + side, int(h * 0.12) + side)).resize((400, 400))
+    buf = io.BytesIO(); im.save(buf, "PNG")
+    MARS_IMG = B._asset(buf.getvalue(), "png", "Mars (marble head)")
+    MARS_OLD = ("41fd503acd79c0c451cf8dc57baf7f52", "cef22d2e46735d3a7f17b709d30cf857")
     WINCH_CLIP, WINCH_X = B._extras()["F2"]
     for zn in B.zone_names(s):
         z = B.Zone(s, zn)
@@ -251,9 +295,40 @@ def step10(s, work, log, B):
                 t = B.add_macro(t, "Lore: tier 2 on/off", '[h: x = 1 - getState("Lore2")][h: setState("Lore2", x)]'
                                 '[h: broadcast("<b>" + getName() + "</b>: lore tier 2 " + if(x, "released (players see the extra text in the popup)", "hidden") + ".", "gm")]',
                                 "Lore", color="teal")
+            # ---- round 14: no GM information in player-visible Notes, old Thusnelda hidden, Mars image ----
+            if zn != "Handouts" and not n.startswith("Lib:") and "<tokenType>NPC</tokenType>" in t:
+                m = re.search(r"(\n" + ind + r"<notes>)(.*?)(</notes>)", t, re.S)
+                old = _html.unescape(m.group(2)) if m else ""
+                if n in PLAYER_NOTES or (old and LEAK.search(old)):
+                    new = PLAYER_NOTES.get(n, "")
+                    if old != new and m:
+                        t = t[:m.start(2)] + B.xml_esc(new) + t[m.end(2):]
+                        if old and old not in _html.unescape(t):
+                            t = notes_sub(t, "gmNotes", lambda x, o=old: x + "\n\n[Was in player Notes, moved 12 dec]\n" + o, "_")
+                        bump("R14 Notes cleaned")
+            if zn == "Fort Vindula" and n == "Thusnelda":
+                t = re.sub(r"(\n" + ind + r"<layer>)\w+(</layer>)", r"\1GM\2", t, count=1)
+                t = re.sub(r"(\n" + ind + r"<isVisible>)\w+(</isVisible>)", r"\1false\2", t, count=1)
+                bump("R14 old Thusnelda hidden")
+            if n == "Mars" and zn in ("BloodOmenss", "Handouts"):
+                for old_md5 in re.findall(r"<id>([0-9a-f]{32})</id>", t):
+                    if old_md5 in MARS_OLD:
+                        t = t.replace(old_md5, MARS_IMG)
+                bump("R14 Mars image")
             if t != t0:
                 z.x = z.x[:a] + t + z.x[e:]
         s = z.put(s)
+    # round 14: one-click reveal buttons on the GM panel (group "Onthul")
+    gp = s.split("<gmMacroButtonProperties>")[1].split("</gmMacroButtonProperties>")[0]
+    for k, (lab, mp, names) in enumerate(REVEALS):
+        if "<label>" + B.xml_esc(lab) + "</label>" in gp:
+            continue
+        cmd = reveal_cmd(mp, names, hide=("Glabrezu (bargain only)",) if names == ["Mars"] else ())
+        b = B.GM_PANEL_BTN.format(uuid=_uuid.uuid4(), idx=910 + k, label=B.xml_esc(lab), cmd=B.xml_esc(cmd)).replace("<group>S7</group>", "<group>Onthul</group>")
+        i = s.index("</gmMacroButtonProperties>")
+        i = s.rindex("\n", 0, i) + 1
+        s = s[:i] + "      " + b + s[i:]
+        bump("R14 reveal buttons")
     # 3: the old visible "Thusnelda" gets exactly Thusnelda 1's (GM-only) macros
     if thus1_macros is None:
         raise SystemExit("Thusnelda 1 not found")
@@ -272,7 +347,7 @@ def step10(s, work, log, B):
             "5 Thusnelda intervene", "6 naga Lightning Bolt", "7 naga bite text", "T2 pilum count", "8 Mars pilum label", "9 Mars phase1 text",
             "10 Mars summon label", "11 Mars saves", "12 yochlol finale slam", "13 yochlol prof", "14-15 Verc props", "16 shadow demon dex",
             "17 Julia sanctuary", "19 Rivia field", "20 Rivia thunderwave", "21 Iris bolt", "22 Ursula Mary dmg", "23 Ursula reckless",
-            "24 PC level 7", "26 Tanit macros", "27 Mars lair + T2 switch", "28 Verc legendary spatha", "R9 MarsT2 = 1", "R9 Verc visible in J", "R11 yochlol 40 HP", "R11 yochlol CR note", "R11 golem note", "R11 myling note", "R11 Mars notes", "R11 Mars gm", "R11 Session 5->7", "R11 winch lore"]
+            "24 PC level 7", "26 Tanit macros", "27 Mars lair + T2 switch", "28 Verc legendary spatha", "R9 MarsT2 = 1", "R9 Verc visible in J", "R11 yochlol 40 HP", "R11 yochlol CR note", "R11 golem note", "R11 myling note", "R11 Mars notes", "R11 Mars gm", "R11 Session 5->7", "R11 winch lore", "R14 Notes cleaned", "R14 old Thusnelda hidden", "R14 Mars image", "R14 reveal buttons"]
     missing = [k for k in need if not st.get(k)]
     if missing:
         raise SystemExit(f"step10: nothing changed for {missing}")
