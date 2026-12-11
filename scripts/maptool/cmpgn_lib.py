@@ -358,6 +358,23 @@ class Campaign:
             out.append(self.xs.text(mb, "label", "") or "")
         return out
 
+    def listed_assets(self):
+        """MD5 keys in the top-level <assetMap>. MapTool (PersistenceUtil.loadCampaign) loads ONLY these
+        from assets/: an image that is in the zip but not in assetMap shows as a red X in MapTool."""
+        listed = set()
+        am = self.root.find("assetMap")
+        if am is None:
+            return None
+        for e in am.findall("entry"):
+            kids = list(e)
+            if not kids:
+                continue
+            el = self.xs.deref(kids[0])
+            t = el.findtext("id") if el is not None else None
+            if t and MD5_RE.match(t.strip()):
+                listed.add(t.strip())
+        return listed
+
     def report(self):
         zones = [self.zone_info(z) for z in self.zones()]
         cur = self.xs.deref(self.root.find("currentZoneId"))
@@ -366,6 +383,8 @@ class Campaign:
         missing = sorted(r for r in refs if r not in self.assets)
         broken = {k: v["issues"] for k, v in self.assets.items() if not v["ok"]}
         unused = sorted(k for k in self.assets if k not in refs)
+        listed = self.listed_assets()
+        not_listed = [] if listed is None else sorted(r for r in refs if r in self.assets and r not in listed)
         libs = []
         for z in zones:
             for t in z["tokens"]:
@@ -392,7 +411,8 @@ class Campaign:
             "campaign_macros": self.campaign_macros("macroButtonProperties"),
             "gm_macros": self.campaign_macros("gmMacroButtonProperties"),
             "assets": {"count": len(self.assets), "referenced": len(refs),
-                       "missing": missing, "broken": broken, "unreferenced": len(unused)},
+                       "missing": missing, "broken": broken, "unreferenced": len(unused),
+                       "not_listed": not_listed},
             "archive_extra": extra,
             "problems": self.problems,
         }

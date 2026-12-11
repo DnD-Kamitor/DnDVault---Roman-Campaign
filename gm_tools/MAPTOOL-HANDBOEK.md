@@ -13,6 +13,7 @@ Een `.cmpgn` is een zip-bestand. Erin zit:
 | `properties.xml` | Met welke MapTool-versie het is opgeslagen. |
 | `assets/<md5>` | Een klein XML-kaartje per plaatje (naam, extensie). |
 | `assets/<md5>.<ext>` | Het plaatje zelf. De naam is de MD5 van de inhoud. |
+| `<assetMap>` in `content.xml` | Lijst van alle plaatjes die MapTool bij het openen laadt. Een nieuw plaatje moet hier ook bij, anders rode X. |
 | `libraries/`, `data/` | Add-on-bibliotheken en game-data (bij ons leeg). |
 
 De miniatuur in het "Open campaign"-venster zit **niet** in de zip. MapTool zet die in
@@ -152,6 +153,7 @@ Tests van de tools zelf: `python3 -m pytest tests/test_cmpgn_tools.py`.
 | Fout | Wat er gebeurde | Nu |
 |---|---|---|
 | Kapot asset-kaartje | Eén foute `assets/<md5>` liet MapTool stoppen met plaatjes laden (commits f11c447, 5c49578) | `--check` meldt BROKEN |
+| Plaatje niet in `assetMap` | 11 dec (S7-bouw): 45 nieuwe plaatjes stonden wel in de zip (`assets/<md5>` + data), maar niet in `<assetMap>` onderaan `content.xml`. MapTool laadt alleen wat daar staat (`PersistenceUtil.loadCampaign`): rode X, log "BackgroundImageLoader.run(broken,...)". Waarschijnlijk ook de oorzaak van "images don't load" (commit 338c08f). | `--check` meldt NOT-IN-ASSETMAP; `build_s7_finale.py` zet nieuwe plaatjes er zelf in |
 | Plaatje mist | 15nov: 5 Zombies en Janus op *BloodOmenss* zonder plaatje. MapTool-log: "Referenced asset ... not found". In 3nov opgelost. | `--check` meldt MISSING met tokennaam |
 | Welke save is de nieuwste? | `15nov.cmpgn` (18:00) en `3nov.cmpgn` (15 nov 19:38!). 3nov is later en beter. `s7_blood_omens_rooms_PROPOSAL.md` noemt 15nov nog "nieuwste". | `cmpgn_diff.py` 15nov → 3nov |
 | Dubbel raster | Textuur van 40 px plus raster van 40 px in een SVG gaf twee rasters die verschoven | CLAUDE.md-regel: één grid-patroon |

@@ -165,6 +165,22 @@ def test_missing_and_broken_assets(camp):
     assert tok(r, "Legionary")["image_missing"] == []
 
 
+def test_asset_not_in_asset_map_is_flagged(tmp_path):
+    """MapTool only loads assets listed in content.xml <assetMap>; others are a red X (S7 build, 11 dec 2026)."""
+    p = build(tmp_path / "am.cmpgn")
+    with zipfile.ZipFile(p) as z:
+        files = {n: z.read(n) for n in z.namelist()}
+    c = files["content.xml"].decode()
+    c = c.replace("</campaign>", "</campaign><assetMap><entry><net.rptools.lib.MD5Key><id>"
+                  + IMG + "</id></net.rptools.lib.MD5Key><null/></entry></assetMap>")
+    files["content.xml"] = c.encode()
+    with zipfile.ZipFile(p, "w") as z:
+        for n, d in files.items():
+            z.writestr(n, d)
+    r = Campaign(p).report()
+    assert r["assets"]["not_listed"] == [MAPIMG]
+
+
 def test_vbl_detected_with_cell_bbox(camp):
     z = Campaign(camp).report()["zones"][0]
     assert z["vbl"]["topology"]["present"] and z["vbl"]["topology"]["curves"] == 3

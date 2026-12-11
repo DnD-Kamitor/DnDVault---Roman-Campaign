@@ -46,15 +46,24 @@ def print_text(r, only_map=None, max_tokens=None):
     print(f"  opens on map: {r['current_zone']!r}")
     a = r["assets"]
     print(f"  assets: {a['count']} in archive, {a['referenced']} referenced, "
-          f"{len(a['missing'])} MISSING, {len(a['broken'])} BROKEN, {a['unreferenced']} unreferenced")
+          f"{len(a['missing'])} MISSING, {len(a['broken'])} BROKEN, {a['unreferenced']} unreferenced, "
+          f"{len(a.get('not_listed', []))} NOT-IN-ASSETMAP")
     users = {}
     for z in r["zones"]:
         for t in z["tokens"]:
             for i in t["image_missing"]:
                 users.setdefault(i, []).append(f"{t['name']} @ {z['name']}")
+    users_all = {}
+    for z in r["zones"]:
+        for t in z["tokens"]:
+            for i in t.get("images", []):
+                users_all.setdefault(i, []).append(f"{t['name']} @ {z['name']}")
     for k in a["missing"]:
         u = users.get(k)
         print(f"    MISSING asset {k} used by: {', '.join(u[:5]) if u else 'non-token reference (state/bar/paint)'}")
+    for k in a.get("not_listed", []):
+        u = users_all.get(k)
+        print(f"    NOT-IN-ASSETMAP {k} (in the zip, but MapTool will not load it: red X) used by: {', '.join(u[:5]) if u else 'non-token reference'}")
     for k, issues in a["broken"].items():
         print(f"    BROKEN asset {k}: {'; '.join(issues)}")
     for k in r["problems"]:
@@ -111,7 +120,7 @@ def main():
         print()
     else:
         print_text(r, a.map, None if (a.all or a.map) else 15)
-    if a.check and (r["assets"]["missing"] or r["assets"]["broken"] or r["problems"]):
+    if a.check and (r["assets"]["missing"] or r["assets"]["broken"] or r["assets"].get("not_listed") or r["problems"]):
         sys.exit(1)
 
 

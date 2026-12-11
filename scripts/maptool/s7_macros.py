@@ -104,10 +104,16 @@ SIMPLE = {  # token name -> {label startswith: command}
                                                     "[r: if(r>=5, \"stills the air around it. Everyone within 10 ft: Constitution saving throw!\", \"grinds, and nothing happens.\")]")},
     "Bone Naga": {"Bite": attack("Bite", 5, [("1d6", 3, "piercing"), ("3d6", 0, "poison")], "strikes with a skeletal, fang-bare jaw!"),
                   "Hold Person": gm_only("Hold Person", "One humanoid within 60 ft: DC 12 Wis or paralyzed (repeat save at the end of each turn).",
-                                         "hisses a word that isn't breath. One of you: Wisdom saving throw!")},
+                                         "hisses a word that isn't breath. One of you: Wisdom saving throw!"),
+                  "Ray of Enfeeblement": attack("Ray of Enfeeblement", 4, [("2d8", 0, "necrotic")], "traces a withering ray from an eye socket!",
+                                                note="<br>Hit: while the spell lasts, the target's Strength weapon attacks deal half damage. An action ends it early.")},
     "Shadow Demon": {"Claw": attack("Claw", 5, [("2d6", 3, "psychic")], "rakes with claws of living shadow!",
                                     note="<br><i>With advantage: 4d6+3 instead.</i>")},
-    "Zombie": {"Undead Fortitude": '[h: ok = input("dmg|0|Damage that reduced it to 0 HP|TEXT")][h: abort(ok)][h: dmg = number(dmg)][h: s = 1d20+3][h: broadcast("<b>" + getName() + ": Undead Fortitude</b><br>Con save <b>" + s + "</b> vs DC " + (5+dmg) + " (not vs radiant or a crit).", "gm")]'},
+    "Myling": {"Bone Chill Touch": attack("Bone Chill Touch", 3, [("1d8", 0, "cold")], "surges forward with frost-burned hands!",
+                                          note="<br>Hit: DC 11 Con or slowed (speed -10 ft) until the end of its next turn."),
+               "Wail of the Lost": '/me opens its hollow mouth in a keening shriek![h: r = 1d6][h: dmg = 3d6][h: broadcast("<b>" + getName() + ": Wail of the Lost (recharge 5-6)</b><br>Recharge roll " + r + if(r >= 5, ": READY. Within 30 ft: DC 12 Wis or " + dmg + " psychic and frightened until the end of their next turn (half, not frightened, on a save).", ": not ready, nothing happens."), "gm")]'},
+    "Zombie": {"Slam": attack("Slam", 3, [("1d6", 1, "bludgeoning")], "lurches forward and slams with a rotting fist!"),
+               "Undead Fortitude": '[h: ok = input("dmg|0|Damage that reduced it to 0 HP|TEXT")][h: abort(ok)][h: dmg = number(dmg)][h: s = 1d20+3][h: broadcast("<b>" + getName() + ": Undead Fortitude</b><br>Con save <b>" + s + "</b> vs DC " + (5+dmg) + " (not vs radiant or a crit).", "gm")]'},
 }
 
 THUS_CLOCK = [
@@ -187,8 +193,26 @@ def slash_first(cmd):
     return cmd
 
 
+MYLING_BLANK = [  # the three Myling buttons without a label, recognised by their text
+    ("broken wail", gm_only("Wail (1/day)", "DC 13 Wis or frightened 1 minute (repeat save at the end of each turn). Creatures immune to fear: no effect.",
+                            "releases a child's broken wail! Wisdom saving throw!")),
+    ("cold hands", '/me latches onto the target with cold hands![h: hit = 1d20+3][h: dmg = 1d6][h: broadcast("<b>" + getName() + ": Cling</b><br>to-hit <b>" + hit + "</b> | hit: grappled (escape DC 13 Str); each round grappled: " + dmg + " cold and speed 5 ft.", "gm")]'),
+    ("burial rites", '[h: broadcast("<b>" + getName() + "</b>: if a PC kneels and speaks burial rites (any language), the Myling lets go, weeps and dissolves into light. No attack this round. 50 XP per player.", "gm")]/me stills as the words are spoken...'),
+]
+
+
 def privatize(label, cmd):
     """Framework saves/skills/info on monster tokens: numbers to the GM only. Returns new command or None."""
+    plain = re.sub(r"<[^>]+>", "", label)
+    if plain == "":
+        for key, new in MYLING_BLANK:
+            if key in cmd:
+                return new
+    m = re.match(r"/me attempts to Hide \(Stealth roll: <b>\[t: (.+?)\]</b>\)", cmd, re.S)
+    if m:
+        return f'/me tries to hide.[h: r = {m.group(1)}][h: broadcast("<b>" + getName() + "</b> Stealth (hide): <b>" + r + "</b>", "gm")]'
+    if plain.startswith(("Stats", "Tactics")) and cmd.lstrip().startswith("/me"):
+        return "/self " + re.sub(r"^\s*/me\s*", "", cmd)
     m = re.match(r"/me rolls an? (\w+) saving throw: \[t: (.+?)\]\s*$", cmd, re.S)
     if m:
         return f'[h: r = {m.group(2)}][h: broadcast("<b>" + getName() + "</b> {m.group(1)} save: <b>" + r + "</b>", "gm")]/me makes a {m.group(1)} saving throw.'

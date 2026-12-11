@@ -289,9 +289,22 @@ def inspect_check(path):
     return p.returncode == 0, tail
 
 
+def list_in_asset_map(content, md5s):
+    """MapTool loads only the assets named in content.xml's top-level <assetMap> (PersistenceUtil.loadCampaign).
+    An image that is in the zip but not listed there is a red X in MapTool. Add an entry per new asset."""
+    i = content.rindex("</assetMap>")
+    add = "".join(f"    <entry>\n      <net.rptools.lib.MD5Key>\n        <id>{m}</id>\n      </net.rptools.lib.MD5Key>\n      <null/>\n    </entry>\n"
+                  for m in md5s)
+    j = content.rindex("\n", 0, i) + 1
+    return content[:j] + add + content[j:]
+
+
 def write_cmpgn(src, dst, content):
     with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
         have = set(zin.namelist())
+        fresh = [m for m in new_assets if f"assets/{m}" not in have]
+        if fresh:
+            content = list_in_asset_map(content, fresh)
         for item in zin.infolist():
             if item.filename == "content.xml":
                 zout.writestr(item, content.encode("utf-8"))
@@ -677,15 +690,19 @@ LORE_MTS = r"""[h: id = json.get(macro.args, "id")]
 [h: tierState = getLibProperty("tierState", "Lib:ShadowOfMars")]
 [h, if(tierState == ""): tierState = "Lore2"]
 [h: base = getLibProperty("audioBase", "Lib:ShadowOfMars")]
-[h: nm = getName(id)]
+[h: nm = getProperty("LoreTitle", id)]
+[h, if(nm == ""): nm = getName(id)]
 [h: t1 = getNotes(id)]
 [h: gmn = getGMNotes(id)]
 [h: s2 = indexOf(gmn, "<!--tier2-->")]
 [h: e2 = indexOf(gmn, "<!--/tier2-->")]
-[h: t2 = if(s2 >= 0 && e2 > s2, substring(gmn, s2 + 12, e2), "")]
-[h: unlocked = if(listFind(getTokenStates(), tierState) >= 0, getState(tierState, id), 0)]
+[h: t2 = ""]
+[h, if(s2 >= 0 && e2 > s2): t2 = substring(gmn, s2 + 12, e2)]
+[h: unlocked = 0]
+[h, if(listFind(getTokenStates(), tierState) >= 0): unlocked = getState(tierState, id)]
 [h: sa = indexOf(gmn, "<!--audio:")]
-[h: clip = if(sa >= 0, substring(gmn, sa + 10, indexOf(gmn, "-->", sa)), "")]
+[h: clip = ""]
+[h, if(sa >= 0): clip = substring(gmn, sa + 10, indexOf(gmn, "-->", sa))]
 [h: img = getTokenPortrait("", id)]
 [h, if(img == ""): img = getTokenImage("", id)]
 [h: listen = if(clip == "" || base == "", "", "<p><a id='listen' href='" + macroLinkText("listen@lib:net.shadowofmars.lore", "none", clip) + "'>&#9654; Listen / Read to me</a></p>")]
@@ -698,7 +715,8 @@ LISTEN_MTS = r"""[h: clip = macro.args]
 [h: r = if(base == "", 0, playStream(base + clip, 1, 1.0))]
 [h, if(r != 1): broadcast("Audio not found: " + clip, getPlayerName())]
 """
-LORE_LINK = ('[h: lnk = macroLink("Lore: " + getName(), "lore@lib:' + LORE_NS + '", "none", json.set("{}", "id", currentToken()))]'
+LORE_LINK = ('[h: t = getProperty("LoreTitle")][h, if(t == ""): t = getName()]'
+             '[h: lnk = macroLink("Lore: " + t, "lore@lib:' + LORE_NS + '", "none", json.set("{}", "id", currentToken()))]'
              '[h: broadcast("<i>Click to read:</i> " + lnk)]')
 LORE2_STATE = """        <entry>
           <string>Lore2</string>
@@ -779,7 +797,11 @@ def step7_lore_owner(s, work, log):
     extra_files["libraries/libraries.json"] = json.dumps({"libraries": [{"details": lib, "md5Hash": md5}]}, indent=1).encode()
     extra_files[f"libraries/assets/{md5}"] = data
     log.append(f"add-on library {LORE_NS} (lore, listen) md5 {md5}")
-    # 4. Lib:ShadowOfMars settings, lore button on the S7 objects
+    # 4. Lib:ShadowOfMars settings, lore button + readable title on the S7 objects
+    sys.path.insert(0, str(HERE))
+    import s7_objects
+    titles = {"S7_Obj_" + o["name"].split("S7_Obj_")[-1] if o["name"].startswith("S7_Obj_") else o["name"]: o["title"]
+              for o in s7_objects.parse()}
     n_lib = n_obj = 0
     for zn in zone_names(s):
         z = Zone(s, zn)
@@ -791,6 +813,8 @@ def step7_lore_owner(s, work, log):
                 n_lib += 1
             elif nm.startswith("S7_Obj_") and "Lore: link to players" not in t:
                 t = add_macro(t, "Lore: link to players", LORE_LINK, "Lore", color="teal")
+                if nm in titles:
+                    t = put_prop(t, "LoreTitle", titles[nm])
                 n_obj += 1
             if t != t0:
                 z.x = z.x[:st] + t + z.x[en:]
