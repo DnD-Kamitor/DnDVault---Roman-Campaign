@@ -1,12 +1,12 @@
 {
   "name": "Myling",
   "creature_type": "Undead",
-  "cr": "1",
+  "cr": "1/2",
   "size": "Small",
   "alignment": "Neutral Evil",
-  "hp": 22,
-  "hp_formula": "4d8+4",
-  "ac": 12,
+  "hp": 13,
+  "hp_formula": "3d8",
+  "ac": 11,
   "ac_note": "natural armor",
   "speed": "30 ft.",
   "ability_scores": {"STR": 12, "DEX": 14, "CON": 12, "INT": 7, "WIS": 10, "CHA": 10},
@@ -21,7 +21,7 @@
   "macro_file": "myling_attacks.mts",
   "token_color": "#1a1a2e",
   "portrait_file": "../images/alp_nightmare.jpg",
-  "notes": "CR 1. Spirit of abandoned child. Demands burial rites. Campaign-custom.",
+  "notes": "CR 1/2. Spirit of abandoned child. Demands burial rites. Campaign-custom.",
   "gm_notes": "Session 3 forest. Spirit of an abandoned or unmourned child. Clings to living creatures demanding burial rites -- the creature grapples and does psychic damage while clinging. DC 12 Religion check to lay to rest without combat. Laid to rest: the creature dissolves peacefully; players gain advantage on next Wisdom save.",
   "session": 3
 }
