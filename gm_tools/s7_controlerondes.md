@@ -19,7 +19,7 @@ Regel per ronde: een checker die het werk NIET zelf gebouwd heeft. Alleen PASS m
 | 11 | Kruiscontrole alle documenten onderling (namen, DC's, kamers, getallen) | klaar | script scripts/maptool/qa/s7_crosscheck.py; 43 -> 22 verschillen (rest bewust/MapTool/vraag); kamers.html 12 blokken bijgewerkt, avondboek knopnamen letterlijk + pump_01 op I1, chapter06-tijden gelijk; 13 punten voor MapTool-agent (o.a. 4 clips zonder token, yochlol 40 HP, oude Notes); 4 vragen | s7_ronde11_kruiscontrole.md |
 | 12 | Avondboek als GM gelezen: kan Chris het zonder twijfel volgen | klaar | spiekbrief bovenaan (tijdplan + knoppen, momenten, DC's, Spanning, als-dan-index, 19 ankers gecontroleerd); tijdketen zonder overlap; Mars fase 1 = 4 Pilum (T2 in save) + T1-knop; C6/C21/E gecorrigeerd; fragmenten als deel F; HTML liep achter, opnieuw gebouwd en in Firefox bekeken. START_HIER: 62 ontdubbelde punten (ca. 76 losse vragen) | s7_avondboek.md, s7_START_HIER.md |
 | 13 | Opstarttest op chris-mainmachine-kopie: save openen, geen fouten, alle plaatjes | gepland | | |
-| 14 | Rode-team ronde: probeer de sessie kapot te spelen | gepland | | |
+| 14 | Rode-team ronde: probeer de sessie kapot te spelen | klaar (12 dec) | [s7_ronde14_rodeteam.md](s7_ronde14_rodeteam.md): top 10 risico's; 16 fixes in het avondboek (onthullen per NPC, Mars waits, ontbrekende speler, A7 snelkaart, zetel-randgevallen, epiloog zetel-PC); 7 vragen, 7 MapTool-punten | e5afa99, 925dfe4, d551ee4 |
 | 15 | Eindcontrole: alle open punten, alles gepusht, live boek klopt | gepland | | |
 
 Overzichtspagina voor de auto: `gm_tools/s7_START_HIER.md` (deel 6 "Laatste rondes" vult de coördinator aan het eind in).
