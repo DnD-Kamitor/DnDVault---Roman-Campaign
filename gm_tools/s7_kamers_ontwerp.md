@@ -1037,5 +1037,11 @@ dat wil), `heartbeat` (`s7_heartbeat_0` t/m `_3`, ook live) en `extra` (de clips
 5. **Zuidhelft:** alleen bereikbaar via F. Dicht laten tot na de finale, of laten rennen tijdens het ritueel (B, E)?
 6. **Namen invullen:** de hulptroeper in H2 en de soldaat in het wangstuk (D1).
 7. **Kaart controleren in MapTool:** de open boog M ↔ noordgang (kol 14, rij 7), geen opening F ↔ H, de schuine balk B ↔ A.
-8. **Object-tokens:** geen van de `S7_Obj_*`-tokens bestaat al. Ze moeten nog gemaakt worden (een simpel object-token
-   met Notes en GM Notes volstaat). Niets hiervan is in MapTool getest.
+8. **Object-tokens:** gebouwd (12 dec). Alle 36 `S7_Obj_*`-tokens uit dit document staan in `s7_finale.cmpgn` met
+   deze Notes, GM Notes en clip, plus `S7_Obj_T0_Soft_Lock` (controleronde 11, `scripts/maptool/qa/s7_crosscheck.py`).
+   De tokennamen in de **MapTool:**-regels hierboven zijn plan-namen; in de save heten ze: `S7_Vercingetorix_Bound` =
+   `Vercingetorix, Bound`, `S6_Wraith` ×2 = `Chieftain Wraith 1` / `Chieftain Wraith 2`, `S6_Yochlol` =
+   `Yochlol (optional)`, `S7_Janus_(Threshold_Vision)` = `Janus (Threshold Vision)`, `S7_Mars` = `Mars`,
+   `S7_Caesar_Chain_Winch` ×4 = `Chain Winch NW` / `NE` / `SW` / `SE`, `S6_Glabrezu` = `Glabrezu (bargain only)`,
+   `S7_Thusnelda` = `Thusnelda (if with the party)`. `S7_Wight_General_(Centurion_Cameo)` en `Spear_of_Mars` staan
+   niet op de kaart BloodOmenss.
