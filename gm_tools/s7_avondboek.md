@@ -37,7 +37,7 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 | 1:15 | **beslis over I** | | achter? I schrappen |
 | (1:20-1:30) | [4 I, Bloedgroei](#s4) (optioneel) | Show players room `I` | pilaar verbranden |
 | 1:25-1:40 | [Pauze](#pauze) (met I: 1:30-1:40) | | short rest in K |
-| **1:40-2:20** | [5 J, Vercingetorix](#s5) | Show players room `J` · Vercingetorix `Champion's Duel`, `Dread Spatha` · vuurschalen `Light the bowl` · na zijn dood Heartbeat `2 double` | duel, Zonnepad, laatste minuut |
+| **1:40-2:20** | [5 J, Vercingetorix](#s5) | Show players room `J` · Vercingetorix `Champion's Duel`, `Dread Spatha (×3 Multiattack)` (één klik = één aanval) · vuurschalen `Light the bowl` · na zijn dood Heartbeat `2 double` | duel, Zonnepad, laatste minuut |
 | 2:20-2:30 | [6 Janus, F, Mars](#s6) | Heartbeat `3 silence` · Janus `Voice: Threshold of Janus` · Show players room `F`, Heartbeat `2 double` | Janus' vraag |
 | **2:30-3:15** | [7 Ritueel](#s7) | Mars `Mars phase 1: chains loose` · paneel Tension, Sabotage `apply now`, Ritual step `next` · winches `Lock chain` | 3 stappen, één per ronde |
 | **3:15-3:45** | [8 Speer breekt, epiloog](#s8) | Heartbeat `off` | graad, prijs, een jaar later |
@@ -288,7 +288,7 @@ zingen stoppen. Verder naar scène 2.
 **MapTool:** Fort Vindula, de steenring (ForestRitualSite). Token **Thusnelda**: knop
 `Ritual clock: start (2 rounds, village hostile)` bij binnenkomst, dan elke ronde `Ritual clock: next round`.
 Golems: `Stone_Golem 3` en `Stone_Golem 4` (Large, verborgen op de GM-laag; de andere vier heten "(spare)" en blijven
-weg). Pas zichtbaar maken bij klok 0. Golem-knoppen: `Slam`, `Slow`.
+weg). Pas zichtbaar maken bij klok 0. Golem-knoppen: `Slam`, `Slow (Recharge 5-6)`.
 Daarna in het paneel bij **Portal**: `South Grove → skull hill` (verplaatst de 5 PC's, HP blijft).
 
 **De klok:** **2 rondes** (het dorp is vijandig). Eén klokronde = iedere speler doet of zegt één ding.
@@ -350,8 +350,8 @@ DC 14, of iemand herinnert aan de botten van de jongen · (3) *"They should be s
 
 Vraag dan: **"How do you cross?"**
 
-**MapTool:** `SkeletonFortressEntrancePublic`. Volgens de build-log staan er drie Bone Naga's (Large, GM-laag); maak er twee zichtbaar als decor (knoppen `Bite`, `Hold Person`,
-`Ray of Enfeeblement` niet nodig). Bliksem: knop `Lightning Bolt` op een naga (rolt 8d6 voor jou, zegt de spelers
+**MapTool:** `SkeletonFortressEntrancePublic`. Volgens de build-log staan er drie Bone Naga's (Large, GM-laag); maak er twee zichtbaar als decor (knoppen `Bite`, `Hold Person (spell)`,
+`Ray of Enfeeblement (spell)` niet nodig). Bliksem: knop `Lightning Bolt` op een naga (rolt 8d6 voor jou, zegt de spelers
 "Dexterity saving throw"), en de lijn met Draw tools, Line. Daarna paneel **Portal**: `skull hill → K`.
 
 **DC's (ieder één worp, eigen aanpak):** Acrobatics DC 12 (losse botten) · Athletics DC 12 (iemand vasthouden) ·
@@ -490,7 +490,7 @@ yochlol in F).
 > it, pressed against its skin, something with too many limbs turns over in its sleep. Every few heartbeats the whole
 > room pulls tight, and the veins in the floor run red towards the west.*
 
-**MapTool:** paneel **Show players room**: `I`. Token Yochlol (GM-laag), Aderloper (GM-laag).
+**MapTool:** paneel **Show players room**: `I`. Token *Yochlol (optional)* (GM-laag; staat op 68 HP, zet hem op 40 als hij in het ritueel komt), Aderloper (GM-laag).
 
 **Regels:** één actie met vuur (fakkel, lampolie, vuurspreuk) of radiant (Guiding Bolt, Sacred Flame): de pilaar brandt
 weg, geen worp (sabotage I). Alleen gewone wapens: AC 10, 30 HP. Wie het binnen 10 ft doet: één Slam +6, 1d6+2 + 3d6
@@ -502,7 +502,7 @@ erbij met **40 HP en 1 Slam** (+6, 1d6+2 + 3d6 gif), en Mars verliest 1 legendar
 **Aderloper (vein-crawler, voorstel):** DC 12 Dex of gegrepen, 1d6 necrotic; sterft aan vuur, radiant of 5 schade.
 Wordt I niet bezocht, dan geen Aderloper (zelfde reden als C5). (check met GM)
 
-**Lore-extra's:** I2 de bronzen schaal (patera_01, open) · I3 de aderknoop (pump_01, alleen Iris; sabotage I3).
+**Lore-extra's:** I1 de pilaar (pump_01, alleen Iris; geen lore-token in de save: lees de tekst uit `s7_kamers.html` zelf voor) · I2 de bronzen schaal (patera_01, open) · I3 de aderknoop (geen clip; sabotage I3).
 
 **Schrappen bij uitloop:** de hele kamer (stap 1 van A2).
 
@@ -528,7 +528,7 @@ Iedereen houdt een **short rest** in K. Hit dice, kort spelregel-overleg, eten. 
 > that ends it."*
 
 **MapTool:** paneel **Show players room**: `J`. Token **Vercingetorix** (S7_Vercingetorix_Bound): knoppen
-`Champion's Duel`, `Dread Spatha`, `Parry (reaction)`. De vier vuurschalen (**S7_Obj_J4_Firebowl_E/_S/_W/_N**, midden
+`Champion's Duel`, `Dread Spatha (×3 Multiattack)` (één klik = één aanval), `Parry (reaction)`. De vier vuurschalen (**S7_Obj_J4_Firebowl_E/_S/_W/_N**, midden
 op elke wand): knop `Light the bowl`. Opnieuw beginnen: `Sun-Path reset` (token S7 Tension of het paneel).
 
 **Het zonnewapen (nodig om hem te laten sterven), drie wegen:**
@@ -577,7 +577,7 @@ daarna as. Het verhaal stopt niet op een weigering; F gaat open.
 (check met GM)
 
 **Volledig gevecht** alleen als de groep weigert te praten: CR 11, AC 18, HP 150, 3 aanvallen, Fear Aura (DC 15 Wis),
-`Command the Fallen` (1d4 skeletten), Relentless. Gebruik **niet** het token *Vercingetorix the Red*. Valt het vol
+`Command the Fallen (1/day)` (1d4 skeletten), Relentless. Gebruik **niet** het token *Vercingetorix the Red*. Valt het vol
 gevecht te makkelijk uit (Twilight Sanctuary, Spirit Guardians): de knop `Legendary: Spatha (1), full fight only` geeft
 hem één extra Dread Spatha aan het eind van de beurt van een ander (nooit in het duel; check met GM).
 Om 2:20 (A1): hij knielt bij de volgende treffer en de laatste minuut begint.
@@ -658,7 +658,7 @@ answer it inside."*
   **J-1** (opgenomen clip).
 
 **Lore-extra:** T1 de kerfstokken (chieftains_01, na History DC 13 of via Thusnelda; ook terugvaloptie voor het
-Bloedstap-voordeel) · T2 de kloof (cleft_01, open).
+Bloedstap-voordeel) · T2 de kloof (cleft_01, open; geen lore-token in de save: lees de tekst uit `s7_kamers.html` zelf voor).
 
 **F, aankomst (lees voor):**
 
@@ -677,7 +677,7 @@ Bloedstap-voordeel) · T2 de kloof (cleft_01, open).
 Hij biedt: Ursula vrij van de bijl, Rivia haar box-fout ongedaan, iedereen burgerschap, rang, de stem van een dode
 vriend. Prijs altijd: open de box, laat de speer liggen. **Aannemen:** de box gaat open (Ursula's DC 14 nu), die PC
 krijgt 2 corruptie, het ritueel begint met **+1 Spanning**. **Weigeren of aanvallen:** duisternis, en Mars trekt hem
-het licht in. Nooit uitvechten. Token Glabrezu: knoppen `Pincer`, `Fist` (niet nodig).
+het licht in. Nooit uitvechten. Token *Glabrezu (bargain only)*: knoppen `Pincer (part of Multiattack)`, `Fist (part of Multiattack)` (niet nodig).
 
 **Box nog dicht als het ritueel begint:** openen is één actie binnen 5 ft van het altaar, geen worp; de speer gaat op
 het aambeeld. Ursula's DC 14 valt dan (in razernij valt ze Mars aan). Mars' volgende aanval gaat naar wie de speer
@@ -788,7 +788,7 @@ Frame. He told you."*
 - **War Cry (Recharge 5-6):** binnen 30 ft, DC 18 Wis of frightened 1 minuut (opnieuw redden eind eigen beurt).
   Frightened = nadeel op aanvallen **en** ability checks zolang hij in zicht is. Immuun: Ursula in rage en de drager
   van Myling's Rest. Gaven mogen herrollen. **Extra opladen na een mislukte ritueelworp: hooguit één keer per ronde**
-  (niet als sabotage B gedaan is). Knop `War Cry`.
+  (niet als sabotage B gedaan is). Knop `War Cry (recharge 5-6)`.
 - **Legendary:** `Legendary: Pilum Strike (1)` · `Legendary: Divine Presence (1)` (DC 18 Wis of frightened tot eind
   volgende beurt) · `Legendary: Divine Smite (2)` (volgende Pilum-treffer +3d8 radiant, alleen fase 1-2).
   **`(NOT TONIGHT) Summon the Fallen` vanavond niet gebruiken** (zie C6).
@@ -815,7 +815,7 @@ Frame. He told you."*
 - **Ursula:** de bijl en de slag (zie boven).
 
 **Lore-extra's F en G:** F1 de rand met namen (mars_01, na Religion of History DC 13) · F2 de winches (caesar_01,
-open) · F3 de ijzeren zetel (keepers_01, open) · G1 de kist (keepers_02, open: slinger (zwengel) = voordeel op één winch,
+open; de Chain Winch-tokens hebben geen lore-knop: lees de tekst uit `s7_kamers.html` zelf voor) · F3 de ijzeren zetel (keepers_01, open) · G1 de kist (keepers_02, open: slinger (zwengel) = voordeel op één winch,
 olie ×2, zalf 2×(2d4+2)) · G3 de tabletten (storeman_01, na History DC 13).
 
 **Schrappen bij uitloop:** niets in het ritueel zelf. Om 3:15 geldt A4, punt 1.
@@ -944,7 +944,7 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 - De PC's staan niet op BloodOmenss: knip en plak ze, of gebruik het portal in het paneel.
 - PC-tokens staan sinds 12 dec op level 7 (bouwscript, waarden uit `s7_audit_spelers.md`). Vergelijk de HP met de
   bladen van de spelers zelf; niet raden.
-- Controleer op Fort Vindula: twee golems (Large, GM-laag) en twee zichtbare naga's; de oude save had er 6 en 3.
+- Controleer op Fort Vindula: twee golems (Large, GM-laag) en drie naga's (GM-laag; twee maak je in scène 2 zelf zichtbaar); de oude save had er 6 en 3.
 - **Wat in MapTool gezien is** (controleronde 1, `s7_visuele_qa.md`): laden zonder fout, speler verbindt, beide portals,
   het paneel en de lore-popups, de hartslag, lopen K → J → F. **Niet gezien:** de zuidkamers lopend, geluid, strict
   ownership, jouw eigen computer, en de knoppen die op 12 dec bijkwamen (Mars-tuning T1/T2, `Legendary: Spatha (1),
