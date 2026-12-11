@@ -110,7 +110,7 @@ Ze lezen de hints, werken samen, geen zijpaden behalve I.
 (soms 2: Duur). **Oordeel: OK.**
 
 **Opzoeken:** alles stond waar je het zoekt. Eén ding vond ik pas na lang zoeken: Ursula's vloek staat op **vier**
-plekken (A3 r. 58, scène 5 r. 482, scène 6 r. 547, scène 7 r. 594). Ze zeggen hetzelfde, maar aan tafel weet je niet
+plekken (in `dae1c4b`: A3, scène 5 bij Rivia's keuze, scène 6 "Box nog dicht", scène 7 bij Ursula's bijl). Ze zeggen hetzelfde, maar aan tafel weet je niet
 of je alles hebt. Ronde 12 zet een "Als ... dan"-index bovenaan die naar A3 wijst; dat lost het op.
 
 ---
@@ -132,8 +132,9 @@ Ze willen elke clip, elke zijkamer, en praten lang met elke NPC.
 | 2:42-3:25 | Ritueel, 4 rondes. Om 3:15 is ronde 4 bezig. | **Gat:** wanneer kijk je precies om 3:15? Midden in een ronde? Nu: aan het eind van de lopende ronde. | "Enough" bijna zeker, **graad −1** |
 | 3:25-3:50 | Epiloog, "een jaar later" in één regel | | **af om ≈ 3:50** |
 
-**Spanning:** sabotage H en M gedaan (−2), dus start onder nul, blijft 0. Eind ≈ 0-1, maar "Enough" zet hem één graad
-lager: meestal **Duur**. **Oordeel: OK binnen vier uur, FIXED** (zijkamers in de schrapvolgorde, de 0:45-actie,
+**Spanning:** sabotage H en M gedaan (−2), maar de start is al 0 en de vloer is 0: **de sabotage levert niets op**.
+Juist deze tafel doet de moeite en merkt dat ("we verbrandden het reservoir en er gebeurde niets"). Zie vraag 8.
+Eind ≈ 0-1, maar "Enough" zet hem één graad lager: meestal **Duur**. **Oordeel: OK binnen vier uur, FIXED** (zijkamers in de schrapvolgorde, de 0:45-actie,
 3:15 aan het eind van de ronde).
 
 **Opmerking:** bij deze tafel gaat de tijd verloren in de Gaard en in K, vóór het eerste harde checkpoint (1:40). De
@@ -212,6 +213,13 @@ alleen inhoudsverschillen, geen opmaakverschillen).
    staat, mag één wapen in de vlam houden.**
 7. **Eindtijd:** het spelersbericht zegt "ongeveer vier uur". Tafels B en C eindigen rond 3:50. Is vier uur een harde
    grens (laatste trein, oppas)? Zo ja: "een jaar later" al bij 3:30 in één regel.
+8. **Sabotage zonder startwaarde:** sabotage wordt bij de start van het ritueel afgetrokken met vloer 0. Een tafel die
+   saboteert maar niets fout deed, heeft er dus niets aan. Optie: sabotage als buffer bewaren en pas bij het tellen van
+   de graad aftrekken (nog steeds niet onder 0). Niet aangepast. **Standaard: zoals het staat.**
+9. **Mijn wijziging van "Enough"** ("kijk aan het eind van de ronde die om 3:15 loopt") maakt het vangnet tot ± 12
+   minuten zachter. Akkoord? Anders: precies om 3:15, midden in de ronde.
+10. **Mijn eigen regels** (check met GM): Janus aanvallen gaat door hem heen; vroeg in F verschijnt Mars nog niet;
+   hoofdmannen vervagen na één ronde; de speer breken vóór stap 3 werkt nergens.
 
 ---
 
@@ -221,6 +229,9 @@ alleen inhoudsverschillen, geen opmaakverschillen).
    (`MarsT2 = 1`), dan hangt het niet af van "lege eigenschap is niet 0". Nu werkt het, maar per ongeluk-veilig.
 2. **`Unlock chain`** zet Mars niet terug naar fase 1 (de macro zegt het zelf). Bij T1 moet de GM dus twee knoppen
    klikken. Overweeg: `Lair (T1)` doet beide.
+   **Let op:** `Mars phase 1: chains loose` zet alleen `MarsFase` = 1 en AC 22, maar de tekst die hij toont zegt nog
+   "Legendary Resistance 3/day, Multiattack 3" (`s7_macros.py` r. 69). Na een glippende pal heeft Mars volgens het
+   boek géén LR terug en 4 pilums (T2). Tekst aanpassen, of het boek zegt aan tafel: negeer die regel.
 3. **Portal `South Grove → skull hill`:** werkt het ook als de PC's niet in de steenring staan (tafel C sloeg de Gaard
    over)? NIET GEVERIFIEERD.
 4. **Vercingetorix vóór scène 5 zichtbaar** (al gevraagd in ronde 2, punt 7): bij tafel C valt Ursula hem aan zodra ze J
