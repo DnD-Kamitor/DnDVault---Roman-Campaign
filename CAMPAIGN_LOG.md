@@ -248,6 +248,7 @@ Choice) onto those rooms, using the grove visions as the ritual's clues.
 **GM DECISIONS (Chris, 2026-12-11), for Session 7:**
 - **Corruption: all PCs are at 0** at the start of Session 7 (overrides the old JSON values Julia Jana 2, Ursula 1).
 - **The dungeon is the temple of the god of war**, not of Janus. Rome calls him Mars; other peoples worship the same war god under their own names. Janus appears only at the threshold.
+- **Iris's war is Rome's attack on Carthage** (Punic wars), not a war older than Rome. Read gm_intro's "an old war... older" as older than the current legion, not older than Rome. Sparta's other wars are at most a side note.
 - **The dungeon is mostly empty:** objects, history and the odd trap, solo or duo interactions, no extra fights outside J and F.
 
 **GM DECISIONS (Chris, 2026-12-10), for Session 7 on Sunday 13 Dec 2026:**
