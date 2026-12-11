@@ -27,11 +27,12 @@ lang: nl
   in het goud zet als niemand hem wil doden. Zonder dat voorstel gaat F nooit open, en dan werkt géén enkel vangnet
   (die zitten allemaal in F). **NEEDS CHRIS**, vraag 1.
 - **Grootste vondst:** het boek zei dat Mars in fase 1 **3** pilums gooit. De save gooit er **4** (tuning T2 staat aan,
-  zonder dat het boek het wist). Ook de nieuwe knop `Lair (T1): pawl slips` stond nergens, en wat er dan met de fase
-  gebeurt evenmin. **FIXED** (het boek zegt nu 4, waar de uitknop zit, en één regel voor de glippende pal).
-- **Tweede vondst:** de HTML-versie van het avondboek liep twee wijzigingen achter op de .md. Zo stond in de HTML nog
-  "klik **niet** op `Voice: Threshold of Janus`", terwijl die knop sinds 12 dec juist de goede tekst geeft. Wie de
-  HTML printte, had een oude versie. **FIXED** (HTML opnieuw gemaakt).
+  zonder dat het boek het wist). Ook de nieuwe knop `Lair (T1): pawl slips` stond nergens. Ronde 12 zette tegelijk
+  4 pilums en de T1/T2-knoppen in het boek. Wat nog ontbrak, en wat ik toevoegde: wat er gebeurt als de pal glipt (de
+  unlock-knop zet de fase niet terug; stap 1 gaat weer open). **FIXED.**
+- **Tweede vondst:** op versie `dae1c4b` liep de HTML-versie van het avondboek twee wijzigingen achter op de .md.
+  Zo stond in de HTML nog "klik **niet** op `Voice: Threshold of Janus`", terwijl die knop sinds 12 dec juist de goede
+  tekst geeft. Ronde 12 maakte de HTML daarna opnieuw; ik ook, na mijn wijzigingen. **Les: print pas zondag.**
 
 ---
 
@@ -185,12 +186,12 @@ alleen inhoudsverschillen, geen opmaakverschillen).
 | 6 | Scène 1 | niets als ze niet gaan | voorstel: hij sterft alleen, afloop "Dood" (check met GM) |
 | 7 | Scène 3 | geen regel voor aanvallen | één ronde Life Drain, dan vervagen |
 | 8 | Scène 5, weigering | "hij steekt zelf de laatste schaal aan" | hij steekt de koude schalen aan, **en je leest toch de laatste minuut**; meenemen kan niet (check met GM) |
-| 9 | Scène 5, vol gevecht | geen tuning-knop, geen harde stop | knop `Legendary: Spatha (1), full fight only`; om 2:20 knielt hij |
+| 9 | Scène 5, vol gevecht | (knop al gezet door ronde 12) geen harde stop | om 2:20 knielt hij bij de volgende treffer |
 | 10 | Scène 6 | niets over vroeg in F, niets over Janus aanvallen | Mars verschijnt nog niet; aanval gaat door Janus heen |
 | 11 | Scène 7, stap te vroeg | alleen in F | ook de speer breken vóór stap 3, waar dan ook |
-| 12 | Scène 7, Mars-tabel | fase 1: **3** Pilum | fase 1: **4** Pilum (T2), met de uitknop `Tuning T2 off (3 pilums)` |
-| 13 | Scène 7, Mars | T1 nergens | T1-regel: winch los, Mars terug naar fase 1 (geen LR terug), stap 1 weer open, stap 2 pas als alle vier weer vast; geen Spanning (check met GM) |
-| 14 | `s7_avondboek.html` | twee commits achter op de .md | opnieuw gemaakt |
+| 12 | Scène 7, Mars-tabel | (al gedaan door ronde 12: 4 Pilum, T1/T2-knoppen) | regel erbij: "Ronde 9 las de save: zonder eigenschap `MarsT2` rolt de knop 4" (ronde 12 schreef "niet met de hand nagelopen") |
+| 13 | Scène 7, T1 | "Niet willen: gewoon nooit klikken." (gevolg onbekend) | "Glipt er een pal": `Unlock chain` + `Mars phase 1`, AC 22 en 4 Pilum, geen LR terug, stap 1 weer open, stap 2 pas als alle vier weer vast; geen Spanning (check met GM) |
+| 14 | `s7_avondboek.html` | | opnieuw gemaakt na mijn wijzigingen (commit `1c5f12d`) |
 
 ---
 
@@ -229,7 +230,8 @@ alleen inhoudsverschillen, geen opmaakverschillen).
 
 ## 9. Samenloop met andere rondes
 
-- Ronde 12 herschreef tegelijk het begin van het avondboek (spiekbrief, ankers, tijden gelijkgetrokken). Een deel van
-  mijn vondsten zat daar al in: "1:00 over de brug", beslispunt I op 1:15, en T2 in de spiekbrief. Mijn wijzigingen
-  staan op hún versie (na hun commit), niet ernaast.
+- Ronde 12 herschreef tegelijk het begin van het avondboek (spiekbrief, ankers, tijden gelijkgetrokken; commit
+  `b062f0f`). Een deel van mijn vondsten zat daar al in: "1:00 over de brug", beslispunt I op 1:15, 4 pilums, T1/T2 en
+  de spatha-knop. Mijn wijzigingen staan op hún versie (commit `1c5f12d`), niet ernaast. Hun versie verschoof ook de
+  tijden (brug 0:45-1:00, K 1:00-1:25, I 1:20-1:30, Janus 2:20-2:30); mijn tijdlijnen in deel 3-5 vallen daarbinnen.
 - Niets in MapTool aangeraakt. Geen `.cmpgn` veranderd (alleen gelezen, uitgepakt in een tijdelijke map).
