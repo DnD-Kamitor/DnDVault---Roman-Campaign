@@ -1,0 +1,548 @@
+#!/usr/bin/env python3
+"""Build Maptool/campaigns/5e/s7_finale.cmpgn (session 7 finale) from 3nov.cmpgn, phase 2a (structure).
+
+  python3 scripts/maptool/build_s7_finale.py                       # all steps
+  python3 scripts/maptool/build_s7_finale.py --work /tmp/x --steps 1,2
+
+MapTool must be CLOSED for s7_finale.cmpgn (it is rewritten). 3nov.cmpgn / 15nov.cmpgn are only read.
+Every step: back up the current s7_finale.cmpgn to <work>/s7_finale.step<N-1>.cmpgn, write the new file,
+run cmpgn_inspect --check (0 MISSING / 0 BROKEN) and an XStream reference check (every `reference=`
+must still resolve to an element of the same type). If a check fails, the backup is restored and the
+build stops (rollback).
+
+What it changes (see gm_tools/s7_build_log.md for the why):
+  step 1  BloodOmenss walls: an opening in VBL *and* MBL at every door spot (D1-D11 + outer door A),
+          because the GM removed the doors. Done with java.awt.geom.Area.subtract (the same class
+          MapTool stores VBL in, serialized with MapTool's own XStream jar): scripts/maptool/java/AreaTool.java.
+          Fog of war ON, exposed area = room K only (vision type unchanged: OFF, GM exposes rooms).
+  step 2  BloodOmenss tokens: door ActionPads to GM layer + hidden (AP10 loses its token VBL);
+          6 zombies parked hidden east of the map; Janus moved to the J->F door, GM layer, hidden;
+          new GM-layer tokens appended from Maptool/maps/campaign/FINAL_Sessions_6_7/*.rptok
+          (Vercingetorix Bound + 4 skeletons in J, 2 chieftain wraiths in K, yochlol in I,
+          Mars Large + glabrezu Large in F) and 4 chain winches on the Object layer at F's pillars.
+  step 3  Fort Vindula, South Grove: golems 3 and 4 kept (Large, GM layer, hidden, HP 178),
+          golems 0/1/2/5 parked hidden; Thusnelda 1 to the stone ring (GM, hidden); bone nagas Large +
+          GM + hidden; Myling stats = final_statblocks (AC 11, HP 13, CR 1/2).
+  step 4  PCs: "Tanis bint Abdmelqart" -> "Tanit bint Abdmelqart"; Ursula HP back to MaxHP.
+          Level NOT changed (players level up themselves); owner NOT changed (MapTool login names unknown).
+
+Tokens are never deleted or reordered (XStream stores links as positional paths such as
+tokenMap/entry[7]; other maps point into this map). New tokens are only appended.
+"""
+import argparse
+import base64
+import os
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+BASE = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+from cmpgn_lib import XS  # noqa: E402
+
+CAMP = BASE / "Maptool/campaigns/5e"
+SRC = CAMP / "3nov.cmpgn"
+DST = CAMP / "s7_finale.cmpgn"
+RPTOK = BASE / "Maptool/maps/campaign/FINAL_Sessions_6_7"
+JAVA = "/usr/lib/jvm/temurin-21-jdk/bin/java"
+JAVAC = "/usr/lib/jvm/temurin-21-jdk/bin/javac"
+JARS = ["/opt/maptool/lib/app/xstream-1.4.21.jar", "/opt/maptool/lib/app/xmlpull-1.1.3.1.jar",
+        "/opt/maptool/lib/app/mxparser-1.2.2.jar"]
+LARGE = "fwABAdBlFSoGAAAAKgABAA=="  # MapTool SquareGrid footprint "Large" (2x2)
+
+# Door spots on BloodOmenss: top-left of each Door ActionPad token (111x102 px). D11 has no pad:
+# its spot is the drawn door (16.5, 33.9) converted to MapTool px (see s7_audit_maptool.md §1).
+DOORS = {"D1": (2147, 425), "D2": (2049, 1323), "D3": (1752, 1417), "D4": (1644, 1519),
+         "D6": (1747, 1811), "D7 J-F": (1445, 1919), "D8 G-F": (1403, 2406),
+         "D9": (1947, 3201), "D10": (1448, 3352), "D11": (1873, 3603)}
+# Not cut: D5 (K-J, ActionPad 7 at 957,1815) is already open in the 3nov MBL; cutting it only joins K to the dark
+# space outside the rooms (checked with AreaTool conn, see gm_tools/s7_build_log.md).
+# Not opened: the old outer gate of A (ActionPad 11 at 1851,4447) stays shut (design: O13, under rubble).
+# Extra opening, not a door: H's only entrance (corridor from I, design col 19 rows 16-18). The drawn walls leave a
+# 100 px gap offset half a cell, so both cell centres touch a wall line and MapTool's movement check blocks it.
+EXTRA_OPEN = {"H entrance": (2230, 2080, 150, 170),
+              # F to E: short corridor from F's SE corner (design col 16-17 row 24); a wall band across it at y 2817.
+              "F-E corridor": (1964, 2700, 92, 140)}
+# Extra walls: drawn on the map but without VBL/MBL in 3nov, so B, A and the zigzag corridor were one open space.
+# Design (O12): the diagonal wall between B and A is bricked up. B's east wall separates B from the zigzag corridor.
+def _diag(x0, y0, x1, y1, n=14, s=26):
+    return [(round(x0 + (x1 - x0) * i / n - s / 2), round(y0 + (y1 - y0) * i / n - s / 2), s, s) for i in range(n + 1)]
+EXTRA_WALLS = {"B-A diagonal (O12)": _diag(1790, 3648, 1560, 3880), "B east wall": [(1672, 3330, 12, 330)]}
+DOOR_MARGIN = 45            # px around the 111x102 pad: deep enough to pass doubled hand-drawn lines
+ROOM_K = (350, 1520, 600, 600)  # exposed at start (MT cells ~3.5-9.5, rows 15.2-21.2)
+
+
+# ----------------------------------------------------------------------------- helpers
+def guid():
+    return base64.b64encode(os.urandom(16)).decode()
+
+
+def java_tool(work):
+    cls = Path(work) / "java"
+    if not (cls / "AreaTool.class").exists():
+        cls.mkdir(parents=True, exist_ok=True)
+        subprocess.run([JAVAC, "-cp", JARS[0], "-d", str(cls), str(HERE / "java/AreaTool.java")], check=True)
+    return [JAVA, "--add-opens=java.desktop/java.awt.geom=ALL-UNNAMED",
+            "--add-opens=java.desktop/sun.awt.geom=ALL-UNNAMED", "--add-opens=java.base/java.util=ALL-UNNAMED",
+            "-cp", ":".join([str(cls)] + JARS), "AreaTool"]
+
+
+def zone_span(s, name):
+    m = re.search(r"<boardChanged>[^<]*</boardChanged>\s*<name>" + re.escape(name) + "</name>", s)
+    i = m.start()
+    zs = s.rindex("<net.rptools.maptool.model.Zone>", 0, i)
+    ze = s.index("</net.rptools.maptool.model.Zone>", i) + len("</net.rptools.maptool.model.Zone>")
+    return zs, ze
+
+
+def tokens_in(zone):
+    """[(start, end, name, indent)] of every full Token element in a zone's tokenMap."""
+    out = []
+    a = zone.index("<tokenMap>")
+    b = zone.index("</tokenMap>")
+    for m in re.finditer(r"<net\.rptools\.maptool\.model\.Token>\n(\s*)<", zone[a:b]):
+        st = a + m.start()
+        en = zone.index("</net.rptools.maptool.model.Token>", st) + len("</net.rptools.maptool.model.Token>")
+        ind = m.group(1)
+        nm = re.search(r"\n" + ind + r"<name>([^<]*)</name>", zone[st:en])
+        out.append((st, en, nm.group(1) if nm else "", ind))
+    return out
+
+
+class Zone:
+    """Edits one zone's XML as a string (keeps every untouched byte identical)."""
+
+    def __init__(self, s, name):
+        self.name = name
+        self.zs, self.ze = zone_span(s, name)
+        self.x = s[self.zs:self.ze]
+
+    def put(self, s):
+        return s[:self.zs] + self.x + s[self.ze:]
+
+    def tok(self, name):
+        hits = [t for t in tokens_in(self.x) if t[2] == name]
+        if len(hits) != 1:
+            raise SystemExit(f"{self.name}: expected 1 token '{name}', found {len(hits)}")
+        return hits[0]
+
+    def edit_tok(self, name, fn):
+        st, en, _, ind = self.tok(name)
+        self.x = self.x[:st] + fn(self.x[st:en], ind) + self.x[en:]
+
+
+def set_field(t, ind, field, value):
+    pat = re.compile(r"(\n" + ind + "<" + field + r">)[^<]*(</" + field + ">)")
+    if not pat.search(t):
+        raise SystemExit(f"field {field} not found")
+    return pat.sub(lambda m: m.group(1) + str(value) + m.group(2), t, count=1)
+
+
+def set_prop(t, key, value):
+    pat = re.compile(r"(<string>" + re.escape(key.lower()) + r"</string>\s*<net\.rptools\.CaseInsensitiveHashMap_-KeyValue>"
+                     r"\s*<key>[^<]*</key>\s*<value class=\"string\">)[^<]*(</value>)")
+    if not pat.search(t):
+        raise SystemExit(f"property {key} not found")
+    return pat.sub(lambda m: m.group(1) + str(value) + m.group(2), t, count=1)
+
+
+def set_large(t, ind):
+    if re.search(r"\n" + ind + "<sizeMap/>", t):
+        return t.replace(ind + "<sizeMap/>", ind + "<sizeMap><entry><string>net.rptools.maptool.model.SquareGrid"
+                         "</string><net.rptools.maptool.model.GUID><baGUID>" + LARGE +
+                         "</baGUID></net.rptools.maptool.model.GUID></entry></sizeMap>", 1)
+    m = re.search(r"(\n" + ind + r"<sizeMap>.*?<baGUID>)[^<]*(</baGUID>)", t, re.S)
+    if not m:
+        raise SystemExit("sizeMap with a referenced GUID: not handled")
+    return t[:m.start()] + m.group(1) + LARGE + m.group(2) + t[m.end():]
+
+
+def hide_gm(t, ind):
+    return set_field(set_field(t, ind, "layer", "GM"), ind, "isVisible", "false")
+
+
+def move(t, ind, col, row):
+    return set_field(set_field(t, ind, "x", col * 100), ind, "y", row * 100)
+
+
+# ----------------------------------------------------------------------------- new tokens (append only)
+new_assets = {}
+
+
+def rptok_token(file, display, col, row, layer, visible, large=False):
+    z = zipfile.ZipFile(RPTOK / f"{file}.rptok")
+    xml = re.sub(r"^<\?xml[^>]*\?>\s*", "", z.read("content.xml").decode("utf-8"))
+    for n in z.namelist():
+        m = re.match(r"assets/([0-9a-f]{32})\.(\w+)$", n)
+        if m:
+            md5, ext = m.groups()
+            new_assets[md5] = ((f"<net.rptools.maptool.model.Asset>\n  <id>\n    <id>{md5}</id>\n  </id>\n"
+                                f"  <name>{file.lower()}</name>\n  <extension>{ext}</extension>\n"
+                                f"  <type>IMAGE</type>\n</net.rptools.maptool.model.Asset>\n"), ext, z.read(n))
+    xml = re.sub(r"<id>\s*<baGUID>[^<]*</baGUID>\s*</id>", '<id reference="../../net.rptools.maptool.model.GUID"/>', xml, count=1)
+    xml = re.sub(r"(<exposedAreaGUID>\s*<baGUID>)[^<]*(</baGUID>)", lambda m: m.group(1) + guid() + m.group(2), xml, count=1)
+    for f, v in (("x", col * 100), ("y", row * 100), ("name", display), ("layer", layer),
+                 ("isVisible", "true" if visible else "false")):
+        xml, n = re.subn(r"<" + f + r">[^<]*</" + f + ">", f"<{f}>{v}</{f}>", xml, count=1)
+        assert n == 1, (file, f)
+    if large:
+        assert "<sizeMap/>" in xml, file
+        xml = xml.replace("<sizeMap/>", "<sizeMap><entry><string>net.rptools.maptool.model.SquareGrid</string>"
+                          "<net.rptools.maptool.model.GUID><baGUID>" + LARGE +
+                          "</baGUID></net.rptools.maptool.model.GUID></entry></sizeMap>", 1)
+    return (f"<entry><net.rptools.maptool.model.GUID><baGUID>{guid()}</baGUID></net.rptools.maptool.model.GUID>"
+            f"{xml}</entry>")
+
+
+def count_entries(tm):
+    depth, n = 0, 0
+    for m in re.finditer(r"<(/?)entry\b[^>]*?(/?)>", tm):
+        if m.group(2):
+            continue
+        if m.group(1):
+            depth -= 1
+        else:
+            if depth == 0:
+                n += 1
+            depth += 1
+    return n
+
+
+def append_tokens(z, entries):
+    a = z.x.index("<tokenMap>") + len("<tokenMap>")
+    b = z.x.index("</tokenMap>")
+    existing = count_entries(z.x[a:b])
+    z.x = z.x[:b] + "".join(entries) + z.x[b:]
+    refs = "".join(f'<net.rptools.maptool.model.Token reference="../../tokenMap/entry[{existing + k + 1}]/'
+                   f'net.rptools.maptool.model.Token"/>' for k in range(len(entries)))
+    if '<tokenOrderedList class="linked-list"/>' in z.x:
+        z.x = z.x.replace('<tokenOrderedList class="linked-list"/>',
+                          f'<tokenOrderedList class="linked-list">{refs}</tokenOrderedList>', 1)
+    else:
+        z.x = z.x.replace("</tokenOrderedList>", refs + "</tokenOrderedList>", 1)
+
+
+# ----------------------------------------------------------------------------- Area (VBL / MBL / fog)
+def area_inner(xml):
+    return re.sub(r"^\s*<java\.awt\.geom\.Area>\s*|\s*</java\.awt\.geom\.Area>\s*$", "", xml)
+
+
+def materialize_mbl(topo_xml, terr_xml):
+    """MBL curves are XStream references into the VBL curves; write them out in full."""
+    blocks, cnt = {}, {}
+    for b, o in re.findall(r"(<sun\.awt\.geom\.Order(\d)>.*?</sun\.awt\.geom\.Order\2>)", topo_xml, re.S):
+        cnt[o] = cnt.get(o, 0) + 1
+        blocks[(o, cnt[o])] = b
+    out = re.sub(r'<sun\.awt\.geom\.Order(\d) reference="\.\./\.\./\.\./topology/curves/sun\.awt\.geom\.Order\d(?:\[(\d+)\])?"/>',
+                 lambda m: blocks[(m.group(1), int(m.group(2) or 1))], terr_xml)
+    if "reference=" in out:
+        raise SystemExit("MBL has references I cannot materialize")
+    return out
+
+
+def area_edit(work, area_xml, ops, tag):
+    f_in, f_out = Path(work) / f"{tag}_in.xml", Path(work) / f"{tag}_out.xml"
+    f_in.write_text(area_xml)
+    subprocess.run(java_tool(work) + ["edit", str(f_in) if area_xml else "-", str(f_out)] + [str(o) for o in ops],
+                   check=True, capture_output=True)
+    return area_inner(f_out.read_text())
+
+
+def replace_element(zx, tag, inner):
+    i = zx.index(f"<{tag}>")
+    j = zx.index(f"</{tag}>", i) + len(f"</{tag}>")
+    return zx[:i] + f"<{tag}>\n" + inner + f"\n</{tag}>" + zx[j:]
+
+
+def element(zx, tag):
+    i = zx.index(f"<{tag}>")
+    return zx[i:zx.index(f"</{tag}>", i) + len(f"</{tag}>")]
+
+
+# ----------------------------------------------------------------------------- checks
+def ref_check(content):
+    """Every XStream reference must resolve to a real (non-reference) element."""
+    root = ET.fromstring(content)
+    xs = XS(root)
+    bad, n = [], 0
+    for el in root.iter():
+        r = el.attrib.get("reference")
+        if r is None:
+            continue
+        n += 1
+        tgt = xs._walk(el, r)
+        if tgt is None or "reference" in tgt.attrib:
+            bad.append((el.tag, r, None if tgt is None else tgt.tag))
+    return n, bad
+
+
+def inspect_check(path):
+    p = subprocess.run([sys.executable, str(HERE / "cmpgn_inspect.py"), str(path), "--check"],
+                       capture_output=True, text=True)
+    tail = "\n".join(l for l in p.stdout.splitlines() if re.search(r"^\s*assets:", l))
+    return p.returncode == 0, tail
+
+
+def write_cmpgn(src, dst, content):
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
+        have = set(zin.namelist())
+        for item in zin.infolist():
+            if item.filename == "content.xml":
+                zout.writestr(item, content.encode("utf-8"))
+            else:
+                zout.writestr(item, zin.read(item.filename))
+        added = 0
+        for md5, (desc, ext, data) in new_assets.items():
+            if f"assets/{md5}" not in have:
+                zout.writestr(f"assets/{md5}", desc)
+                zout.writestr(f"assets/{md5}.{ext}", data)
+                added += 1
+    new_assets.clear()
+    return added
+
+
+# ----------------------------------------------------------------------------- the steps
+def step1_walls_fog(s, work, log):
+    z = Zone(s, "BloodOmenss")
+    topo = element(z.x, "topology")
+    terr = materialize_mbl(topo, element(z.x, "topologyTerrain"))
+    ops = []
+    for k, (x, y) in DOORS.items():
+        ops += ["sub", x - DOOR_MARGIN, y - DOOR_MARGIN, 111 + 2 * DOOR_MARGIN, 102 + 2 * DOOR_MARGIN]
+        log.append(f"opening {k}: rect x {x - DOOR_MARGIN}-{x + 111 + DOOR_MARGIN}, y {y - DOOR_MARGIN}-{y + 102 + DOOR_MARGIN}")
+    for k, (x, y, w, h) in EXTRA_OPEN.items():
+        ops += ["sub", x, y, w, h]
+        log.append(f"opening {k}: rect x {x}-{x + w}, y {y}-{y + h}")
+    for k, rects in EXTRA_WALLS.items():
+        for (x, y, w, h) in rects:
+            ops += ["add", x, y, w, h]
+        log.append(f"wall {k}: {len(rects)} rect(s) added to VBL and MBL")
+    vbl = area_edit(work, topo, ops, "vbl")
+    mbl = area_edit(work, terr, ops, "mbl")
+    z.x = replace_element(z.x, "topology", vbl)
+    z.x = replace_element(z.x, "topologyTerrain", mbl)
+    z.x = z.x.replace("<hasFog>false</hasFog>", "<hasFog>true</hasFog>", 1)
+    fog = area_edit(work, "", ["add", *ROOM_K], "fog")
+    z.x = replace_element(z.x, "exposedArea", fog)
+    log.append(f"fog ON, exposedArea = room K {ROOM_K}")
+    return z.put(s)
+
+
+def step2_blood_tokens(s, work, log):
+    z = Zone(s, "BloodOmenss")
+    for t in tokens_in(z.x):
+        if t[2].startswith("Door ActionPad"):
+            def f(tx, ind):
+                tx = hide_gm(tx, ind)
+                # token VBL (only AP10 has it): drop the field = no token VBL
+                tx = re.sub(r"\n" + ind + r"<vbl>.*?\n" + ind + r"</vbl>", "", tx, flags=re.S)
+                return tx
+            z.edit_tok(t[2], f)
+    log.append("11 Door ActionPads -> GM layer, hidden; AP10 token VBL removed")
+    for i, nm in enumerate(["Zombie", "Zombie 1", "Zombie 2", "Zombie 3", "Zombie 4", "Zombie 5"]):
+        z.edit_tok(nm, lambda tx, ind, i=i: move(hide_gm(tx, ind), ind, 34 + i % 3, 2 + i // 3))
+    log.append("6 zombies parked hidden on the GM layer at [34-36, 2-3] (east of the map image)")
+    z.edit_tok("Janus (Threshold Vision)", lambda tx, ind: move(hide_gm(tx, ind), ind, 16, 21))
+    log.append("Janus (Threshold Vision): M [16,12] -> T, design (13,18) = MT [16,21], GM layer, hidden (same token, macros kept)")
+    new = [
+        ("S7_Vercingetorix_Bound", "Vercingetorix, Bound", 13, 17, "GM", False, False),
+        ("S7_Thusnelda", "Thusnelda (if with the party)", 7, 18, "GM", False, False),
+        ("S7_Skeleton", "Skeleton 1", 11, 16, "GM", False, False),
+        ("S7_Skeleton", "Skeleton 2", 12, 18, "GM", False, False),
+        ("S7_Skeleton", "Skeleton 3", 16, 16, "GM", False, False),
+        ("S7_Skeleton", "Skeleton 4", 16, 18, "GM", False, False),
+        ("S6_Wraith", "Chieftain Wraith 1", 7, 17, "GM", False, False),
+        ("S6_Wraith", "Chieftain Wraith 2", 7, 19, "GM", False, False),
+        ("S6_Yochlol", "Yochlol (optional)", 27, 18, "GM", False, False),
+        ("S7_Mars", "Mars", 16, 26, "GM", False, True),
+        ("S6_Glabrezu", "Glabrezu (bargain only)", 19, 22, "GM", False, True),
+        ("S7_Caesar_Chain_Winch", "Chain Winch NW", 15, 23, "OBJECT", True, False),
+        ("S7_Caesar_Chain_Winch", "Chain Winch NE", 18, 23, "OBJECT", True, False),
+        ("S7_Caesar_Chain_Winch", "Chain Winch SW", 15, 26, "OBJECT", True, False),
+        ("S7_Caesar_Chain_Winch", "Chain Winch SE", 18, 26, "OBJECT", True, False),
+    ]
+    append_tokens(z, [rptok_token(*n) for n in new])
+    for n in new:
+        log.append(f"added {n[1]} ({n[0]}.rptok) at [{n[2]},{n[3]}] {n[4]}{' Large' if n[6] else ''}"
+                   f"{'' if n[5] else ' hidden'}")
+    return z.put(s)
+
+
+def step3_fort(s, work, log):
+    z = Zone(s, "Fort Vindula")
+    for nm in ("Stone_Golem 3", "Stone_Golem 4"):
+        z.edit_tok(nm, lambda tx, ind: set_prop(set_prop(set_large(hide_gm(tx, ind), ind), "HP", 178), "MaxHP", 178))
+    log.append("Stone_Golem 3 [239,65] and Stone_Golem 4 [235,62]: Large, GM, hidden, HP/MaxHP 178")
+    for i, nm in enumerate(("Stone_Golem", "Stone_Golem 1", "Stone_Golem 2", "Stone_Golem 5")):
+        z.edit_tok(nm, lambda tx, ind, i=i: set_field(move(hide_gm(tx, ind), ind, 226 + 2 * (i % 2), 72 + 2 * (i // 2)),
+                                                      ind, "name", f"{nm} (spare)"))
+    log.append("Stone_Golem, 1, 2, 5: renamed '(spare)', parked hidden at [226-228, 72-74]")
+    z.edit_tok("Thusnelda 1", lambda tx, ind: move(hide_gm(tx, ind), ind, 237, 64))
+    log.append("Thusnelda 1: village [238,40] -> stone ring [237,64], GM layer, hidden")
+    for nm in ("Bone Naga", "Bone Naga 1", "Bone Naga 2"):
+        z.edit_tok(nm, lambda tx, ind: set_large(hide_gm(tx, ind), ind))
+    log.append("Bone Naga x3: Large, GM layer, hidden (use 2 as decor; plan)")
+    z.edit_tok("Myling", lambda tx, ind: set_prop(set_prop(set_prop(set_prop(tx, "AC", 11), "HP", 13), "MaxHP", 13), "CR", "1/2"))
+    log.append("Myling [253,3]: AC 11, HP 13/13, CR 1/2 (final_statblocks.html)")
+    return z.put(s)
+
+
+def step4_pcs(s, work, log):
+    z = Zone(s, "Fort Vindula")
+    z.edit_tok("Tanis bint Abdmelqart", lambda tx, ind: set_field(tx, ind, "name", "Tanit bint Abdmelqart"))
+    z.edit_tok("Ursula Günther", lambda tx, ind: set_prop(
+        tx, "HP", re.search(r"<string>maxhp</string>.*?<value class=\"string\">([^<]*)<", tx, re.S).group(1)))
+    s = z.put(s)
+    log.append("Fort Vindula: 'Tanis bint Abdmelqart' -> 'Tanit bint Abdmelqart'; Ursula HP = MaxHP")
+    z = Zone(s, "0.0 Simple 5e Library")
+    z.edit_tok("Ursula Günther", lambda tx, ind: set_prop(
+        tx, "HP", re.search(r"<string>maxhp</string>.*?<value class=\"string\">([^<]*)<", tx, re.S).group(1)))
+    log.append("Library copy of Ursula: HP = MaxHP (Lib:Tanis / Lib:Tanit library tokens NOT renamed)")
+    return z.put(s)
+
+
+# ----------------------------------------------------------------------------- step 5: room objects (design doc)
+def marker_png(label, fill, ring):
+    """Own artwork: a round marker with the object code (no third-party image)."""
+    from PIL import Image, ImageDraw, ImageFont
+    import io
+    im = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse((4, 4, 123, 123), fill=fill, outline=ring, width=8)
+    try:
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 40 if len(label) <= 3 else 28)
+    except OSError:
+        font = ImageFont.load_default()
+    w = d.textlength(label, font=font)
+    d.text(((128 - w) / 2, 64 - 24 if len(label) <= 3 else 64 - 17), label, fill=ring, font=font)
+    b = io.BytesIO()
+    im.save(b, "PNG", optimize=True)
+    return b.getvalue()
+
+
+def xml_esc(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def plain_token(name, png, label, px, py, layer, visible, notes, gm_notes, size=50, props=None):
+    """A free-size (size x size px) token with our own marker image, built like MapTool's own XML."""
+    import hashlib
+    md5 = hashlib.md5(png).hexdigest()
+    new_assets[md5] = ((f"<net.rptools.maptool.model.Asset>\n  <id>\n    <id>{md5}</id>\n  </id>\n"
+                        f"  <name>{label.lower()}</name>\n  <extension>png</extension>\n"
+                        f"  <type>IMAGE</type>\n</net.rptools.maptool.model.Asset>\n"), "png", png)
+    pm = "".join(f"<entry><string>{k.lower()}</string><net.rptools.CaseInsensitiveHashMap_-KeyValue>"
+                 f"<key>{k}</key><value class=\"string\">{xml_esc(str(v))}</value>"
+                 f"</net.rptools.CaseInsensitiveHashMap_-KeyValue></entry>" for k, v in (props or {}).items())
+    xml = (f"<net.rptools.maptool.model.Token><id reference=\"../../net.rptools.maptool.model.GUID\"/>"
+           f"<beingImpersonated>false</beingImpersonated><exposedAreaGUID><baGUID>{guid()}</baGUID></exposedAreaGUID>"
+           f"<imageAssetMap><entry><null/><net.rptools.lib.MD5Key><id>{md5}</id></net.rptools.lib.MD5Key></entry></imageAssetMap>"
+           f"<x>{px}</x><y>{py}</y><z>0</z><anchorX>0</anchorX><anchorY>0</anchorY><sizeScale>1.0</sizeScale>"
+           f"<lastX>0</lastX><lastY>0</lastY><snapToScale>false</snapToScale><width>{size}</width><height>{size}</height>"
+           f"<isoWidth>{size}</isoWidth><isoHeight>{size}</isoHeight><scaleX>1.0</scaleX><scaleY>1.0</scaleY><sizeMap/>"
+           f"<snapToGrid>false</snapToGrid><isVisible>{'true' if visible else 'false'}</isVisible>"
+           f"<visibleOnlyToOwner>false</visibleOnlyToOwner><vblColorSensitivity>-1</vblColorSensitivity>"
+           f"<alwaysVisibleTolerance>2</alwaysVisibleTolerance><isAlwaysVisible>false</isAlwaysVisible>"
+           f"<name>{xml_esc(name)}</name><ownerList/><ownerType>0</ownerType><tokenShape>TOP_DOWN</tokenShape>"
+           f"<tokenType>OBJECT</tokenType><layer>{layer}</layer><propertyType>Basic</propertyType>"
+           f"<tokenOpacity>1.0</tokenOpacity><isFlippedX>false</isFlippedX><isFlippedY>false</isFlippedY>"
+           f"<isFlippedIso>false</isFlippedIso><uniqueLightSources class=\"linked-hash-map\"/><lightSourceList/>"
+           f"<hasSight>false</hasSight><notes>{xml_esc(notes)}</notes><gmNotes>{xml_esc(gm_notes)}</gmNotes>"
+           f"<gmNotesType>text/plain</gmNotesType><propertyMapCI><store>{pm}</store></propertyMapCI><state/>"
+           f"<macroPropertiesMap/><speechMap/></net.rptools.maptool.model.Token>")
+    return (f"<entry><net.rptools.maptool.model.GUID><baGUID>{guid()}</baGUID></net.rptools.maptool.model.GUID>"
+            f"{xml}</entry>")
+
+
+SOFT_LOCK_GM = ("Zachte grendel naar F (s7_kamers_ontwerp.md). Fase 0-1 (voor Vercingetorix): wie de inham of de kloof "
+                "instapt: DC 15 Wis; mislukt = bang tot einde volgende beurt en terug naar J; gelukt = mag in de inham "
+                "staan en F inkijken, elke beurt IN F kost 2d6 vuur. Vercingetorix zegt alleen: 'Not before me.' "
+                "Fase 2 (na Vercingetorix): warme wind, geen worp. Fase 3: Janus op MT [16,21], houdt niemand tegen. "
+                "Token weg (of naar GM-laag) in fase 2.")
+ADER_GM = ("[voorstel, check met GM] De Aderloper (kluwen bloedrank). Fase 1: I -> oostgang; fase 2: O6 -> J; fase 3: "
+           "inham van F. Wie hij raakt: DC 12 Dex of vastgegrepen (ontsnappen Athletics DC 12, 1 actie) en 1d6 "
+           "necrotisch. AC 10; weg met elk vuur, radiant of 5 schade. Pilaar in I verbrand: hij verschrompelt. "
+           "Bereikt hij F: lost op in het altaar, de slag versnelt.")
+TENSION_GM = ("Spanning (s7_finale_plan.md): 0-1 = Schoon, 2-3 = Duur, 4+ = Bijna mislukt; bij 6 sluit de zetel zich op "
+              "wie de speer vasthoudt. Teller staat in het label (zichtbaar voor iedereen) en in property Tension. "
+              "Aanpassen: macro 'Tension +1 / -1' op Lib:S7 (of rechtsklik > Edit > label).")
+
+
+def step5_objects(s, work, log):
+    sys.path.insert(0, str(HERE))
+    import s7_objects
+    z = Zone(s, "BloodOmenss")
+    objs = s7_objects.parse()
+    used = {}
+    entries = []
+    quad = [(25, 25), (0, 0), (50, 0), (0, 50), (50, 50)]
+    for o in objs:
+        c, r = o["cell"]
+        k = used.get((c, r), 0)
+        used[(c, r)] = k + 1
+        dx, dy = quad[k % len(quad)]
+        label = o["code"] + (o["name"].rsplit("_", 1)[1][0] if o["code"] in ("K3", "J4") else "")
+        png = marker_png(label, (40, 28, 20, 255) if o["visible"] else (60, 20, 20, 255),
+                         (214, 170, 80, 255) if o["visible"] else (230, 90, 90, 255))
+        entries.append(plain_token(o["name"], png, label, c * 100 + dx, r * 100 + dy, o["layer"], o["visible"],
+                                   o["notes"], o["gm_notes"]))
+    log.append(f"{len(objs)} S7_Obj_* tokens from s7_kamers_ontwerp.md (50x50 px markers, MapTool cell = design + 3, "
+               f"Notes EN for players, GM Notes NL); C1 on GM layer (hidden until seen)")
+    entries.append(plain_token("S7_Obj_T0_Soft_Lock", marker_png("T0", (90, 15, 15, 255), (255, 120, 60, 255)), "T0",
+                               1525, 2025, "OBJECT", True,
+                               "Red pressure fills the throat of stone, like heat with a face. It pushes back.",
+                               SOFT_LOCK_GM))
+    entries.append(plain_token("Aderloper", marker_png("AL", (70, 0, 10, 255), (220, 30, 40, 255)), "AL",
+                               2700, 1900, "GM", False, "A knot of blood-red vine, dragging itself along the veins.",
+                               ADER_GM, size=100))
+    entries.append(plain_token("S7 Tension", marker_png("SP", (20, 20, 50, 255), (200, 200, 255, 255)), "SP",
+                               1960, 2470, "OBJECT", True, "The ritual's tension.", TENSION_GM, size=100,
+                               props={"Tension": 0}))
+    append_tokens(z, entries)
+    log.append("added S7_Obj_T0_Soft_Lock (T, OBJECT), Aderloper (I, GM hidden), S7 Tension counter (F east, OBJECT)")
+    return z.put(s)
+
+
+STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--work", default=os.environ.get("S7_WORK", "/tmp/s7_build"))
+    ap.add_argument("--steps", default="1,2,3,4,5")
+    ap.add_argument("--fresh", action="store_true", help="start again from 3nov.cmpgn")
+    a = ap.parse_args()
+    work = Path(a.work)
+    work.mkdir(parents=True, exist_ok=True)
+    if a.fresh or not DST.exists():
+        shutil.copy2(SRC, DST)
+        print(f"copied {SRC.name} -> {DST.name}")
+    n0, bad0 = ref_check(zipfile.ZipFile(DST).read("content.xml").decode("utf-8"))
+    print(f"baseline references: {n0}, broken: {len(bad0)}")
+    for k in [int(x) for x in a.steps.split(",")]:
+        backup = work / f"s7_finale.before_step{k}.cmpgn"
+        shutil.copy2(DST, backup)
+        s = zipfile.ZipFile(backup).read("content.xml").decode("utf-8")
+        log = []
+        s = STEPS[k](s, work, log)
+        n, bad = ref_check(s)
+        added = write_cmpgn(backup, DST, s)
+        ok, tail = inspect_check(DST)
+        print(f"== step {k}: {STEPS[k].__name__}")
+        for line in log:
+            print("   " + line)
+        print(f"   new assets: {added}; references: {n} (broken {len(bad)}); --check: {'PASS' if ok else 'FAIL'}")
+        print("   " + tail.replace("\n", "\n   "))
+        if bad or not ok:
+            shutil.copy2(backup, DST)
+            print(f"   ROLLBACK: restored {backup.name}; first broken refs: {bad[:5]}")
+            sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
