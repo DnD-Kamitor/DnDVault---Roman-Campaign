@@ -217,11 +217,54 @@ het venster), bij de GM en bij de speler. Bestanden in `/tmp/claude-1000/s/13962
 - De drie ontwerp-plekken zijn zichtbaar als getekende muren; VBL zelf tekent MapTool alleen met de VBL-tool
   open. De VBL-controle blijft dus die op het bestand (zie "Drie controles").
 
+## Sfeer en ritueel (stap 8, prior-art top 10)
+
+Alles in de add-on `net.shadowofmars.lore` 0.2.0 (`scripts/maptool/s7_ritual.py`). Alleen de opbouw is
+geleend van Tdue21/MapTool-Notebook (MIT) en icarean/Time_tracker (CC0); geen code van AGPL of zonder licentie.
+Getest met de GM-server en een speler-client in MapTool 1.18.8 (`executeMacro`/`commitCommand`, dezelfde
+weg als een klik), uitslag per probe in de speler-client gelezen.
+
+| # | Onderdeel | Status | Bewijs (speler-client tenzij anders) |
+|---|---|---|---|
+| 1 | Hartslag-overlay (`html.overlay` "S7 Heartbeat") | werkt | overlay aanwezig; fase 0/1/2/3 = 20s / 3s / 1.4s dubbel / stil; dekking wisselt tussen twee metingen (dus het pulseert); "uit" sluit hem bij spelers |
+| 2 | Rode gloed vanuit F (lichtgroep S7, 10/25/45 ft) | werkt | token "S7 Red Glow" heeft 1 licht na elke fase-wissel; beeld niet bekeken (render van de speler bleef zwart, zie onder) |
+| 3 | Portaal South Grove > schedelheuvel > K | werkt | portaal 1: 5 PC's op de heuvel (240,103 e.o.); portaal 2: speler wisselt naar BloodOmenss, PC's in K (7-8,17-19); HP gelijk |
+| 4 | GM-ritueelpaneel (spanning, stappen, gaven, sabotage max -2) | werkt | frame "S7 Ritual" alleen bij de GM, niet in de framelijst van de speler; sabotage-limiet, stappen, gaven (Feather 1x) in chat |
+| 5 | Vision NIGHT | als knop, standaard UIT | aan: zicht Normal + fakkel; uit: oud zicht terug (Ursula Darkvision 120 terug) |
+| 6 | Omgevingsgeluid | overgeslagen (opdracht) | |
+| 7 | Initiatief "Hide NPCs" | aan op 7 kaarten | speler ziet "Myling(hidden)", "Mars(hidden)" |
+| 8 | Halo's | werkt | winch op slot = goud, Mars fase 3 = rood, Vercingetorix grijs, Aderloper rood; terugzetten werkt |
+| 9 | Lore-popups met tier 2 (geen Listen-knop) | werkt | 27 objecten met tier-2-tekst; knop zet state Lore2, controle in GM Notes klopt |
+| 10 | Fog en templates | handmatig | MapTool 1.18 heeft geen rechthoek-`exposeFOW`; kijk-knoppen per kamer staan in het paneel; templates teken je zelf |
+
+Fouten onderweg en opgelost: `json.get` op `macro.args` (args kwamen als array), `setLabel`/`moveToken`
+met een kaartnaam-argument (bestaat niet in 1.18; nu eerst naar de juiste kaart wisselen en daarna terug),
+`html.overlay` gaf een URISyntaxException (nu de `[overlay(...)]`-rolloptie).
+
+Niet bekeken: het hartslag-effect met het oog op de kaart (de kaart-render van de speler in de test bleef zwart;
+de overlay zelf is via de pagina gelezen). Dat kijk je het snelst zelf.
+
+## Handouts-kaart (stap 9)
+
+Bron: `scripts/maptool/s7_handouts_people.json` (per regel een verwijzing naar `CAMPAIGN_LOG.md`).
+
+- Rijen per sessie met labels ("Session 1" .. "Session 6"); links de handouts, rechts "People we met".
+- 7 handouts die echt gegeven zijn liggen zichtbaar, met plaatje als Handout + Portrait en Engelse Notes.
+- 24 niet gegeven of prive (alleen voor een speler) liggen op de GM-laag, onzichtbaar. Prive tonen:
+  rechtsklik > Show Handout, of het token zichtbaar maken.
+- 17 NPC's met portret, Notes (wat de groep weet) en GM Notes (geheimen, NL), status als state
+  Alive/Dead (nieuw: Alive groen, Missing oranje; Dead bestond al). 13 levend, 4 dood.
+- De 19 oude handout-achtergronden staan nu op de GM-laag, verborgen (niet weggegooid).
+- Eigenaar: GM. Getest als speler: speler ziet 24 tokens, bezit er 0 (kan niet verplaatsen).
+- `--check`: 0 missing, 0 not-in-assetMap.
+
+Te checken door Chris: handout 04 (gegeven?), Wight-General "dood", Hild ontmoet; zie de JSON-notities.
+
 ## Wat niet getest is
 
 - Een echte muisklik door een mens (de knoppen gingen via dezelfde functie als een klik).
 - Spelers op een andere computer; meer dan één speler.
-- Lore tier 2 en audio (geen URL; geen object heeft al `<!--tier2-->`-tekst in de GM Notes).
+- Audio (geen URL).
 - De ingebouwde marker-hover met Notes voor spelers.
 - Lopen met een token door de openingen in MapTool (beweging met MBL): alleen op het bestand getoetst.
 

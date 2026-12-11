@@ -1074,7 +1074,7 @@ def step9_handouts(s, work, log):
         labels.append(_label(f"Session {s_}", 40, y + 150))
     col = {}
     gm_row_y = 200 + 6 * ROW + 120
-    labels.append(_label("GM only: not given yet, or private (show by hand)", 40, gm_row_y - 40, 22))
+    # no label on the GM row: labels are public and would tell players that more handouts exist
     gx = X0
     n_h = n_hidden = 0
     for h in spec["handouts"]:
