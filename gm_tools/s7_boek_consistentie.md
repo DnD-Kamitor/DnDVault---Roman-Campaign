@@ -84,7 +84,7 @@ maar wel openbaar op GitHub. Die heb ik meegenomen voor zover ze feiten bevatten
 - `campaign_so_far.qmd`, online als "The Campaign So Far", bovenaan het GM-deel.
 - `gm_tools/chapter06_finale.qmd`, online als "Session 7, the Finale", na de handouts van hoofdstuk 5.
 - Beide staan in `_quarto.yml`. Links naar HTML-bestanden gaan binnen de site. Links naar Markdown gaan naar GitHub.
-- Status van de nachtrapporten bij het schrijven: de walkthrough scènes en puzzels en de audit spreuken en statblokken staan er. De walkthrough rollenspel en de geschiedenis waren nog niet gepusht; die staan als "being written" in de tabel.
+- Status van de nachtrapporten bij het schrijven: de walkthrough scènes en puzzels en de audit spreuken en statblokken staan er. De walkthrough rollenspel en de geschiedenis kwamen later binnen en staan nu ook als "Ready".
 
 ## Vragen voor Chris
 
