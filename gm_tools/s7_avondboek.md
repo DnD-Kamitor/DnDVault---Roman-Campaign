@@ -127,16 +127,20 @@ Vercingetorix, ●-momenten in F, epiloog.
 
 | Tafeltijd | Moet gebeurd zijn | Zo niet |
 |---|---|---|
-| **1:40** | Pauze voorbij, de groep staat in **J** | Schrap I. Pauze korter (10 min). Duel op 2 rondes. |
-| **2:30** | **Initiatief in F** | Glabrezu weg, Janus in één regel, ○-momenten aan de wanden van J weg. |
+| **1:40** | Pauze voorbij, **scène 5 begint** (iemand spreekt Vercingetorix aan of loopt naar de baar) | Pauze korter (10 min). Zijkamers: één zin per kamer (A2, stap 0). Duel op 2 rondes. |
+| **2:30** | **Initiatief in F** | Glabrezu weg, Janus in één regel. |
 | **3:15** | **De speer is gebroken** | Vangnet "Enough" (A4, punt 1). Geen discussie, direct doen. |
 
-Tussenstappen (zacht, telkens uiterlijk): 0:45 uit de Zuidelijke Gaard · 1:00 over de brug, in K · 1:15 beslissen over I ·
-1:25 pauze begint (met I: 1:30) · 2:20 uit J, bij Janus · 3:25 epiloog begonnen.
+Tussenstappen (zacht, telkens uiterlijk), met wat je dan schrapt (ronde 9: elke schrap op het vroegste moment waarop
+hij nog iets doet): 0:45 uit de Zuidelijke Gaard (zo niet: nu de 10-min-versie) · 1:00 over de brug, in K (zo niet:
+brug in één worp per speler) · 1:15 beslissen over I (nog niet klaar in K: I vervalt) · 1:25 pauze begint (met I:
+1:30) · 2:20 uit J, bij Janus (zo niet: hij knielt bij de volgende treffer, ook in een volledig gevecht; ○-momenten
+aan de wanden weg) · 3:25 epiloog begonnen.
 
 ### A2. Schrapvolgorde bij uitloop (in deze volgorde) {#a2}
 
 0. Lore-extra's (de clips) en de ○-momenten aan de wanden van J (Iris' buit, Ursula's ever-standaard).
+   Zijkamers die de spelers toch willen zien: één zin en één object per kamer, geen clip.
 1. Kamer I (Bloedgroei).
 2. Het Glabrezu-koopje (vervalt toch al als Rivia de box in J opent).
 3. Zuidelijke Gaard naar 10 minuten (de 10-min-versie, zie scène 1).
@@ -162,10 +166,14 @@ Tussenstappen (zacht, telkens uiterlijk): 0:45 uit de Zuidelijke Gaard · 1:00 o
   van verder weg.
 - **Ares-bloed (Iris):** alleen voordeel op Cha als Iris Mars toespreekt. Het oude nadeel vervalt. (check met GM)
 - **Regels 2014** (DMG 2014, de DC's zijn daarop gebouwd), tenzij Chris anders zegt (zie deel D).
+- **Splitst de groep:** wissel elke 5 minuten van groep; de klokken in A1 lopen voor iedereen. Wie de box draagt,
+  bepaalt waar de hartslag en de box-regels gelden.
 
 ### A4. Vangnetten: de speer breekt altijd {#a4}
 
-1. **3:15, "Enough".** Is de speer om 3:15 nog heel: Mars laat zijn pilum zakken. Alle open stappen lukken meteen.
+1. **3:15, "Enough".** Kijk aan het eind van de ronde die om 3:15 loopt. Is de speer dan nog heel: Mars laat zijn
+   pilum zakken. Alle open stappen lukken meteen. Is de speer niet in F (iemand rende ermee weg): hij ligt vanzelf op
+   het aambeeld.
    Zit niemand in de zetel: eerst mag iemand vrijwillig gaan zitten, anders wie de speer het laatst aanraakte, anders
    wie het dichtst bij de zetel staat. De volgende slag op het aambeeld lukt vanzelf. **De graad gaat één stap omlaag.**
 
@@ -265,6 +273,9 @@ Queen-zegen). (check met GM)
 > *"Put the spear on the stone. My blood breaks it, and the war ends with me. Isn't that what you came for?"*
 
 Als hij alleen ging (standaard): hij bloedt al een tijdje, zijn handen trillen.
+
+**Gaan ze niet naar de Gaard** (voorstel, check met GM): hij sterft daar alleen; afloop "Dood" hieronder. Ze horen het
+zingen stoppen. Verder naar scène 2.
 
 **MapTool:** Fort Vindula, de steenring (ForestRitualSite). Token **Thusnelda**: knop
 `Ritual clock: start (2 rounds, village hostile)` bij binnenkomst, dan elke ronde `Ritual clock: next round`.
@@ -393,6 +404,9 @@ ze zelf: *"Home. Put the home-rune in the wall."* Wie de biecht hoorde: voordeel
 > Somewhere below, something has heard you knock.*
 
 Na twee verkeerde pogingen zeggen de hoofdmannen het zelf.
+
+**Vallen ze de hoofdmannen aan** (of Turn Undead): één ronde, elk één Life Drain (Wraith, +6, 4d8+3 necrotic, DC 14
+Con of max HP omlaag), dan vervagen ze in de botten. Geen gevecht. Daarna geldt de terugval in de hintladder.
 
 **Juiste nis (OTHALAN):**
 
@@ -547,13 +561,18 @@ worden: **één Dread Spatha per ronde** (+9, 1d8+5 slash + 2d8 necrotic), geen 
 
 **Hij knielt ook zonder duel** als iemand een zon-geraakt wapen laat zien en belooft de speer te breken. Geen worp.
 
-**Wil niemand de laatste slag geven** (voorstel, check met GM): hij steekt zelf de laatste schaal aan en stapt in het
-goud. Het verhaal stopt niet op een weigering; F gaat open.
+**Wil niemand de laatste slag geven** (voorstel, check met GM): hij steekt zelf de koude schalen aan, in de goede
+volgorde, en knielt in het goud. **Lees dan toch "De laatste minuut"** (zijn uitleg is de enige bron voor het ritueel),
+daarna as. Het verhaal stopt niet op een weigering; F gaat open.
+
+**Willen ze hem meenemen:** hij kan J niet uit; de baar houdt hem. *"Two hundred years I have tried that door."*
+(check met GM)
 
 **Volledig gevecht** alleen als de groep weigert te praten: CR 11, AC 18, HP 150, 3 aanvallen, Fear Aura (DC 15 Wis),
 `Command the Fallen` (1d4 skeletten), Relentless. Gebruik **niet** het token *Vercingetorix the Red*. Valt het vol
 gevecht te makkelijk uit (Twilight Sanctuary, Spirit Guardians): de knop `Legendary: Spatha (1), full fight only` geeft
 hem één extra Dread Spatha aan het eind van de beurt van een ander (nooit in het duel; check met GM).
+Om 2:20 (A1): hij knielt bij de volgende treffer en de laatste minuut begint.
 
 **De laatste minuut (nooit schrappen):**
 
@@ -601,7 +620,8 @@ Wie zijn laatste woorden hoorde: voordeel op de Bloedstap.
 
 **De zachte grendel (al de hele avond):** vóór Vercingetorix' dood kan niemand F in. Wie de inham of de kloof in
 stapt: DC 15 Wis of bang en terug. Gelukt: je mag F inkijken, maar elke beurt in F kost 2d6 vuur. Vercingetorix:
-*"Not before me."* Na zijn dood: geen worp. MapTool: token **S7_Obj_T0_Soft_Lock** (GM Notes).
+*"Not before me."* Na zijn dood: geen worp. MapTool: token **S7_Obj_T0_Soft_Lock** (GM Notes). Wie vroeg in F
+staat: Mars verschijnt nog niet, het altaar gloeit alleen; de zetel en de winches doen nog niets.
 
 **Janus (lees voor):** hartslag `3 silence`.
 
@@ -617,7 +637,8 @@ de vraag hierboven.
 
 **Gevolg:** een eerlijk antwoord (een naam, of "we don't know yet, but someone will") = de deur gaat open en Julia Jana
 krijgt voordeel op één ritueelworp. Liegen of weglachen: hij laat ze toch door (*"Then you will answer it inside."*),
-zonder voordeel. Janus houdt niemand tegen. Tegen Julia alleen: *"Hold it open for them as long as you can. Then let
+zonder voordeel. Janus houdt niemand tegen. Vallen ze hem aan: het wapen gaat door hem heen als door een open deur;
+hij stelt de vraag opnieuw. Tegen Julia alleen: *"Hold it open for them as long as you can. Then let
 them close it themselves."*
 
 **Hintladder (Janus):** (1) hij wacht, beide gezichten kijken · (2) *"Say who might pay it."* · (3) *"Then you will
@@ -695,7 +716,8 @@ box bij initiatief. Daarna sabotage (max −2).
 | **2. Bloed** | 1 actie binnen 5 ft van het altaar, de ronde na stap 1. | **DC 14** Religion, Arcana of Performance. Voordeel (één, stapelt niet): Vercingetorix' woorden gehoord, of de biecht, of Janus' voordeel. **+2** met het amberen OTHALAN-teken. | Mars: `Mars phase 3: bloodline severed` |
 | **3. Lijst** | (a) iemand gaat in de ijzeren zetel zitten (actie, geen worp), (b) daarna, ook in dezelfde ronde, slaat een andere PC de speer op het aambeeld. | (b) aanval tegen **AC 10** met een magisch, zon-geraakt of spreuk-wapen (Rivia's handschoenen tellen; de ram-oog-kling uit E telt), of **DC 15 Str** met iets anders. | Paneel: Ritual step `next` |
 
-- Stap te vroeg: *"Not yet. You have not even held me."* Actie weg, geen Spanning.
+- Stap te vroeg: *"Not yet. You have not even held me."* Actie weg, geen Spanning. Dat geldt ook voor de speer
+  breken vóór stap 3, waar dan ook: hij buigt niet, de klap komt terug in de arm (geen schade).
 - Wie in de zetel zit, vecht niet meer en wordt niet aangevallen.
 - Ursula mag de speer breken met haar bijl (automatisch raak, de bijl breekt mee; daarna DC 14 Wis of 1 ronde
   razernij), of de bijl houden.
@@ -750,7 +772,10 @@ Frame. He told you."*
   aanvallen per PC per ronde" blijft.
   **T1 is optioneel** (alleen als het ritueel te makkelijk loopt): knop `Lair (T1): pawl slips`, op initiatief 20, fase 1
   en 2, hooguit één keer per ritueel. Eén vastgezette winch springt los, tenzij er iemand binnen 5 ft van die winch
-  staat. Niet willen: gewoon nooit klikken.
+  staat. Niet willen: gewoon nooit klikken. **Glipt er een pal** (ronde 9, check met GM): klik `Unlock chain` op die
+  winch en `Mars phase 1: chains loose` (de unlock-knop zet de fase niet zelf terug). Mars heeft weer AC 22 en 4 Pilum,
+  maar **geen** Legendary Resistance terug. Stap 1 is weer open (DC 13); stap 2 kan pas de ronde nadat alle vier weer
+  vast zitten. Geen Spanning. (Ronde 9 las de save: zonder eigenschap `MarsT2` rolt de knop 4.)
 
 - **War Cry (Recharge 5-6):** binnen 30 ft, DC 18 Wis of frightened 1 minuut (opnieuw redden eind eigen beurt).
   Frightened = nadeel op aanvallen **en** ability checks zolang hij in zicht is. Immuun: Ursula in rage en de drager
