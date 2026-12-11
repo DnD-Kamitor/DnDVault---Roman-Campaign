@@ -51,19 +51,27 @@ HB_MTS = r"""[h: a = macro.args]
 [h: anim = "beat " + per + " infinite ease-out"]
 [h, if(s == 2): anim = "dbl " + per + " infinite ease-out"]
 [h, if(s == 3): anim = "none"]
-[h: al = 0.35 + 0.08 * t]
-[h, if(al > 0.85): al = 0.85]
+[h: al = 0.6 + 0.05 * t]
+[h, if(al > 0.9): al = 0.9]
 [h: op = "1"]
-[h, if(s == 3): op = "0.35"]
-[h: css = "html,body{background:transparent;margin:0;padding:0;height:100%;overflow:hidden;--pointermap:pass;} #v{position:fixed;top:0;left:0;right:0;bottom:0;--pointermap:pass;pointer-events:none;opacity:" + op + ";background:radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(150,0,0," + al + ") 100%);animation:" + anim + ";} @keyframes beat{0%{opacity:.12}7%{opacity:1}28%{opacity:.3}100%{opacity:.12}} @keyframes dbl{0%{opacity:.15}8%{opacity:1}18%{opacity:.35}26%{opacity:.95}45%{opacity:.25}100%{opacity:.15}}"]
+[h, if(s == 3): op = "0.55"]
+[h: css = "html,body{background:transparent;margin:0;padding:0;height:100%;overflow:hidden;--pointermap:pass;} #v{position:fixed;top:0;left:0;right:0;bottom:0;--pointermap:pass;pointer-events:none;opacity:" + op + ";background:radial-gradient(ellipse at center, rgba(0,0,0,0) 35%, rgba(170,0,0," + al + ") 100%);animation:" + anim + ";} @keyframes beat{0%{opacity:.45}7%{opacity:1}28%{opacity:.6}100%{opacity:.45}} @keyframes dbl{0%{opacity:.45}8%{opacity:1}18%{opacity:.6}26%{opacity:.95}45%{opacity:.5}100%{opacity:.45}}"]
 [h: page = "<html><head><style>" + css + "</style></head><body><div id='v' data-stage='" + s + "' data-tension='" + t + "'></div></body></html>"]
 [h, if(show), code: {[overlay("S7 Heartbeat", "zorder=5"): {[r: page]}]};{[h, if(isOverlayRegistered("S7 Heartbeat")): closeOverlay("S7 Heartbeat")]}]
 """
 
 # on every client at load (also a player who joins late): restore the heartbeat from the stored stage
-ONINIT_MTS = r"""[h: s = getLibProperty("HBStage", "Lib:ShadowOfMars")]
+# QA 11 dec: at campaign load the Lib: token may not be indexed yet -> guard, or MapTool shows an error dialog
+ONINIT_MTS = r"""[h: lt = json.get(getInfo("client"), "library tokens")]
+[h: ok = 0]
+[h, if(json.type(lt) == "OBJECT" || json.type(lt) == "ARRAY"): ok = json.contains(lower(lt), "lib:shadowofmars")]
+[h: s = -1]
+[h: t = 0]
+[h, if(ok), code: {
+  [h: s = getLibProperty("HBStage", "Lib:ShadowOfMars")]
+  [h: t = getLibProperty("HBTension", "Lib:ShadowOfMars")]
+};{}]
 [h, if(s == ""): s = -1]
-[h: t = getLibProperty("HBTension", "Lib:ShadowOfMars")]
 [h, if(t == ""): t = 0]
 [h: go = 0]
 [h, if(number(s) >= 0): go = 1]
@@ -104,7 +112,7 @@ def ritual_mts():
     """The GM panel (frame5). Every link calls ract@lib, which acts and redraws this panel."""
     L = ['[h: assert(isGM(), "S7 ritual panel: GM only.", 0)]'] + _state_lines()
     L.append('[h: steps = "' + ",".join(STEPS) + '"]')
-    L.append('[h: p = "<html><head><title>S7 Ritual</title></head><body style=\'background:#1d1512;color:#eadbc0;font-family:sans-serif;font-size:11px;padding:4px\'>"]')
+    L.append('[h: p = "<html><head><title>S7 Ritual</title><style>a{color:#ffcc66;}</style></head><body style=\'background:#1d1512;color:#eadbc0;font-family:sans-serif;font-size:11px;padding:4px\'>"]')
     # heartbeat
     L.append('[h: p = p + "<b>Heartbeat</b> (overlay + red light from F): now " + if(hb < 0, "OFF", "phase " + hb) + "<br>"]')
     hbl = " + \" \" + ".join(link(lbl, "hb", v) for lbl, v in (("off", -1), ("0 slow", 0), ("1 fast", 1), ("2 double", 2), ("3 silence", 3)))
@@ -120,7 +128,7 @@ def ritual_mts():
             L.append('[h: s' + code.lower() + ' = v]')
         L.append('[h: p = p + if(v == 1, "&#9745; ", "&#9744; ") + ' + link(txt, "sab", code) + ' + "<br>"]')
     L.append('[h: red = sh + sm][h, if(red > 2): red = 2]')
-    L.append('[h: p = p + "Done: " + sn + if(sn > 3, " (more than 3: the players choose 3)", "") + ". At ritual start: -" + red + " Tension " + ' + link("apply now", "sabapply", "") + ' + "<hr>"]')
+    L.append('[h: p = p + "Done: " + sn + if(sn > 3, " (more than 3: the players choose 3)", "") + ". At ritual start: -" + red + " Tension " + if(getLibProperty("SabApplied", L) == 1, "<i>(applied; Tension reset clears this)</i>", ' + link("apply now", "sabapply", "") + ') + "<hr>"]')
     # ritual steps, winches, Mars
     L.append('[h: p = p + "<b>Ritual step</b>: " + listGet(steps, number(st)) + " " + ' + link("next", "step", 1) + ' + " " + ' + link("back", "step", -1) + ' + "<br>"]')
     L.append('[h: p = p + "Winches locked: " + wn + "/4 | Mars phase: " + mf + " | Sun-Path: " + if(sp == "", "-", sp) + " " + ' + link("reset Sun-Path", "sunreset", "") + ' + "<hr>"]')
@@ -166,7 +174,7 @@ def ract_mts():
     L.append('[h, if(a == "hbgmoff" && isOverlayRegistered("S7 Heartbeat")): closeOverlay("S7 Heartbeat")]')
     # tension (same text as the S7 Tension token buttons)
     L.append('[h, if(a == "tension"), code: {'
-             '[h, if(number(v) == 0): t = 0; t = t + number(v)][h, if(t < 0): t = 0][h, if(t > 6): t = 6]'
+             '[h, if(number(v) == 0): t = 0; t = t + number(v)][h, if(number(v) == 0): setLibProperty("SabApplied", 0, L)][h, if(t < 0): t = 0][h, if(t > 6): t = 6]'
              '[h: setProperty("Tension", t, tid, ' + M + ')][h: setLabel("Tension " + t + "/6", tid)]'
              '[h: broadcast("<b>Tension " + t + "/6</b>: outcome so far <b>" + if(t <= 1, "Clean", if(t <= 3, "Costly", "Nearly failed")) + "</b>" + if(t >= 6, " | <b>6: the seat closes on whoever holds the spear.</b>", ""), "gm")]'
              '[h: broadcast("<i>Tension: " + t + " / 6</i>")]'
@@ -176,10 +184,12 @@ def ract_mts():
     # sabotage
     L.append('[h, if(a == "sab"), code: {[h: x = getLibProperty("Sab" + v, L)][h, if(x == 1): x = 0; x = 1][h: setLibProperty("Sab" + v, x, L)]'
              '[h: broadcast("<b>Sabotage " + v + "</b>: " + if(x == 1, "done", "undone") + ".", "gm")]};{}]')
-    L.append('[h, if(a == "sabapply"), code: {[h: x = getLibProperty("SabH", L)][h, if(x == ""): x = 0][h: y = getLibProperty("SabM", L)][h, if(y == ""): y = 0]'
+    # QA 11 dec: a second click on "apply now" used to subtract again; now it applies once until Tension reset.
+    L.append('[h, if(a == "sabapply" && getLibProperty("SabApplied", L) == 1), code: {[h: a = "none"][h: broadcast("<b>Sabotage</b> was already applied. Use Tension reset first to apply again.", "gm")]};{}]')
+    L.append('[h, if(a == "sabapply"), code: {[h: setLibProperty("SabApplied", 1, L)][h: x = getLibProperty("SabH", L)][h, if(x == ""): x = 0][h: y = getLibProperty("SabM", L)][h, if(y == ""): y = 0]'
              '[h: r = number(x) + number(y)][h, if(r > 2): r = 2][h: t = t - r][h, if(t < 0): t = 0]'
              '[h: setProperty("Tension", t, tid, ' + M + ')][h: setLabel("Tension " + t + "/6", tid)][h: setLibProperty("HBTension", t, L)]'
-             '[h: broadcast("<b>Sabotage applied</b>: -" + r + " Tension, now " + t + "/6.", "gm")]};{}]')
+             '[h: broadcast("<b>Sabotage applied</b>: -" + r + " Tension, now " + t + "/6.", "gm")][h: broadcast("<i>Tension: " + t + " / 6</i>")]};{}]')
     # ritual step
     L.append('[h, if(a == "step"), code: {[h: st = number(st) + number(v)][h, if(st < 0): st = 0][h, if(st > 3): st = 3][h: setLibProperty("RitStep", st, L)]'
              '[h: broadcast("<b>Ritual step</b>: " + listGet("' + ",".join(STEPS) + '", st), "gm")]};{}]')
@@ -202,8 +212,10 @@ def ract_mts():
              '[h, if(id != ""): moveToken(number(listGet(c, 0, ":")), number(listGet(c, 1, ":")), 0, id)]'
              '[h, if(id != ""): moved = listAppend(moved, n)]}]'
              '[h: x0 = number(listGet(listGet(cells, 0, ";"), 0, ":"))][h: y0 = number(listGet(listGet(cells, 0, ";"), 1, ":"))]'
-             '[h: execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", "' + FORT + '", "x", x0, "y", y0)), 0, "all")]'
-             '[h: broadcast("<b>Portal</b> South Grove to skull hill: " + moved, "gm")]};{}]')
+             # QA 11 dec: tokens moved by macro do not clear fog; players saw black until they clicked a token
+             '[h, if(moved != ""): exposePCOnlyArea("' + FORT + '")]'
+             '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", "' + FORT + '", "x", x0, "y", y0)), 0, "all")]'
+             '[h: broadcast("<b>Portal</b> South Grove to skull hill: " + if(moved == "", "<b>no PC tokens found on ' + FORT + '; nothing moved, views unchanged.</b>", moved), "gm")]};{}]')
     L.append('[h, if(a == "portal" && v == "2"), code: {'
              '[h: setCurrentMap("' + FORT + '")][h: cells = "' + kk + '"][h: i = 0][h: moved = ""][h: setMapVisible(1, ' + M + ')]'
              '[h, foreach(n, "' + pcs + '"), code: {[h: id = findToken(n, "' + FORT + '")]'
@@ -211,8 +223,9 @@ def ract_mts():
              '[h, if(id != ""): moveTokenToMap(id, ' + M + ', number(listGet(c, 0, ":")), number(listGet(c, 1, ":")))]'
              '[h, if(id != ""): moved = listAppend(moved, n)]}]'
              '[h: x0 = number(listGet(listGet(cells, 0, ";"), 0, ":"))][h: y0 = number(listGet(listGet(cells, 0, ";"), 1, ":"))]'
-             '[h: execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", x0, "y", y0)), 0, "all")]'
-             '[h: broadcast("<b>Portal</b> skull hill to K: " + moved, "gm")][h: cm = ' + M + ']};{}]')
+             '[h, if(moved != ""): exposePCOnlyArea(' + M + ')]'
+             '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", x0, "y", y0)), 0, "all")]'
+             '[h: broadcast("<b>Portal</b> skull hill to K: " + if(moved == "", "<b>no PC tokens found on ' + FORT + '; nothing moved, views unchanged.</b>", moved), "gm")][h: cm = ' + M + ']};{}]')
     # room view
     rooms = ";".join(f"{r}:{x}:{y}" for r, (x, y) in ROOMS.items())
     L.append('[h, if(a == "look"), code: {[h: rr = "' + rooms + '"][h: x0 = 0][h: y0 = 0]'
@@ -255,7 +268,7 @@ def light_sources_xml(guid):
                     <width>0.0</width>
                     <arcAngle>90.0</arcAngle>
                     <paint class="net.rptools.maptool.model.drawing.DrawableColorPaint">
-                      <color>{_argb(0x70, 0xB0, 0x00, 0x00)}</color>
+                      <color>{_argb(0xB0, 0xFF, 0x30, 0x10)}</color>
                     </paint>
                     <lumens>100</lumens>
                     <isGM>false</isGM>

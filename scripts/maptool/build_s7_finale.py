@@ -67,7 +67,11 @@ DOORS = {"D1": (2147, 425), "D2": (2049, 1323), "D3": (1752, 1417), "D4": (1644,
 # 100 px gap offset half a cell, so both cell centres touch a wall line and MapTool's movement check blocks it.
 EXTRA_OPEN = {"H entrance": (2230, 2080, 150, 170),
               # F to E: short corridor from F's SE corner (design col 16-17 row 24); a wall band across it at y 2817.
-              "F-E corridor": (1964, 2700, 92, 140)}
+              "F-E corridor": (1964, 2700, 92, 140),
+              # QA 11 dec (player drag test): the corridor from M's east exit north to N has two short hand-drawn
+              # stubs across it at y 1011-1030 (x 2244-2265). Cell centres there sit 4 px from the west wall, so
+              # MapTool's movement check stopped every token at (22,10): N was unreachable. Cut only inside the corridor.
+              "M-N corridor stubs": (2247, 995, 105, 45)}
 # Extra walls: drawn on the map but without VBL/MBL in 3nov, so B, A and the zigzag corridor were one open space.
 # Design (O12): the diagonal wall between B and A is bricked up. B's east wall separates B from the zigzag corridor.
 def _diag(x0, y0, x1, y1, n=14, s=26):
@@ -365,6 +369,11 @@ def step2_blood_tokens(s, work, log):
                 return tx
             z.edit_tok(t[2], f)
     log.append("11 Door ActionPads -> GM layer, hidden; AP10 token VBL removed")
+    # QA 11 dec: each pad still carries its own token MBL (and VBL), so players could not walk through any opening.
+    # Park pads 1-10 east of the map image (like the zombies). Pad 11 stays: it keeps the outer gate of A shut.
+    for i in range(1, 11):
+        z.edit_tok(f"Door ActionPad {i}", lambda tx, ind, i=i: move(tx, ind, 38 + (i - 1) % 5, 6 + 2 * ((i - 1) // 5)))
+    log.append("Door ActionPads 1-10 parked at [38-42, 6/8] (their token MBL blocked players in every opening); pad 11 kept")
     for i, nm in enumerate(["Zombie", "Zombie 1", "Zombie 2", "Zombie 3", "Zombie 4", "Zombie 5"]):
         z.edit_tok(nm, lambda tx, ind, i=i: move(hide_gm(tx, ind), ind, 34 + i % 3, 2 + i // 3))
     log.append("6 zombies parked hidden on the GM layer at [34-36, 2-3] (east of the map image)")
@@ -688,26 +697,29 @@ def step6_macros(s, work, log):
 # ----------------------------------------------------------------------------- step 7: ownership, Lore2, lore popup
 PCS = ("Iris", "Julia Jana", "Tanit", "Rivia", "Ursula")
 LORE_NS = "net.shadowofmars.lore"
+# QA 11 dec: a player on another map (e.g. Handouts) got "token id unknown": the link now carries the map.
 LORE_MTS = r"""[h: id = json.get(macro.args, "id")]
+[h: mp = json.get(macro.args, "map")]
+[h, if(mp == ""): mp = getCurrentMapName()]
 [h: tierState = getLibProperty("tierState", "Lib:ShadowOfMars")]
 [h, if(tierState == ""): tierState = "Lore2"]
 [h: base = getLibProperty("audioBase", "Lib:ShadowOfMars")]
-[h: nm = getProperty("LoreTitle", id)]
-[h, if(nm == ""): nm = getName(id)]
-[h: t1 = getNotes(id)]
-[h: gmn = getGMNotes(id)]
+[h: nm = getProperty("LoreTitle", id, mp)]
+[h, if(nm == ""): nm = getName(id, mp)]
+[h: t1 = getNotes(id, mp)]
+[h: gmn = getGMNotes(id, mp)]
 [h: s2 = indexOf(gmn, "<!--tier2-->")]
 [h: e2 = indexOf(gmn, "<!--/tier2-->")]
 [h: t2 = ""]
 [h, if(s2 >= 0 && e2 > s2): t2 = substring(gmn, s2 + 12, e2)]
 [h: unlocked = 0]
 [h: hasState = listFind(getTokenStates(), tierState) >= 0]
-[h, if(hasState): unlocked = getState(tierState, id)]
+[h, if(hasState): unlocked = getState(tierState, id, mp)]
 [h: sa = indexOf(gmn, "<!--audio:")]
 [h: clip = ""]
 [h, if(sa >= 0): clip = substring(gmn, sa + 10, indexOf(gmn, "-->", sa))]
-[h: img = getTokenPortrait("", id)]
-[h, if(img == ""): img = getTokenImage("", id)]
+[h: img = getTokenPortrait("", id, mp)]
+[h, if(img == ""): img = getTokenImage("", id, mp)]
 [h: listen = if(clip == "" || base == "", "", "<p><a id='listen' href='" + macroLinkText("listen@lib:net.shadowofmars.lore", "none", clip) + "'>&#9654; Listen / Read to me</a></p>")]
 [h: more = if(unlocked && t2 != "", "<hr><p><i>" + t2 + "</i></p>", "")]
 [h: page = "<html><head><title>" + nm + "</title></head><body style='background:#241c15;color:#eadbc0;font-family:serif;padding:8px'><h2>" + nm + "</h2><img id='pic' src='" + img + "' style='max-width:200px;float:right;margin-left:8px'><div>" + t1 + "</div>" + more + listen + "</body></html>"]
@@ -719,7 +731,7 @@ LISTEN_MTS = r"""[h: clip = macro.args]
 [h, if(r != 1): broadcast("Audio not found: " + clip, getPlayerName())]
 """
 LORE_LINK = ('[h: t = getProperty("LoreTitle")][h, if(t == ""): t = getName()]'
-             '[h: lnk = macroLink("Lore: " + t, "lore@lib:' + LORE_NS + '", "none", json.set("{}", "id", currentToken()))]'
+             '[h: lnk = macroLink("Lore: " + t, "lore@lib:' + LORE_NS + '", "none", json.set("{}", "id", currentToken(), "map", getCurrentMapName()))]'
              '[h: broadcast("<i>Click to read:</i> " + lnk)]')
 LORE2_STATE = """        <entry>
           <string>Lore2</string>
@@ -771,7 +783,7 @@ def lore_mtlib():
                  ("library/mtscript/public/listen.mts", LISTEN_MTS),
                  # step 8: heartbeat overlay, GM ritual panel, portal/look (s7_ritual.py)
                  ("events.json", json.dumps({"events": [{"name": "onInit", "mts": "onInit"}], "legacyEvents": []}, indent=1)),
-                 ("library/mtscript/onInit.mts", R.ONINIT_MTS),
+                 ("library/mtscript/public/onInit.mts", R.ONINIT_MTS),   # QA 11 dec: MapTool looks event macros up under public/
                  ("library/mtscript/public/hb.mts", R.HB_MTS),
                  ("library/mtscript/public/look.mts", R.LOOK_MTS),
                  ("library/mtscript/public/ritual.mts", R.ritual_mts()),
@@ -924,7 +936,7 @@ def step8_atmosphere(s, work, log):
             t = add_macro(t, "Halo: burned (clear)", '[h: setHalo("None")]', "S7", color="gray")
             stats["halo buttons"] = stats.get("halo buttons", 0) + 2
         if nm == "S7 Tension" and "S7 Ritual panel" not in t:
-            t = add_macro(t, "S7 Ritual panel", '[h, macro("ritual@lib:' + LORE_NS + '"): ""]', "Ritual", color="black")
+            t = add_macro(t, "S7 Ritual panel", '[h, macro("ritual@lib:' + LORE_NS + '"): ""][h: abort(0)]', "Ritual", color="black")
         if t != t0:
             z.x = z.x[:st] + t + z.x[en:]
     log.append(f"halos: {stats}")
@@ -957,7 +969,7 @@ def step8_atmosphere(s, work, log):
     # 4. GM panel button
     if "S7 Ritual panel</label>" not in s.split("<gmMacroButtonProperties>")[1].split("</gmMacroButtonProperties>")[0]:
         b = GM_PANEL_BTN.format(uuid=_uuid.uuid4(), idx=900, label="S7 Ritual panel",
-                                cmd=xml_esc('[h, macro("ritual@lib:' + LORE_NS + '"): ""]'))
+                                cmd=xml_esc('[h, macro("ritual@lib:' + LORE_NS + '"): ""][h: abort(0)]'))
         i = s.index("</gmMacroButtonProperties>")
         i = s.rindex("\n", 0, i) + 1
         s = s[:i] + "      " + b + s[i:]

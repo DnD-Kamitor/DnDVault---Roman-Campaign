@@ -4,6 +4,12 @@
 > De save zelf staat NIET in git (gitignored, bevat kaarten van derden). Alles is te herbouwen met
 > `python3 scripts/maptool/build_s7_finale.py --fresh` (MapTool moet dicht zijn).
 
+> **Correctie na visuele QA (11 dec, laat), zie `gm_tools/s7_visuele_qa.md`.** Een paar claims hieronder klopten
+> niet in de echte MapTool: (1) "openingen klaar" was alleen op bestand getoetst; als speler kon je K-J en J-F niet
+> door (deurtokens hadden eigen MBL) en N was onbereikbaar (muurstukjes in de gang M-N). (2) De hartslag-overlay
+> "werkt" was alleen geregistreerd, niet zichtbaar. (3) `onInit` gaf een foutvenster bij laden. Alles is opgelost
+> in de builder en daarna als speler met de muis nagelopen.
+
 ## Status in het kort
 
 | Onderdeel | Status | Bewijs |
