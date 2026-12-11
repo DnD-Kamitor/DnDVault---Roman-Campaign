@@ -97,7 +97,7 @@ het zelf eerst.
 | 2 | Na Vercingetorix' dood | *"When the gold fades, the red rushes in to fill it. The beat doubles. The walls sweat, and from the south a light the colour of a fresh wound comes creeping up the passage."* |
 | 3 | Bij Janus | *"Then nothing. The beat stops between one breath and the next, as if the whole hill were standing at a door, listening."* |
 
-In F begint de slag weer (fase 2 aanzetten zodra Mars uit het licht stapt). Na de epiloog: `off`.
+In F begint de slag weer: fase 2 aanzetten bij aankomst in F. Na de epiloog: `off`.
 
 ### A6. Sabotage (maximaal −2 Spanning)
 
@@ -163,7 +163,7 @@ Als hij alleen ging (standaard): hij bloedt al een tijdje, zijn handen trillen.
 
 **MapTool:** Fort Vindula, de steenring (ForestRitualSite). Token **Thusnelda**: knop
 `Ritual clock: start (2 rounds, village hostile)` bij binnenkomst, dan elke ronde `Ritual clock: next round`.
-Twee golems liggen verborgen op de GM-laag; pas zichtbaar maken bij klok 0. Golem-knoppen: `Slam`, `Slow`.
+Golems: volgens de build-log staan `Stone_Golem 3` en `Stone_Golem 4` als Large, verborgen op de GM-laag (de andere vier heten "(spare)" en blijven weg); niet zelf getest. Pas zichtbaar maken bij klok 0. Golem-knoppen: `Slam`, `Slow`.
 Daarna in het paneel bij **Portal**: `South Grove → skull hill` (verplaatst de 5 PC's, HP blijft).
 
 **De klok:** **2 rondes** (het dorp is vijandig). Eén klokronde = iedere speler doet of zegt één ding.
@@ -221,7 +221,7 @@ DC 14, of iemand herinnert aan de botten van de jongen · (3) *"They should be s
 
 Vraag dan: **"How do you cross?"**
 
-**MapTool:** `SkeletonFortressEntrancePublic`. De twee Bone Naga's als decor (knoppen `Bite`, `Hold Person`,
+**MapTool:** `SkeletonFortressEntrancePublic`. Volgens de build-log staan er drie Bone Naga's (Large, GM-laag); maak er twee zichtbaar als decor (knoppen `Bite`, `Hold Person`,
 `Ray of Enfeeblement` niet nodig). Bliksem: Draw tools, Line. Daarna paneel **Portal**: `skull hill → K`.
 
 **DC's (ieder één worp, eigen aanpak):** Acrobatics DC 12 (losse botten) · Athletics DC 12 (iemand vasthouden) ·
@@ -309,6 +309,31 @@ hoofdmannen zeggen het.
 **Na K:** hartslag `1 fast`.
 
 **Schrappen bij uitloop:** geen raadsel; de hoofdmannen zeggen het meteen. Lore-extra's weg.
+
+---
+
+### Zijkamers (alleen als ze gaan; geen vaste tijd)
+
+De kerker is leeg: geen gevechten. Gaan ze een zijkamer in, gebruik dan deze regels. Elke kamer kost tijd die uit de
+pauze of uit I komt. MapTool: paneel **Show players room** (`M`, `N`, `H`, `B`); fog met de hand.
+
+- **Box in een zijkamer:** Con DC 14 in plaats van 12 (de hartslag is daar sterker).
+- **De hoofdmannen drijven mee:** K, dan J, dan M, dan N. In N krijgen ze een tweede kans op de biecht: DC 14, voordeel
+  met het dagboek N3.
+- **M, de cultusverblijven:** M1 bak en horde (clip chieftains_02, na Religion of History DC 12) · M2 de eedketting
+  (clip chieftains_03, open; sabotage M: Athletics DC 12 of tools DC 10, −1 Spanning).
+- **L, de kooien:** L1 namen onder de kooien (clip chieftains_04, na Perception DC 10).
+- **N, Brutus' kamer:** N1 de brieftablet · N2 de beurs in purper gestreepte wol (val: naald, DC 12 Con of 2d6;
+  trigger voor Tanit's fragment **T-2**) · N3 het dagboek (voordeel op de tweede biecht). De gouden ring hier is van
+  Brutus, niet van de Jana's.
+- **H, het reservoir:** H1 de grote tros (clip reservoir_01, open; sabotage H: vuur, of 2 spelers Athletics DC 13, dan
+  DC 12 Con; −1 Spanning) · H2 de man in de zak (clip auxiliary_01, open; het hulptroepen-diploma).
+- **G, de wachterskamer (ook tijdens het ritueel bereikbaar):** G1 de kist (kruk, olie, zalf; zie scène 7) · G3 de
+  tabletten.
+- **B en A (zuidhelft, standaard dicht):** B1 de vier tegels (sabotage B: Religion of Investigation DC 13) · A1/A2
+  pilaren en schedels.
+- **C en E:** C1 de pijlplaat (DC 15 Dex of 3d6) · E2 de heldere klingen met het ram-oog (telt als magisch wapen voor
+  stap 3 van het ritueel).
 
 ---
 
@@ -533,7 +558,7 @@ box bij initiatief. Daarna sabotage (max −2).
 |---|---|---|---|
 | **1. Kettingen** | 1 actie per winch, bij een pilaar 20 ft van het altaar. Meerdere PC's per ronde mogen. | **DC 13** Athletics, smith's/thieves'/tinker's tools of Sleight of Hand. Rivia voordeel (spijker). Help = voordeel. | Winch-token: `Lock chain`. Bij 4/4 gaat Mars vanzelf naar fase 2 (AC 16, geen LR). |
 | **2. Bloed** | 1 actie binnen 5 ft van het altaar, de ronde na stap 1. | **DC 14** Religion, Arcana of Performance. Voordeel (één, stapelt niet): Vercingetorix' woorden gehoord, of de biecht, of Janus' voordeel. **+2** met het amberen OTHALAN-teken. | Mars: `Mars phase 3: bloodline severed` |
-| **3. Lijst** | (a) iemand gaat in de ijzeren zetel zitten (actie, geen worp), (b) de ronde daarna slaat een ander de speer op het aambeeld. | (b) aanval tegen **AC 10** met een magisch, zon-geraakt of spreuk-wapen (Rivia's handschoenen tellen; de ram-oog-kling uit E telt), of **DC 15 Str** met iets anders. | Paneel: Ritual step `next` |
+| **3. Lijst** | (a) iemand gaat in de ijzeren zetel zitten (actie, geen worp), (b) daarna, ook in dezelfde ronde, slaat een andere PC de speer op het aambeeld. | (b) aanval tegen **AC 10** met een magisch, zon-geraakt of spreuk-wapen (Rivia's handschoenen tellen; de ram-oog-kling uit E telt), of **DC 15 Str** met iets anders. | Paneel: Ritual step `next` |
 
 - Stap te vroeg: *"Not yet. You have not even held me."* Actie weg, geen Spanning.
 - Wie in de zetel zit, vecht niet meer en wordt niet aangevallen.
@@ -739,3 +764,7 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 - Controleer het plaatje van het Mars-token vóór de onthulling (het is nu een vrouw met een witte hoofddoek).
 - De PC's staan niet op BloodOmenss: knip en plak ze, of gebruik het portal in het paneel.
 - PC-tokens naar level 7 en de juiste HP (volgens de bladen; niet raden).
+- Controleer op Fort Vindula: twee golems (Large, GM-laag) en twee zichtbare naga's; de oude save had er 6 en 3.
+- Niets in dit boek is in MapTool getest; knopnamen komen uit de bouwscripts.
+- **Na wijzigen van de .md:** maak de HTML opnieuw met pandoc. De stijl staat in de `<head>` van `s7_avondboek.html`;
+  bewaar die en geef hem mee met `-H`.
