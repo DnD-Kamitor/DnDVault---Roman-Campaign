@@ -341,8 +341,8 @@
    "session_met": 3,
    "status": "alive",
    "evidence": "CAMPAIGN_LOG.md line 368: Session 3 \"Janus appeared as an active divine figure\"; line 455: in Session 6 he answered Julia Jana in the grove.",
-   "notes_en": "The two-faced god of doors and thresholds. In Session 3 he appeared and told the party Mars is neither simply good nor evil. In the grove (Session 6) he answered Julia Jana: the spear is a door, to be taken off its hinges, and someone must hold it shut from the far side.",
-   "gm_notes_nl": "Geheim: herkent Julia Jana bij de Drempel in S7 (voordeel, of een metgezel mag zonder test door). Verschijnt alleen op de drempel; de tempel is van de oorlogsgod."
+   "notes_en": "The two-faced god of doors and thresholds. In Session 3 he appeared and told the party Mars is neither simply good nor evil. In the North Grove (Session 6) he appeared again and answered Julia Jana's question.",
+   "gm_notes_nl": "Antwoord aan Julia Jana (S6): de speer is een deur; haal hem uit zijn hengsels (kettingen, bloed, kozijn) en iemand moet hem van de andere kant dichthouden. Geheim: herkent Julia Jana bij de Drempel in S7 (voordeel, of een metgezel mag zonder test door). Verschijnt alleen op de drempel; de tempel is van de oorlogsgod."
   },
   {
    "name": "The Wight-General (vault guardian)",
@@ -386,8 +386,8 @@
    "session_met": 6,
    "status": "alive",
    "evidence": "CAMPAIGN_LOG.md line 440: \"Folkmar (19, holmgang challenger)\".",
-   "notes_en": "A 19-year-old spearman of the village whose brother was taken by the Roman levy. He challenged the party to a holmgang, a duel on a pegged cloak.",
-   "gm_notes_nl": "Geen groot geheim; broer naar het Romeinse leger en nooit meer iets gehoord. Of de holmgang plaatsvond staat niet in de log. Leeft."
+   "notes_en": "A 19-year-old spearman of the Germanic village, one of those who stood against the party when the village turned hostile in Session 6.",
+   "gm_notes_nl": "Holmgang-uitdager (duel op een vastgepind kleed). Geen groot geheim; broer naar het Romeinse leger en nooit meer iets gehoord. Of de holmgang plaatsvond staat niet in de log. Leeft."
   },
   {
    "name": "Old Gerlind",
@@ -395,7 +395,7 @@
    "session_met": 6,
    "status": "alive",
    "evidence": "CAMPAIGN_LOG.md lines 440-441: \"Old Gerlind (lot-caster, Thusnelda's sister)\".",
-   "notes_en": "An old woman of the village who casts lots with beech sticks. She spoke to the box more than to the party.",
+   "notes_en": "An old woman of the Germanic village who casts the lots, met when the village turned hostile in Session 6.",
    "gm_notes_nl": "Geheim: Thusnelda's zus (11 jaar niet gesproken); zag de speer als meisje al eens langskomen (\"je at mijn vader\"). Kent de naam Grima. Leeft."
   },
   {
@@ -404,8 +404,8 @@
    "session_met": 6,
    "status": "alive",
    "evidence": "CAMPAIGN_LOG.md line 444: \"The grove's god established as Grannus (Apollo Grannus, Celtic sun and healing-spring god)\"; line 453: the grove answered Tanit's question.",
-   "notes_en": "The old sun and healing god of the North Grove, the same sun the fort knows as Belatucadrus. He showed the sleeping party their visions and answered Tanit's question: a Roman with a senator's broad purple stripe paid the chieftains' silver.",
-   "gm_notes_nl": "Geheim: echt, uitgehongerd en aan hun kant. Zonnepad-hint (oost, zuid, west, noord) voor de vuurschalen in S7; zijn zegen maakt een wapen \"door de zon aangeraakt\" voor Vercingetorix."
+   "notes_en": "The old sun and healing god of the North Grove, the same sun the fort knows as Belatucadrus. He showed the sleeping party their visions and answered Tanit's question (Session 6).",
+   "gm_notes_nl": "Antwoord aan Tanit (S6): een Romein met de brede purperen senatorsstreep betaalde het zilver (Brutus, niet genoemd). Geheim: echt, uitgehongerd en aan hun kant. Zonnepad-hint (oost, zuid, west, noord) voor de vuurschalen in S7; zijn zegen maakt een wapen \"door de zon aangeraakt\" voor Vercingetorix."
   },
   {
    "name": "Sirona",
@@ -422,8 +422,8 @@
    "session_met": 6,
    "status": "alive",
    "evidence": "CAMPAIGN_LOG.md line 451: \"Rivia asked Vulcan how to break the cycle of war... Do not forge, bind\".",
-   "notes_en": "The smith god. In the grove he answered Rivia's question: war is not broken with a hammer; you build the chain that holds it, and someone must stay to hold it.",
-   "gm_notes_nl": "Wijst naar het Ontbindingsritueel in S7 (lieren, kettingen, de wachterszetel). Visioen was privé voor Rivia; de vraag werd aan tafel gesteld."
+   "notes_en": "The smith god. He appeared in the North Grove and answered Rivia's question (Session 6).",
+   "gm_notes_nl": "Antwoord aan Rivia: niet smeden maar binden; bouw de ketting die hem vasthoudt, en iemand moet blijven om vast te houden. Wijst naar het Ontbindingsritueel in S7 (lieren, kettingen, de wachterszetel). Visioen was privé voor Rivia; de vraag werd aan tafel gesteld."
   },
   {
    "name": "Tanit (goddess of Carthage)",
@@ -431,8 +431,8 @@
    "session_met": 6,
    "status": "alive",
    "evidence": "CAMPAIGN_LOG.md line 460: \"Iris asked Tanit whether the perpetrators will pay: Carthage, the Vandal sack of 455 AD\".",
-   "notes_en": "The goddess of Carthage, patron of Iris's adopted family (not the party's bard of the same name). In the grove she answered Iris: vengeance comes late and falls on the wrong heads; carry the truth, not a blade.",
-   "gm_notes_nl": "Optionele regel voor Iris: geen non-combatanten doden + helpen de speer te vernietigen = haar schaduw stopt met groeien. Niet verwarren met PC Tanit (bard)."
+   "notes_en": "The goddess of Carthage, patron of Iris's adopted family (not the party's bard of the same name). She appeared in the North Grove and answered Iris's question (Session 6).",
+   "gm_notes_nl": "Antwoord aan Iris: wraak komt laat en op de verkeerde hoofden (Carthago, Vandalen 455); draag de waarheid, geen zwaard. Optionele regel voor Iris: geen non-combatanten doden + helpen de speer te vernietigen = haar schaduw stopt met groeien. Niet verwarren met PC Tanit (bard)."
   }
  ]
 }
