@@ -248,6 +248,7 @@ de overlay zelf is via de pagina gelezen). Dat kijk je het snelst zelf.
 
 Bron: `scripts/maptool/s7_handouts_people.json` (per regel een verwijzing naar `CAMPAIGN_LOG.md`).
 
+- Namen staan niet onder de NPC-tokens (hover of de naam-optie van MapTool).
 - Rijen per sessie met labels ("Session 1" .. "Session 6"); links de handouts, rechts "People we met".
 - 7 handouts die echt gegeven zijn liggen zichtbaar, met plaatje als Handout + Portrait en Engelse Notes.
 - 24 niet gegeven of prive (alleen voor een speler) liggen op de GM-laag, onzichtbaar. Prive tonen:
@@ -259,6 +260,10 @@ Bron: `scripts/maptool/s7_handouts_people.json` (per regel een verwijzing naar `
 - `--check`: 0 missing, 0 not-in-assetMap.
 
 Te checken door Chris: handout 04 (gegeven?), Wight-General "dood", Hild ontmoet; zie de JSON-notities.
+
+Op chris-mainmachine (11 dec, 20:26): nieuwe `s7_finale.cmpgn` in `~/dnd/DnDVault---Roman-Campaign/Maptool/campaigns/5e/`,
+`--check` daar PASS (950 assets, 0 missing), md5 gelijk aan de bouw hier. De vorige versie staat ernaast als
+`s7_finale.cmpgn.bak-20261211` (voor het geval je vanavond in die save hebt opgeslagen). MapTool daar niet aangeraakt.
 
 ## Wat niet getest is
 
