@@ -266,7 +266,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Read-aloud** (Chris live; id `s7_room_J`):
 
-> A long hall, cold as a cellar. In the middle lies a great slab of stone, tilted on its bed, and beside it stands a tall man in old war-gear who does not look at you yet. At the middle of each wall stands an iron fire-bowl, cold, packed with old pitch. A crack runs across the floor towards the south, and out of it comes warm air that smells of iron.
+> A long hall, cold as a cellar. In the middle lies a great slab of stone, tilted on its bed, and beside it stands a tall man in rusted Gallic armour. He watches you, and says nothing. At each of the four walls stands an iron fire-bowl, cold, packed with old pitch, a small sun cut into its rim. A crack runs across the floor towards the south, and out of it comes warm air that smells of iron.
 
 **Objecten:**
 
@@ -368,7 +368,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Read-aloud** (Chris live; id `s7_room_F`):
 
-> The chamber opens around a square altar that glows from inside like a forge-bed, red enough to hurt. Four round pillars stand around it, scarred where chains once bit into them. Every red vein in the hill ends here, crawling over the floor towards the altar like roots towards water. The heat presses on your face, and the beat is no longer below you. It is in front of you.
+> The chamber opens around a square altar that glows from inside like a forge-bed, red enough to hurt. Four round pillars stand around it, and at the foot of each a great iron winch, its chain running to a ring in the altar. On the north side waits a chair of black iron with four iron arms. Every red vein in the hill ends here, crawling over the floor towards the altar like roots towards water. The heat presses on your face, and the beat is no longer below you. It is in front of you.
 
 **Objecten:**
 
