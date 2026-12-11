@@ -268,7 +268,8 @@ Als hij alleen ging (standaard): hij bloedt al een tijdje, zijn handen trillen.
 
 **MapTool:** Fort Vindula, de steenring (ForestRitualSite). Token **Thusnelda**: knop
 `Ritual clock: start (2 rounds, village hostile)` bij binnenkomst, dan elke ronde `Ritual clock: next round`.
-Golems: volgens de build-log staan `Stone_Golem 3` en `Stone_Golem 4` als Large, verborgen op de GM-laag (de andere vier heten "(spare)" en blijven weg); niet zelf getest. Pas zichtbaar maken bij klok 0. Golem-knoppen: `Slam`, `Slow`.
+Golems: `Stone_Golem 3` en `Stone_Golem 4` (Large, verborgen op de GM-laag; de andere vier heten "(spare)" en blijven
+weg). Pas zichtbaar maken bij klok 0. Golem-knoppen: `Slam`, `Slow`.
 Daarna in het paneel bij **Portal**: `South Grove → skull hill` (verplaatst de 5 PC's, HP blijft).
 
 **De klok:** **2 rondes** (het dorp is vijandig). Eén klokronde = iedere speler doet of zegt één ding.
@@ -282,10 +283,11 @@ Daarna in het paneel bij **Portal**: `South Grove → skull hill` (verplaatst de
 | Vastpakken | Athletics DC 13 (contest) |
 | Ontsnappen (klok af) | DC 13 Athletics of Acrobatics · Thusnelda meeslepen DC 15 (Help = voordeel) |
 
-**Gelukt:** hij laat het mes zakken. *"Then I was feeding it. For twenty years, I fed it."* Hij gaat mee naar beneden
+**Overtuigd (gelukt):** hij laat het mes zakken. *"Then I was feeding it. For twenty years, I fed it."* Hij gaat mee naar beneden
 en kan zich in F melden voor de zetel.
 
-**Sleep, Command, Suggestion of Charm Person op hem:** werkt (27 HP, Wis +3). Uitkomst: gered maar gesleept. Niet
+**Sleep, Command, Suggestion of Charm Person op hem:** werkt (Wis +3). Let op: Sleep op niveau 1 haalt gemiddeld
+22 HP en hij heeft er 27, dus dat lukt meestal niet; vanaf niveau 2 wel. Uitkomst: gered maar gesleept. Niet
 overtuigd, dus hij gaat niet mee naar beneden.
 
 **Speer op de steen gelegd:** klok direct naar 1, de box schreeuwt, en het ritueel begint straks met **+1 Spanning**.
@@ -330,7 +332,8 @@ DC 14, of iemand herinnert aan de botten van de jongen · (3) *"They should be s
 Vraag dan: **"How do you cross?"**
 
 **MapTool:** `SkeletonFortressEntrancePublic`. Volgens de build-log staan er drie Bone Naga's (Large, GM-laag); maak er twee zichtbaar als decor (knoppen `Bite`, `Hold Person`,
-`Ray of Enfeeblement` niet nodig). Bliksem: Draw tools, Line. Daarna paneel **Portal**: `skull hill → K`.
+`Ray of Enfeeblement` niet nodig). Bliksem: knop `Lightning Bolt` op een naga (rolt 8d6 voor jou, zegt de spelers
+"Dexterity saving throw"), en de lijn met Draw tools, Line. Daarna paneel **Portal**: `skull hill → K`.
 
 **DC's (ieder één worp, eigen aanpak):** Acrobatics DC 12 (losse botten) · Athletics DC 12 (iemand vasthouden) ·
 Perception DC 13 (zien waar de gal bolt) · Arcana/Religion DC 13 (de bliksem zien komen: voordeel op de Dex-save).
