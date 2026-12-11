@@ -43,6 +43,13 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 | **3:15-3:45** | [8 Speer breekt, epiloog](#s8) | Heartbeat `off` | graad, prijs, een jaar later |
 
 **Harde checkpoints** ([A1](#a1)): **1:40** scène 5 begint (in J, iemand spreekt Vercingetorix aan) · **2:30** initiatief in F · **3:15** speer gebroken (anders "Enough", [A4.1](#a4)).
+
+**Onthullen** (ronde 14): alle NPC's staan verborgen op de GM-laag. Rechtsklik op het token → Change to → Token (laag),
+en zet het zichtbaar voor spelers (menu niet nagelopen door ronde 14; test het zondagochtend één keer). Wanneer: **Thusnelda 1** bij aankomst in de Gaard · golems bij klok 0 · twee naga's
+op de brug · **Chieftain Wraith 1 en 2** bij binnenkomst in K · Vercingetorix staat al zichtbaar in J (ronde 9) ·
+**Janus** bij de drempel · **Glabrezu** bij het koopje · **Mars** als hij uit het licht stapt. Zien spelers zwart:
+**Show players room** schuift alleen het beeld, fog open je met de hand (Expose). Lees gewoon voor; het token is bijzaak.
+
 **Schrapvolgorde** ([A2](#a2)): lore-clips en ○-momenten → I → koopje → Gaard 10 min → brug 5 min → duel weg →
 Janus één regel → "een jaar later" één regel. **Nooit schrappen:** Janus' vraag, ritueel, laatste minuut van
 Vercingetorix, ●-momenten in F, epiloog.
@@ -126,6 +133,15 @@ Vercingetorix, ●-momenten in F, epiloog.
 | iemand Tiny Hut of een summon gebruikt | [Mars, spreuken](#mars) |
 | je twijfelt over een regel uit een ander document | [deel C](#c) |
 | je een fragment wilt voorlezen | [deel F](#fragmenten) |
+| een speler er niet is (of vroeg weg moet) | [A3, ontbreekt er een speler](#a3) |
+| jij het overzicht kwijt bent | [A3, "Mars waits"](#a3) |
+| spelers een NPC-token niet zien, of alleen zwart | [Onthullen](#tijdplan) |
+| iemand een slimme spreuk probeert (Banishment, Polymorph, Augury, Speak with Dead, vliegen, Zone of Truth ...) | [A7 snelkaart](#a7) |
+| ze lang willen rusten, of nog een short rest na J | [Pauze](#pauze) |
+| iemand met Mars wil onderhandelen, of de speer wil houden | [A7](#a7) |
+| iemand een ander in de zetel wil laten zitten (charm, Suggestion, dier) | [A7](#a7) · [scène 7](#s7) |
+| twee mensen tegelijk willen gaan zitten | [scène 7](#s7) |
+| de PC in de zetel bij "een jaar later" | [scène 8](#s8) |
 
 ---
 
@@ -153,7 +169,8 @@ aan de wanden weg) · 3:25 epiloog begonnen.
 2. Het Glabrezu-koopje (vervalt toch al als Rivia de box in J opent).
 3. Zuidelijke Gaard naar 10 minuten (de 10-min-versie, zie scène 1).
 4. Botbrug naar 5 minuten (één worp per speler, één bliksem).
-5. Vercingetorix knielt zonder duel (zon-geraakt wapen laten zien, belofte, klaar).
+5. Vercingetorix knielt zonder duel (zon-geraakt wapen laten zien, belofte, klaar). Hij knielt **voor Ursula**; zij
+   geeft de zon-slag (START_HIER 11). Zo houdt ze haar moment.
 6. Janus in één regel (zijn vraag, iemand antwoordt, door).
 7. "Een jaar later": één regel per speler.
 
@@ -174,6 +191,23 @@ aan de wanden weg) · 3:25 epiloog begonnen.
   van verder weg.
 - **Ares-bloed (Iris):** alleen voordeel op Cha als Iris Mars toespreekt. Het oude nadeel vervalt. (check met GM)
 - **Regels 2014** (DMG 2014, de DC's zijn daarop gebouwd), tenzij Chris anders zegt (zie deel D).
+- **"Mars waits" (voor jou):** ben je het overzicht kwijt, zeg dan *"Mars waits. He is in no hurry."* Neem een
+  minuut, of vijf. Niemand verliest er iets door: geen Spanning, geen extra aanval. Je mag altijd pauze nemen; het
+  boek wacht.
+- **Ontbreekt er een speler** (voorstel ronde 14, check met GM): die PC loopt mee maar doet niets dat telt. Mars valt
+  haar niet aan, ze kan niet in de zetel en ze doet geen ritueelworp. Haar fragmenten en ○-momenten vallen weg.
+  Per speler:
+  - **Iris:** stap 2 zonder haar keuze (gewone Bloedstap). Geen I-1/I-2.
+  - **Julia Jana:** Janus kijkt naar de hele groep (laat *"The old one looks at Julia Jana..."* en *"Child of my
+    house"* weg); zijn voordeel gaat naar wie eerlijk antwoordt. Geen J-1/J-2. **Geen Twilight Sanctuary: zet Mars op
+    `Tuning T2 off (3 pilums)`.**
+  - **Rivia:** wie de box draagt, krijgt haar keuze in J (R-1 wordt gewoon de vraag: openen, koopje, dicht). De
+    gebarsten pal is een gewone winch (DC 13). Geen R-1/R-2.
+  - **Tanit:** de biecht kan iedereen krijgen; de naam van de betaler valt als **iemand** belooft het na te vertellen.
+    Het voorteken van de as (T-1) vertel je zelf, één zin. Geen T-2.
+  - **Ursula:** geen duel; Vercingetorix knielt voor wie het zon-geraakte wapen laat zien (A2, stap 5). Haar bijl blijft
+    in de box; de vloek (DC 14) vervalt. Geen U-1/U-2.
+  - **Twee of meer weg:** ook `Tuning T2 off`. Mars blijft verder gelijk.
 - **Splitst de groep:** wissel elke 5 minuten van groep; de klokken in A1 lopen voor iedereen. Wie de box draagt,
   bepaalt waar de hartslag en de box-regels gelden.
 
@@ -195,7 +229,8 @@ aan de wanden weg) · 3:25 epiloog begonnen.
 3. **Spanning 6.** De zetel sluit zich op wie de speer het laatst aanraakte (vlak daarvoor mag iemand vrijwillig
    gaan zitten, als reactie). Graad: Bijna mislukt.
 4. **Spanning 6 en er staan nog stappen open:** de speer maakt ze zelf af aan het eind van de ronde. Daarna punt 3.
-5. **Derde mislukte death save:** is de zetel leeg, dan kiest de speler: sterven of de zetel nemen. Is de zetel bezet:
+5. **Derde mislukte death save:** is de zetel leeg, dan kiest de speler: sterven of de zetel nemen (vóór stap 3: ze
+   blijft stabiel op 0 HP liggen en de zetel neemt haar zodra stap 3 opengaat; dat telt als stap 3a). Is de zetel bezet:
    eerst Myling's Rest of Spare the Dying; anders sterft de PC. (Mars slaat niemand die neer ligt, dus dit is zeldzaam.)
 6. **Terug naar het noorden (langs Janus naar J) kan niet**, zeker niet met de speer. *"A door closes from one side. Not
    this one. Not yet."* Geen worp, terug. G (west), gang C naar B (zuidwest) en de gang naar E (zuidoost) mogen wel: dat
@@ -236,6 +271,36 @@ start van het ritueel `apply now`.
 
 **Plafond:** samen hooguit **−2 Spanning**, nooit onder 0. Hooguit **3** sabotage-effecten tellen (bij meer kiezen de
 spelers er 3). Sabotage K telt niet mee voor die 3 (alleen sfeer).
+
+### A7. Snelkaart: slimme spreuken en slimme spelers (ronde 14) {#a7}
+
+Regel: een slim plan is een spotlight. Laat het werken als het kan, zeg vóór de worp wat niet kan (dan kost het geen
+slot), en ga door. Bron: `s7_audit_spelers.md` §2.
+
+| Waar | Probeert | Wat er gebeurt |
+|---|---|---|
+| Gaard | Detect Magic, Iris' visioen | telt als doorzien, geen worp |
+| Gaard | Zone of Truth op Thusnelda | hij zegt de waarheid zoals hij die gelooft; hij weet niet dat het fout is |
+| Brug | vliegen (Steps of Night, Radiant Soul), Iris' teleport (2×), Misty Step | automatisch over; zeg wat het kost (Radiant Soul 1×/dag, teleports 3×/dag) |
+| Brug | Turn Undead of Silence op een naga | die naga gooit geen bliksem |
+| K | Turn Undead op de hoofdmannen | **waarschuw eerst** (*"they look at you like men waiting to be heard"*); doet ze het toch: zie scène 3 |
+| K | Zone of Truth · Speak with Dead op de botten | biecht automatisch · derde weg naar de biecht (*"Home. We wanted to go home."*) |
+| K | Charm, Suggestion op de hoofdmannen | werkt niet: *"They do not bend. They are already bound."* |
+| J | Suggestion "kneel" | hij knielt, maar geen voordeel uit zijn laatste woorden |
+| J | Banishment op hem | zinloos, hij komt na een minuut terug; zeg het vooraf |
+| J | Speak with Dead op hem | er is geen lijk, alleen as |
+| J | Daylight op een vuurschaal | telt als aansteken, volgorde blijft O-Z-W-N |
+| overal | Augury, Divination | Janus antwoordt, één zin uit de hintladder: *"Weal and woe, both."* Nooit een naam voor de zetel |
+| Janus | aanvallen, liegen, Silver Tongue | gaat door hem heen; geen worp, geen voordeel |
+| F | Greater Invisibility, Mirror Image, Darkness | Truesight: *"He looks straight through the spell, at you."* |
+| F | Heat Metal, vuur · Charm, Suggestion, Hypnotic Pattern, Fear | immuun |
+| F | Banishment, Plane Shift, wegduwen, grijpen | geankerd zolang de speer in F is; grijpen lukt nooit (een god in zijn eigen tempel) |
+| F | Polymorph, Hold Monster op Mars | werkt niet in zijn eigen tempel (zelfde regel als Tiny Hut) |
+| F | Dispel Magic op Mars, speer, altaar | het is geen spreuk: *"The binding runs through blood, not magic."* |
+| F | Counterspell | niets om te countern: Mars gebruikt geen spreuken |
+| F | iemand onderhandelt met Mars (bondgenoot worden, liegen, een deal) | voorstel ronde 14 (check met GM): hij luistert en lacht; neemt de PC een deal aan, dan zoals het koopje: 2 corruptie en +1 Spanning. Mars houdt zich nooit aan zijn kant, en de speer breekt toch |
+| F | iemand wil de speer houden of wegrennen | A4.1 (hij ligt bij "Enough" vanzelf op het aambeeld) en A4.6 |
+| F | een gecharmde NPC, een dier of een summon in de zetel | *"The arms do not close."* (scène 7) |
 
 ---
 
@@ -285,7 +350,8 @@ Als hij alleen ging (standaard): hij bloedt al een tijdje, zijn handen trillen.
 **Gaan ze niet naar de Gaard** (voorstel, check met GM): hij sterft daar alleen; afloop "Dood" hieronder. Ze horen het
 zingen stoppen. Verder naar scène 2.
 
-**MapTool:** Fort Vindula, de steenring (ForestRitualSite). Token **Thusnelda**: knop
+**MapTool:** Fort Vindula, de steenring (ForestRitualSite). Token **Thusnelda 1** (GM-laag, in de ring; niet de oude zichtbare "Thusnelda" in het
+dorp, die heeft de klok-knop niet): eerst zichtbaar maken, dan knop
 `Ritual clock: start (2 rounds, village hostile)` bij binnenkomst, dan elke ronde `Ritual clock: next round`.
 Golems: `Stone_Golem 3` en `Stone_Golem 4` (Large, verborgen op de GM-laag; de andere vier heten "(spare)" en blijven
 weg). Pas zichtbaar maken bij klok 0. Golem-knoppen: `Slam`, `Slow (Recharge 5-6)`.
@@ -392,7 +458,8 @@ dreamed this road."*
 > *"We asked," says one, in a voice like wind in an empty longhouse. "It heard us. Why did it hear us?"*
 
 **MapTool:** BloodOmenss. Paneel **Show players room**: `K`. Fog: alleen K is open. Hartslag `0 slow` (A5).
-Tokens: de twee hoofdmannen (Wraith, Chieftain Spirit), de drie nissen. Op elk object: knop `Lore: link to players`.
+Tokens: de twee hoofdmannen (**Chieftain Wraith 1** en **2**, GM-laag: zichtbaar maken bij binnenkomst), de drie nissen.
+Kwam Thusnelda mee: token **Thusnelda (if with the party)** staat al in K, ook zichtbaar maken. Op elk object: knop `Lore: link to players`.
 
 **DC's:**
 
@@ -510,7 +577,9 @@ Wordt I niet bezocht, dan geen Aderloper (zelfde reden als C5). (check met GM)
 
 ### Pauze (1:25-1:40; met I 1:30-1:40): korte rust in K {#pauze}
 
-Iedereen houdt een **short rest** in K. Hit dice, kort spelregel-overleg, eten. Na de pauze staan ze in J (checkpoint
+Iedereen houdt een **short rest** in K. Hit dice, kort spelregel-overleg, eten. **Lang rusten kan niet:** onder de
+heuvel slaapt niemand, de hartslag houdt je wakker (zeg het in de fictie). Nog een short rest na J: voorstel **nee**, het
+rode licht kruipt al de gang in (check met GM, zie ronde 14). Na de pauze staan ze in J (checkpoint
 1:40).
 
 ---
@@ -559,7 +628,9 @@ worden: **één Dread Spatha per ronde** (+9, 1d8+5 slash + 2d8 necrotic), geen 
 - **Het duel stopt na 3 treffers, of na 3 rondes, of als hij onder de helft zakt (75 HP)**, wat het eerst komt.
 - Ursula's grote bijl zit in de box. Standaard vecht ze met haar **francisca** of een geleende gladius.
 - Het Zonnepad loopt parallel: de anderen steken de schalen aan terwijl het duel loopt.
-- Een vijandige daad van een ander tijdens het duel breekt het duel.
+- Een vijandige daad van een ander tijdens het duel breekt het duel: **één ronde vol gevecht** (3 aanvallen, Fear
+  Aura), daarna biedt hij het knielen weer aan (START_HIER 12). Openlijke hulp (Bless, Inspiration, genezen) breekt het
+  duel niet.
 - De laatste slag moet zon-geraakt of radiant zijn. Anders: *"He should be dead. He isn't."*
 
 **Duel klaar:**
@@ -640,7 +711,7 @@ staat: Mars verschijnt nog niet, het altaar gloeit alleen; de zetel en de winche
 > *"Child of my house. You came the long way." Then, to all of you, both voices a breath apart: "A door closes from one
 > side. Who will stand on the far side?"*
 
-**MapTool:** token **Janus** (staat in de inham). De knop `Voice: Threshold of Janus` toont sinds 12 dec precies deze tekst. Lees
+**MapTool:** token **Janus (Threshold Vision)** (staat in de inham, GM-laag: zichtbaar maken). De knop `Voice: Threshold of Janus` toont sinds 12 dec precies deze tekst. Lees
 de vraag hierboven.
 
 **Gevolg:** een eerlijk antwoord (een naam, of "we don't know yet, but someone will") = de deur gaat open en Julia Jana
@@ -683,7 +754,7 @@ het licht in. Nooit uitvechten. Token *Glabrezu (bargain only)*: knoppen `Pincer
 het aambeeld. Ursula's DC 14 valt dan (in razernij valt ze Mars aan). Mars' volgende aanval gaat naar wie de speer
 aanraakte.
 
-**Mars stapt uit het rode licht:**
+**Mars stapt uit het rode licht** (MapTool: token **Mars** zichtbaar maken; de glabrezu weer verbergen):
 
 > *The red light in the altar leans toward you, the way a fire leans toward a draught. The demon stops talking. A hand
 > comes out of the light, larger than a man's, in bronze that glows like a forge, and closes on the demon's shoulder,
@@ -727,6 +798,9 @@ box bij initiatief. Daarna sabotage (max −2).
 - Stap te vroeg: *"Not yet. You have not even held me."* Actie weg, geen Spanning. Dat geldt ook voor de speer
   breken vóór stap 3, waar dan ook: hij buigt niet, de klap komt terug in de arm (geen schade).
 - Wie in de zetel zit, vecht niet meer en wordt niet aangevallen.
+- **De zetel neemt alleen wie zelf kiest** (ronde 14, check met GM). Gecharmd, Suggestion, een dier, een opgeroepen
+  wezen of een Polymorph-gedaante: *"The arms do not close."* Actie weg, geen Spanning. Thusnelda mag (hij kiest zelf).
+  **Twee vrijwilligers tegelijk:** wie het eerst aan de beurt is, zit. De ander mag haar hand vasthouden.
 - Ursula mag de speer breken met haar bijl (automatisch raak, de bijl breekt mee; daarna DC 14 Wis of 1 ronde
   razernij), of de bijl houden.
 - Thusnelda in F (als hij meekwam): hij zingt; **één ritueelworp per ronde krijgt voordeel**. Hij mag zich melden voor
@@ -794,7 +868,7 @@ Frame. He told you."*
   **`(NOT TONIGHT) Summon the Fallen` vanavond niet gebruiken** (zie C6).
 - **Doelkeuze:** Multiattack op wie het laatst aan het ritueel werkte, legendary op een ander. **Nooit meer dan 2 keer
   per ronde op dezelfde PC.** Nooit op wie neer ligt, nooit op wie in de zetel zit.
-- **Spreuken:** Tiny Hut werkt niet in F. Opgeroepen wezens mogen alleen Help doen.
+- **Spreuken:** Tiny Hut werkt niet in F. Opgeroepen wezens mogen alleen Help doen. De rest: [A7](#a7).
 
 **Persoonlijke momenten in het ritueel (de juiste minuut):**
 
@@ -876,6 +950,10 @@ staat een bekertje wijn voor Varro's deur.
 - **Rivia:** de box is leeg, het OTHALAN-teken zit er nog in. Wat bouwt ze? Duur/Bijna: ze bewaart de box.
 - **Tanit:** ze vertelt het zoals het was. Aan wie, waar? Gaat ze naar huis, naar het brood?
 - **Ursula:** ze gaf een koning zijn rust. De bijl: gebroken, begraven of bij haar? Waar zingt ze, in welke taal?
+- **Wie in de zetel zit** (ronde 14): die speler is **als laatste** aan de beurt, en krijgt de langste. Vraag: *"A year
+  later, in the dark, what do you hear? Who comes to visit?"* Zij vertelt; de anderen mogen één ding zeggen dat ze
+  meenemen naar de heuvel. Zit Thusnelda er: vraag de tafel wie hem bezoekt.
+- **Een PC die stierf:** vraag de speler wie haar begraaft, en wat ze op de steen zetten.
 
 **Schrappen bij uitloop:** "een jaar later" in één regel per speler. De epiloog zelf nooit.
 
