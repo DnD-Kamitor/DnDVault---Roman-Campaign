@@ -1,0 +1,438 @@
+{
+ "handouts": [
+  {
+   "id": "01_S1_scene1_legates_orders",
+   "session": 1,
+   "title": "Legate's Orders",
+   "image": "handouts/01_S1_scene1_legates_orders.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 342: Session 1 \"Played per script as far as known\"; chapter1.qmd line 208 gives Handout 1 when Corvinus summons the party (Scene 1).",
+   "notes_en": "Session 1. Legate Corvinus's wax-tablet order in Latin and English: descend into the ruins, recover the divine weapon, and let no one touch it without his permission."
+  },
+  {
+   "id": "02_S1_vault_inscription",
+   "session": 1,
+   "title": "The Vault Inscription",
+   "image": "handouts/02_S1_vault_inscription.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 342: Session 1 played per script and the party reached the Altar Chamber Wight; chapter1.qmd line 774 gives Handout 2 at the vault threshold.",
+   "notes_en": "Session 1. Five Elder Futhark runes and the warning carved at the vault: here lies the God-Killer, the Spear of Broken Oaths. Do not wake what sleeps here."
+  },
+  {
+   "id": "03_S1_opening_omens",
+   "session": 1,
+   "title": "Omens Observed",
+   "image": "handouts/03_S1_opening_omens.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 342: Session 1 played per script; chapter1.qmd line 86 gives Handout 3 in Scene 0, before the principia scene.",
+   "notes_en": "Session 1. The fort haruspex's formal report of seven days of bad omens: dead camp dogs, black livers, ravens flying backwards, shadows without bodies."
+  },
+  {
+   "id": "04_S2_tribunes_orders",
+   "session": 2,
+   "title": "Tribune's Sealed Orders",
+   "image": "handouts/04_S2_tribunes_orders.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 353: \"Tribune Lucius moved to take command of the fort\"; line 356: \"Everything else: per script\". chapter2.qmd line 34: Handout 4 is the credentials Lucius presents in Scene 1.",
+   "notes_en": "Session 2. Tribune Lucius's Senate credentials: full authority over whatever was found beneath Vindolanda, to be taken to Rome without delay."
+  },
+  {
+   "id": "05_S2_encoded_letter",
+   "session": null,
+   "title": "The Encoded Letter",
+   "image": "handouts/05_S2_encoded_letter.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md line 356 only says \"Everything else: per script\". This prop is gated behind a search (DC 14 Investigation, chapter2.qmd line 53) and the log never records it being found or decoded.",
+   "notes_en": "Session 2 (planned). A letter in a simple shifted-letter cipher, found among the effects of a dead man. No seal, no address."
+  },
+  {
+   "id": "06_S3_thusneldas_map",
+   "session": null,
+   "title": "Thusnelda's Map",
+   "image": "handouts/06_S3_thusneldas_map.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md lines 383-386: the Chapter 3 forest journey did not play; line 431: \"whether Thusnelda has been met yet\" is still open; line 466: \"? Where Thusnelda is\". The map is only given once Thusnelda agrees to guide them.",
+   "notes_en": "Not yet given. A rough hand-drawn map toward a sacred grove: three rivers, a ford, standing stones with runes."
+  },
+  {
+   "id": "07_S3_bloody_message",
+   "session": 3,
+   "title": "The Bloody Message",
+   "image": "handouts/07_S3_bloody_message.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 371: Session 3, \"A message was carved into the ground: 'Mars sees everything.'\" (the handout reads \"Mars Videt Omnia / Mars sees all\").",
+   "notes_en": "Session 3. A Latin warning carved by an unwilling hand: Mars sees all. Below it: I did not want to do this."
+  },
+  {
+   "id": "08_S4_raven_order",
+   "session": null,
+   "title": "Raven Order to the Saboteurs",
+   "image": "handouts/08_S4_raven_order.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md lines 390-421: Session 4 was the forest and the march to the Farbog. The Chapter 4 fort siege (where this raven is intercepted) never happened.",
+   "notes_en": "Not given. A strip of parchment carried by a raven, with orders to saboteurs inside a fort."
+  },
+  {
+   "id": "09_S4_siege_orders",
+   "session": null,
+   "title": "Siege Day Order of Battle",
+   "image": "handouts/09_S4_siege_orders.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md lines 390-421: the party left the fort; the Chapter 4 siege of Vindolanda was never played.",
+   "notes_en": "Not given. Trumpet codes, watch rotations and an escort route for a siege day at the fort."
+  },
+  {
+   "id": "10_S5_mark_of_mars",
+   "session": null,
+   "title": "The Mark of Mars",
+   "image": "handouts/10_S5_mark_of_mars.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md lines 255-259: Session 7 (the finale) is still to come; this card is only handed out at campaign end.",
+   "notes_en": "Not yet given. A campaign-end card for characters who stood before the god of war and lived."
+  },
+  {
+   "id": "11_S5_arena_weapon_cards",
+   "session": null,
+   "title": "Arena Weapon Cards",
+   "image": "handouts/11_S5_arena_weapon_cards.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md lines 255-259 and 292-297: the Chapter 5 finale is Session 7, not yet played, and the old arena trial is no longer part of the plan.",
+   "notes_en": "Not given. Three legendary weapon cards (Gladius of Achilles, Shield of Horatius, Spear of Leonidas), each with a benefit and a cost."
+  },
+  {
+   "id": "12_S1_entry_passage_othalan_token",
+   "session": null,
+   "title": "OTHALAN Bone Token",
+   "image": "handouts/12_S1_entry_passage_othalan_token.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md line 342 says Session 1 was played per script, but this token needs a DC 15 Investigation in an optional hidden alcove (gm_tools/chapter01_guide.qmd line 529). Not recorded as found.",
+   "notes_en": "Session 1 (optional). A thumb-sized bone tile carved with a single rune, OTHALAN."
+  },
+  {
+   "id": "13_S1_shield_hall_rune_sketch",
+   "session": null,
+   "title": "Shield Rune Sketch",
+   "image": "handouts/13_S1_shield_hall_rune_sketch.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md line 342 (per script) only; the Shield Hall is an optional left branch that can be cut for time (gm_tools/chapter01_guide.qmd line 196). Not recorded.",
+   "notes_en": "Session 1 (optional). A sketch of the rune marks found on the shields in the Shield Hall."
+  },
+  {
+   "id": "14_S1_shield_hall_reversed_shield",
+   "session": null,
+   "title": "The Reversed Shield",
+   "image": "handouts/14_S1_shield_hall_reversed_shield.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md line 342 (per script) only; optional Shield Hall branch (gm_tools/chapter01_guide.qmd line 196). Not recorded.",
+   "notes_en": "Session 1 (optional). One shield in the Shield Hall that hangs the wrong way round."
+  },
+  {
+   "id": "15_S1_marcomanni_vision",
+   "session": null,
+   "title": "Marcomanni Vision: The Boar's Last Field",
+   "image": "handouts/15_S1_marcomanni_vision.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md line 342 (per script) only; the tribal shield visions are \"optional texture, not required content\" (gm_tools/chapter01_guide.qmd line 196). Not recorded.",
+   "notes_en": "Session 1 (optional). A brief vision on touching a boar shield: a Marcomanni warrior's memory."
+  },
+  {
+   "id": "16_S1_cherusci_vision",
+   "session": null,
+   "title": "Cherusci Vision: Three Fingers",
+   "image": "handouts/16_S1_cherusci_vision.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md line 342 (per script) only; optional shield vision (gm_tools/chapter01_guide.qmd line 196). Not recorded.",
+   "notes_en": "Session 1 (optional). A brief vision on touching a three-fingered-hand shield: a Cherusci memory."
+  },
+  {
+   "id": "17_S1_suebi_vision",
+   "session": null,
+   "title": "Suebi Vision: The Serpent Does Not Stop",
+   "image": "handouts/17_S1_suebi_vision.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md line 342 (per script) only; optional shield vision (gm_tools/chapter01_guide.qmd line 196). Not recorded.",
+   "notes_en": "Session 1 (optional). A brief vision on touching a serpent shield: a Suebi memory."
+  },
+  {
+   "id": "18_S1_the_nine_unnamed",
+   "session": null,
+   "title": "The Nine: Unnamed",
+   "image": "handouts/18_S1_the_nine_unnamed.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md line 342 (per script) only; optional Shield Hall content (gm_tools/chapter01_guide.qmd line 196). Not recorded.",
+   "notes_en": "Session 1 (optional). Nine shields and a message from one family who asked Mars only to remember that they existed."
+  },
+  {
+   "id": "19_S1_letter_from_father",
+   "session": null,
+   "title": "Letter from Father (Julia Jana)",
+   "image": "handouts/19_S1_letter_from_father.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md: no mention. A personal backstory letter for Julia Jana made for Session 1 prep (commit 4b1ecf7, 2026-06-14); the log never says it was handed over.",
+   "notes_en": "Private: for Julia Jana only. A letter from Senator Gaius Cornelius Janus to his daughter at Vindolanda: her posting is not arbitrary; trust her divine inheritance."
+  },
+  {
+   "id": "19_S3_elders_rubbing",
+   "session": null,
+   "title": "The Elder's Rubbing",
+   "image": "handouts/19_S3_elders_rubbing.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md lines 383-386: the Chapter 3 abandoned village and forest scenes \"did not play out\". This rubbing belongs to that village (chapter3.qmd line 865).",
+   "notes_en": "Not given. A charcoal rubbing of a grave marker with runes and two worn-away gaps: here rests one who bound with fire and stone."
+  },
+  {
+   "id": "20_S2_vision_ursula_corruption1",
+   "session": 2,
+   "title": "Vision: Ursula, Corruption I (The Noticed)",
+   "image": "handouts/20_S2_vision_ursula_corruption1.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 249: \"the old JSON values Julia Jana 2, Ursula 1\" confirms Ursula reached corruption 1. players/Ursula.json was set to 1 in the same Session 2 prep commit that made this handout (7b14a8b, 2026-08-02).",
+   "notes_en": "Private: given to Ursula only. Session 2. Her first corruption dream: an arena, a watcher wearing her mother's face, and a greataxe handle warm before she wakes."
+  },
+  {
+   "id": "21_S2_vision_juliajana_corruption2",
+   "session": 2,
+   "title": "Vision: Julia Jana, Corruption II (The Pulled)",
+   "image": "handouts/21_S2_vision_juliajana_corruption2.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 249: \"the old JSON values Julia Jana 2, Ursula 1\" confirms Julia Jana reached corruption 2. players/Julia_Jana.json was set to 2 in the same Session 2 prep commit that made this handout (7b14a8b, 2026-08-02).",
+   "notes_en": "Private: given to Julia Jana only. Session 2. A dream of the Forum where she sees senators, and her own father, as obstacles before she sees them as people."
+  },
+  {
+   "id": "22_S2_cipher_letter",
+   "session": null,
+   "title": "The Cipher Letter (Quintus Flavius)",
+   "image": "handouts/22_S2_cipher_letter.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md: no mention of Quintus Flavius or a cipher. An alternative Session 2 cipher prop (handouts/s2_cipher_handout.html), gated behind a search after the raid; not recorded as found.",
+   "notes_en": "Session 2 (optional). A coded letter with no salutation and no seal, found in a false-bottomed trunk after the raid."
+  },
+  {
+   "id": "23_S2_rune_tablet_othalan",
+   "session": null,
+   "title": "The Rune Tablet: OTHALAN",
+   "image": "handouts/23_S2_rune_tablet_othalan.jpg",
+   "given": false,
+   "evidence": "CAMPAIGN_LOG.md: no mention. Optional Session 2 prop (handouts/s2_rune_tablet_handout.html) needing a Religion check; not recorded.",
+   "notes_en": "Session 2 (optional). Elder Futhark runes carved into the vault floor around a large OTHALAN rune."
+  },
+  {
+   "id": "24_S6_grove_first_dream",
+   "session": 6,
+   "title": "The Grove of Grannus: the first dream",
+   "image": "handouts/24_S6_grove_first_dream.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 449: \"They slept in the grove (incubation). Each PC got a vision\"; full text in gm_tools/s6_grove_visions.html (shared opening dream, read to the table).",
+   "notes_en": "Session 6. The shared dream in the North Grove: an old sun-god and a woman with wet hair, and the sun walking east, south, west, north as four fires light."
+  },
+  {
+   "id": "25_S6_grove_vision_iris",
+   "session": 6,
+   "title": "The Grove of Grannus: Iris",
+   "image": "handouts/25_S6_grove_vision_iris.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 449 (each PC got a vision) and line 460: \"Iris asked Tanit whether the perpetrators will pay\".",
+   "notes_en": "Private: Iris's own vision, plus her question to the goddess Tanit and the answer. Session 6."
+  },
+  {
+   "id": "26_S6_grove_vision_julia_jana",
+   "session": 6,
+   "title": "The Grove of Grannus: Julia Jana",
+   "image": "handouts/26_S6_grove_vision_julia_jana.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 449 (each PC got a vision) and line 455: \"Julia Jana asked Janus how to destroy the spear and close his temple's doors\".",
+   "notes_en": "Private: Julia Jana's own vision, plus her question to Janus and the answer. Session 6."
+  },
+  {
+   "id": "27_S6_grove_vision_rivia",
+   "session": 6,
+   "title": "The Grove of Grannus: Rivia",
+   "image": "handouts/27_S6_grove_vision_rivia.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 449 (each PC got a vision) and line 451: \"Rivia asked Vulcan how to break the cycle of war\".",
+   "notes_en": "Private: Rivia's own vision, plus her question to Vulcan and the answer. Session 6."
+  },
+  {
+   "id": "28_S6_grove_vision_tanit",
+   "session": 6,
+   "title": "The Grove of Grannus: Tanit",
+   "image": "handouts/28_S6_grove_vision_tanit.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 449 (each PC got a vision) and line 453: \"Tanit asked who bought what the chieftains sold\".",
+   "notes_en": "Private: Tanit's own vision, plus her question to the grove and the answer. Session 6."
+  },
+  {
+   "id": "29_S6_grove_vision_ursula",
+   "session": 6,
+   "title": "The Grove of Grannus: Ursula",
+   "image": "handouts/29_S6_grove_vision_ursula.jpg",
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md line 449 (each PC got a vision) and line 458: \"Ursula asked Vercingetorix how to free their lands from Rome\".",
+   "notes_en": "Private: Ursula's own vision, plus her question to the king in red and the answer. Session 6."
+  },
+  {
+   "id": "30_S4_lucius_documents",
+   "session": 4,
+   "title": "Lucius's Documents (sealed orders and commendations)",
+   "image": null,
+   "given": true,
+   "evidence": "CAMPAIGN_LOG.md lines 396-398: the party searched Lucius's body and lockbox and broke open Corvinus's Sealed Orders and the Citizenship Commendations. Full text only in gm_tools/lucius_documents.md (no handout image exists).",
+   "notes_en": "Session 4. Found in Tribune Lucius's lockbox: Legate Corvinus's secret order to destroy the spear and never bring it to Rome, and pre-signed letters recommending each of the party for Roman citizenship."
+  }
+ ],
+ "people": [
+  {
+   "name": "Legate Corvinus",
+   "rptok": "Maptool/tokens/npcs/named/Legate_Corvinus.rptok",
+   "session_met": 1,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 306: \"Alive at Vindolanda, authority damaged\"; line 150: he began Session 1 wanting the spear. Handout 1 is his order to the party.",
+   "notes_en": "Commander of Fort Vindolanda. In Session 1 he sent the party down into the ruins under the fort to recover the weapon. After the raid his authority was damaged. In Session 4 the party found his secret sealed orders in Lucius's lockbox: destroy the spear in secret and keep it from Rome and the Senate.",
+   "gm_notes_nl": "Geheim: stuurde al in S1 een eigen koerier naar zijn beschermheer in Rome; vier man gingen eerder verloren. Wil de speer nu vernietigd zien (koele berekening na Varro), kan dat niet hardop zeggen. Leeft, in Vindolanda, gezag beschadigd."
+  },
+  {
+   "name": "Augur Cassia",
+   "rptok": "Maptool/tokens/npcs/named/Augur_Cassia.rptok",
+   "session_met": 1,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 310: \"Per script, alive/present | At Vindolanda. No deviation.\"",
+   "notes_en": "The augur at Vindolanda, who reads the omens and the gods' will for the fort. The party left her behind at Vindolanda when they marched out.",
+   "gm_notes_nl": "Geheim: deed een augurium over de groep en weet dat zij beslissen of Rome brandt, niet hoe; stuurde een privewaarschuwing naar een contact. Leeft, in Vindolanda, niet bij de groep."
+  },
+  {
+   "name": "Centurion Varro",
+   "rptok": "Maptool/tokens/npcs/named/Centurion_Varro.rptok",
+   "session_met": 1,
+   "status": "dead",
+   "evidence": "CAMPAIGN_LOG.md line 360: \"Varro is dead. Declared 'I did this for Rome' before falling\"; line 307: \"Killed at the fort gate by Ursula.\"",
+   "notes_en": "Senior centurion at Vindolanda. During the raid in Session 2 he opened a gate to the attackers and killed a scout, saying he did it for Rome. Ursula fought him at the gate, and he died there at the start of Session 3.",
+   "gm_notes_nl": "Geheim: zijn familie draagt de schande van Varus' drie verloren legioenen in dit woud; de speer versterkte die angst tot verraad. Dood."
+  },
+  {
+   "name": "Tribune Lucius",
+   "rptok": "Maptool/tokens/npcs/named/Tribune_Lucius.rptok",
+   "session_met": 2,
+   "status": "dead",
+   "evidence": "CAMPAIGN_LOG.md line 353: Lucius took command after the raid; line 373: \"Tribune Lucius died during Session 3 in the forest\"; line 308: \"Dead\".",
+   "notes_en": "A tribune who arrived in Session 2 with Senate credentials, took command of the fort after the raid and guarded a locked box. He died in the forest when the party lured giant spiders into the fight. His box held Corvinus's secret orders, citizenship letters for the party, a carved wooden horse and an amber OTHALAN token: as a boy he was fostered among a Germanic tribe.",
+   "gm_notes_nl": "Geheim: zijn orders zeiden \"breng het naar Rome\", zijn overtuiging zei \"het mag nooit weg\". De kist was persoonlijk, niet politiek. Dood; zijn 4 wachters staan zonder officier in het bos (gehoorzamen aan zegelring of Corvinus)."
+  },
+  {
+   "name": "Vercingetorix",
+   "rptok": "Maptool/tokens/npcs/named/Vercingetorix_the_Red.rptok",
+   "session_met": 2,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md lines 348-350: in Session 2 \"The fort was attacked by Vercingetorix's forces\"; line 192: the party broke through to him mid-raid \"long enough for him to stop\"; line 311: \"Enemy (Ancient / Bound)\".",
+   "notes_en": "The war-leader whose warriors attacked Vindolanda in Session 2. Something in how the party carried themselves made him stop in the middle of the raid. In Session 3 Mars told the party how a spear passed from a Gallic king at Alesia to Caesar. He is not an ally and is not with the party.",
+   "gm_notes_nl": "VIJAND, nooit bondgenoot. Geheim: mogelijk de echte Vercingetorix, gebonden sinds 46 v.Chr. aan een oorlog die nooit eindigde; hij sterft, en vernietiging van de speer is zijn eerste kans om te sterven. Alleen een door de zon gezegend wapen maakt hem af. In S6 sprak hij privé met Ursula (\"hongert de god uit\"). Leeft (gebonden)."
+  },
+  {
+   "name": "Mars",
+   "rptok": "Maptool/tokens/npcs/named/Mars.rptok",
+   "session_met": 3,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 365: \"Mars spoke of his hunger and the history\" when the party prayed at the fort in Session 3; line 371: \"Mars sees everything\" carved into the ground.",
+   "notes_en": "The god of war. When the party prayed before leaving the fort in Session 3, he answered: he spoke of his hunger and of the spear's history, from Alesia to Caesar. Afterwards they found \"Mars sees everything\" carved into the ground.",
+   "gm_notes_nl": "Geheim: dient geen kant, wil alleen oorlog; uitgehongerd door 200 jaar Pax Romana; zijn enige echte vijand is vernietiging van de speer. Finale S7 (HP 300, AC 22/16). Leeft."
+  },
+  {
+   "name": "Janus",
+   "rptok": "Maptool/tokens/npcs/named/Janus_(Threshold_Vision).rptok",
+   "session_met": 3,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 368: Session 3 \"Janus appeared as an active divine figure\"; line 455: in Session 6 he answered Julia Jana in the grove.",
+   "notes_en": "The two-faced god of doors and thresholds. In Session 3 he appeared and told the party Mars is neither simply good nor evil. In the grove (Session 6) he answered Julia Jana: the spear is a door, to be taken off its hinges, and someone must hold it shut from the far side.",
+   "gm_notes_nl": "Geheim: herkent Julia Jana bij de Drempel in S7 (voordeel, of een metgezel mag zonder test door). Verschijnt alleen op de drempel; de tempel is van de oorlogsgod."
+  },
+  {
+   "name": "The Wight-General (vault guardian)",
+   "rptok": "Maptool/tokens/npcs/named/Wight_General_(Centurion_Cameo).rptok",
+   "session_met": 1,
+   "status": "dead",
+   "evidence": "CAMPAIGN_LOG.md line 342: Session 1 \"the Altar Chamber Wight is the cursed legate from 200 years ago\"; line 69: \"the Wight is the general\". His fate is not recorded.",
+   "notes_en": "The armoured undead guardian the party found standing watch in the Altar Chamber of the vault beneath the fort in Session 1. He guarded the spear, and the party came away with it.",
+   "gm_notes_nl": "Geheim: de vervloekte legaat van 200 jaar terug, gebonden aan de honger van de speer. Status ONZEKER: log zegt niet of hij viel of gespaard werd (gekozen: \"dead\" omdat de groep de speer meenam). Als hij gespaard is, kan hij in S7 terugkomen (Ch5 cameo)."
+  },
+  {
+   "name": "The Myling (Wulf)",
+   "rptok": "Maptool/tokens/npcs/creatures/Myling.rptok",
+   "session_met": 5,
+   "status": "dead",
+   "evidence": "CAMPAIGN_LOG.md line 430: \"The Myling (drowned boy) joined the party\"; line 449: each PC asked a question in the grove, which the vision rules allow only if the Rite of Rest was done (gm_tools/s6_grove_visions.html).",
+   "notes_en": "A drowned boy's ghost the party met crossing the Farbog in Session 5. He joined them, wanting to go home, and they brought him to the Germanic village and on to the North Grove.",
+   "gm_notes_nl": "Geheim: de stamhoofden offerden hem op het oude altaar in het noordelijk woud; zijn moeder wist het en zweeg. Status AFGELEID: vragen in de grove = Rite of Rest gedaan = hij rust (log 445 laat het open). Beloning Myling's Rest tot einde S7."
+  },
+  {
+   "name": "Hild (the Myling's mother)",
+   "rptok": null,
+   "session_met": 6,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 443: \"Whether Hild got her son back in the village / taught the lullaby (the party had the song by the grove)\"; line 279: the woman at the quern is the Myling's mother and sends the party north.",
+   "notes_en": "A woman of the Germanic village, mother of the drowned boy the party brought home. The party reached the grove knowing the boy's lullaby.",
+   "gm_notes_nl": "Geheim: wist dat de stamhoofden haar zoon offerden en zweeg uit angst. Twijfelgeval: log zet een vraagteken; ontmoeting afgeleid uit het slaapliedje dat de groep bij de grove had. Leeft, in het (vijandige) dorp. Let op: niet dezelfde als Hilde (Thusnelda's leerling, Hilde.rptok)."
+  },
+  {
+   "name": "Eburwin the Headman",
+   "rptok": "Maptool/tokens/npcs/named/Eburwin_the_Headman.rptok",
+   "session_met": 6,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 440: \"Eburwin (one-handed headman, ex-auxiliary)\"; line 290: the village turned hostile.",
+   "notes_en": "The one-handed headman of the Germanic village, an old Roman auxiliary. When the party refused to leave the box with the spear at the village edge, he led the village against them.",
+   "gm_notes_nl": "Geheim: gaf de stamhoofden drie koeien \"voor de veiligheid\" in de lente dat de jongen verdween. Leeft; hoe ver de vijandigheid ging staat niet in de log."
+  },
+  {
+   "name": "Folkmar",
+   "rptok": "Maptool/tokens/npcs/named/Folkmar.rptok",
+   "session_met": 6,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 440: \"Folkmar (19, holmgang challenger)\".",
+   "notes_en": "A 19-year-old spearman of the village whose brother was taken by the Roman levy. He challenged the party to a holmgang, a duel on a pegged cloak.",
+   "gm_notes_nl": "Geen groot geheim; broer naar het Romeinse leger en nooit meer iets gehoord. Of de holmgang plaatsvond staat niet in de log. Leeft."
+  },
+  {
+   "name": "Old Gerlind",
+   "rptok": "Maptool/tokens/npcs/named/Old_Gerlind.rptok",
+   "session_met": 6,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md lines 440-441: \"Old Gerlind (lot-caster, Thusnelda's sister)\".",
+   "notes_en": "An old woman of the village who casts lots with beech sticks. She spoke to the box more than to the party.",
+   "gm_notes_nl": "Geheim: Thusnelda's zus (11 jaar niet gesproken); zag de speer als meisje al eens langskomen (\"je at mijn vader\"). Kent de naam Grima. Leeft."
+  },
+  {
+   "name": "Grannus",
+   "rptok": null,
+   "session_met": 6,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 444: \"The grove's god established as Grannus (Apollo Grannus, Celtic sun and healing-spring god)\"; line 453: the grove answered Tanit's question.",
+   "notes_en": "The old sun and healing god of the North Grove, the same sun the fort knows as Belatucadrus. He showed the sleeping party their visions and answered Tanit's question: a Roman with a senator's broad purple stripe paid the chieftains' silver.",
+   "gm_notes_nl": "Geheim: echt, uitgehongerd en aan hun kant. Zonnepad-hint (oost, zuid, west, noord) voor de vuurschalen in S7; zijn zegen maakt een wapen \"door de zon aangeraakt\" voor Vercingetorix."
+  },
+  {
+   "name": "Sirona",
+   "rptok": null,
+   "session_met": 6,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 447: the augury about putting the spear in the grove's water was woe: \"Not in my water\" (Sirona).",
+   "notes_en": "Grannus's consort, the goddess of the grove's springs. When the party asked about putting the spear in the water, the answer was woe: \"Not in my water.\" They did not force it.",
+   "gm_notes_nl": "Geen apart geheim; als de speer toch in het water was gegaan, waren de visioenen er niet gekomen."
+  },
+  {
+   "name": "Vulcan",
+   "rptok": null,
+   "session_met": 6,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 451: \"Rivia asked Vulcan how to break the cycle of war... Do not forge, bind\".",
+   "notes_en": "The smith god. In the grove he answered Rivia's question: war is not broken with a hammer; you build the chain that holds it, and someone must stay to hold it.",
+   "gm_notes_nl": "Wijst naar het Ontbindingsritueel in S7 (lieren, kettingen, de wachterszetel). Visioen was privé voor Rivia; de vraag werd aan tafel gesteld."
+  },
+  {
+   "name": "Tanit (goddess of Carthage)",
+   "rptok": null,
+   "session_met": 6,
+   "status": "alive",
+   "evidence": "CAMPAIGN_LOG.md line 460: \"Iris asked Tanit whether the perpetrators will pay: Carthage, the Vandal sack of 455 AD\".",
+   "notes_en": "The goddess of Carthage, patron of Iris's adopted family (not the party's bard of the same name). In the grove she answered Iris: vengeance comes late and falls on the wrong heads; carry the truth, not a blade.",
+   "gm_notes_nl": "Optionele regel voor Iris: geen non-combatanten doden + helpen de speer te vernietigen = haar schaduw stopt met groeien. Niet verwarren met PC Tanit (bard)."
+  }
+ ]
+}
