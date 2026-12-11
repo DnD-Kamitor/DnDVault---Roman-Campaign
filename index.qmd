@@ -2,7 +2,7 @@
 
 ## About This Workbook
 
-*The Shadow of Mars* is a 5-session D&D 5e campaign set along Rome's Germanic frontier in 175 AD—an alternate history where divine magic is real, auguries carry weight, and destiny is something you fight to change or embrace.
+*The Shadow of Mars* is a D&D 5e campaign in five chapters, played at the table over seven sessions, set along Rome's Germanic frontier in 175 AD: an alternate history where divine magic is real, auguries carry weight, and destiny is something you fight to change or embrace.
 
 This workbook is divided into two sections:
 
@@ -17,7 +17,7 @@ This workbook is divided into two sections:
 |---|---|
 | **Campaign name** | *The Shadow of Mars* |
 | **Setting** | Germanic frontier, 175 AD (alternate history) |
-| **Structure** | 5 sessions, each 3–4 hours |
+| **Structure** | 5 chapters, played over 7 sessions (the finale, Session 7, on 13 Dec 2026), each 3–4 hours |
 | **Starting level** | 3 |
 | **Ending level** | 7 |
 | **Tone** | Gritty military drama with divine horror |
@@ -29,6 +29,8 @@ This workbook is divided into two sections:
 
 **DM:** Read everything. Use Part 1 to see exactly what your players know going in. Use Part 2 to plan and run sessions.
 
+**DM, current state:** start with [The Campaign So Far](campaign_so_far.qmd) (what actually happened in Sessions 1 to 6, and what the finale must resolve) and [Session 7: the Finale](gm_tools/chapter06_finale.qmd). The chapter files are the original plan; `CAMPAIGN_LOG.md` records what happened at the table and wins where they disagree.
+
 ### Interactive GM Soundboards & Audio Tools
-- **[GM Audio Soundboard & Voice Clips](audio_soundboard.qmd):** One-click playable narration read-alouds, boss dialogue, and atmospheric creature cues for Sessions 4 & 5.
-- **[Session 4 MapTool Reference](gm_tools/chapter04_maptool.qmd)** & **[Session 5 MapTool Reference](gm_tools/chapter05_maptool.qmd):** Scene-by-scene coordinates, VBL/MBL notes, and token placement rosters.
+- **[GM Audio Soundboard & Voice Clips](audio_soundboard.qmd):** One-click playable narration read-alouds, boss dialogue, and atmospheric creature cues for Chapters 4 and 5.
+- **[Chapter 4 MapTool Reference](gm_tools/chapter04_maptool.qmd)** & **[Chapter 5 MapTool Reference](gm_tools/chapter05_maptool.qmd):** Scene-by-scene coordinates, VBL/MBL notes, and token placement rosters.

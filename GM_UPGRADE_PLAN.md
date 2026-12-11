@@ -1,5 +1,7 @@
 # GM Upgrade Plan — The Shadow of Mars
 
+> **Verouderd:** werkdocument uit de planfase (toen de campagne nog vijf sessies telde). Niet gebruiken voor feiten. Zie `CAMPAIGN_LOG.md` (wint altijd), `campaign_so_far.qmd` en `gm_tools/chapter06_finale.qmd`.
+
 *Simulated across all five sessions. Written from DM's chair.*
 
 ---

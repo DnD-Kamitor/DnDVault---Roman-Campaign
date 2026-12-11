@@ -1,5 +1,7 @@
 # Simulation Report: Sessions 1–5
 
+> **Verouderd:** werkdocument uit de planfase (toen de campagne nog vijf sessies telde). Niet gebruiken voor feiten. Zie `CAMPAIGN_LOG.md` (wint altijd), `campaign_so_far.qmd` en `gm_tools/chapter06_finale.qmd`.
+
 Full read-through simulation, 2026-05-20. Each bug has a label, location, description, and fix spec. Work through them in order — the cross-session bugs at the bottom depend on context built by the earlier ones.
 
 ---

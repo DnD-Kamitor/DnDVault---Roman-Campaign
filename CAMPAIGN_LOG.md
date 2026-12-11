@@ -201,6 +201,8 @@ the beginning of a new one.
 
 ### The ending
 
+*(Superseded for play by the GM decisions of 2026-12-10 below: the party has already chosen option 1, destroy. Options 2 and 3 are kept here as the original design and will not be played.)*
+
 By Session 5, the real choice is:
 1. **Destroy it completely** — ends the cycle, but the unmaking ritual takes what the
    original binding took: someone gives up their rest, permanently.
@@ -230,7 +232,7 @@ the fighting gets, the more of Mars slips through. Save the design work for the 
 
 ## Current State (read this first, before prepping any session)
 
-**Party:** Level 5-6, five core PCs (Artificer, Druid, Bard, Cleric, and a Barbarian
+**Party:** Level 7 for Session 7 (per the GM decisions below; whether the players level up themselves is open question A2 in `gm_tools/s7_OPEN_VRAGEN.md`), five core PCs (Artificer, Druid, Bard, Cleric, and a Barbarian
 among the original five). Brian (Half-Orc Barbarian, joined Chapter 2 Scene 3) is **no longer actively playing**; do not plan scenes or tokens around him. Active table: Iris, Julia Jana, Tanit, Rivia, Ursula.
 
 **Where they are:** Session 6 played 2026-11-15 (MapTool save: `Maptool/campaigns/5e/15nov.cmpgn`).
@@ -273,7 +275,7 @@ Choice) onto those rooms, using the grove visions as the ritual's clues.
   out it is wrong before the clock runs out and two Stone Golems tear loose (bound to the ring: run, don't fight).
 - **Further SOUTH = the skull-faced hill** and the cult dungeon (Blood Omens map in MapTool).
 
-**The campaign ends in two sessions (decided 2026-11-14).**
+**The campaign ends in two sessions (decided 2026-11-14).** *(Superseded: Session 6 ended in the North Grove, so the finale is Session 7, the last session, per the GM decisions of 2026-12-10. The Session 6 and Session 7 blocks below are the pre-play plan; where they disagree with the GM decisions above and the Session 6 record below, those win.)*
 
 **Session 6 (Chapter 4 pack, Level 6 &rarr; 7):** Village &rarr; North: Sacred Grove (boy's altar, wisps) &rarr; South: Sacrifice Stones (false unmaking, golem clock) &rarr;
 Skull Entrance &rarr; Ossuary &rarr; Blood-Growth (cuttable) &rarr; Rune Lock &rarr; Minor Altar (cuttable) &rarr;
@@ -289,7 +291,7 @@ Gathering Hall &rarr; Core Room. Ends on the crystal-star cracking and the stair
 - Two chieftain Wraiths (not three) can confess. Glabrezu offers a bargain: open the box, leave the spear.
 - **Table, 2026-11-15:** the party refused to leave the box (spear) at the village edge and kept it with them. **The village turned hostile.** Hostile track, Eburwin (headman), Folkmar (holmgang), Old Gerlind on the Ch4 cheat card Village tab.
 
-**Session 7 (Chapter 5 pack, Level 7, FINAL):** Stair &rarr; Sunken Armory &rarr; Three Passages &rarr;
+**Session 7 (Chapter 5 pack, Level 7, FINAL)** *(original plan; superseded by the GM decisions of 2026-12-10/11: no Sunken Armory or Three Passages, no Choice, destroy only; current run order in `gm_tools/s7_avondboek.md`)*: Stair &rarr; Sunken Armory &rarr; Three Passages &rarr;
 Vercingetorix &rarr; Threshold of Janus &rarr; Antechamber of Mars &rarr; the Choice &rarr; Epilogue.
 - Destroy = 3-round Unmaking Ritual (winches, sever bloodline, seat + shatter). Cost: someone takes the
   guardian's seat forever: a PC, or **Thusnelda** if he was saved and came along.
@@ -471,6 +473,8 @@ unresolved — carry them forward into Session 4 as needed, or treat as skipped.
 ---
 
 ## What Sessions 3, 4, and 5 need to reflect
+
+*(Historical design notes from 2026-08-22, written when the campaign was planned as five sessions. Kept for reference; the Current State and GM decisions above are what is true now.)*
 
 The story work done this session (Vercingetorix at Alesia, Caesar's corruption, Pompey,
 Corvinus's real arc, the cult faction, Lucius's real position) changes what each

@@ -1,5 +1,7 @@
 # Agent Task: Skill Barrier Format Audit
 
+> **Verouderd:** werkdocument uit de planfase (toen de campagne nog vijf sessies telde). Niet gebruiken voor feiten. Zie `CAMPAIGN_LOG.md` (wint altijd), `campaign_so_far.qmd` en `gm_tools/chapter06_finale.qmd`.
+
 ## What this project is
 
 A D&D 5e campaign book written in Quarto Markdown, published at:
