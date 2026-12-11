@@ -45,6 +45,7 @@ book:
         - atmosphere.qmd
     - part: "GM's Workbook"
       chapters:
+        - campaign_so_far.qmd
         - CAMPAIGN_LOG.md
         - gm_intro.qmd
         - gm_session0.qmd
@@ -72,6 +73,7 @@ book:
         - gm_tools/chapter05_guide.qmd
         - gm_tools/chapter05_maptool.qmd
         - handouts/chapter05_handouts.qmd
+        - gm_tools/chapter06_finale.qmd
         - audio_soundboard.qmd
         - appendix.qmd
 

@@ -1,0 +1,81 @@
+---
+title: "GM Session Guide: Session 7, the Finale (The Temple of the War God)"
+subtitle: "Sunday 13 Dec 2026. The last session. Summary and links to every Session 7 document."
+---
+
+::: {.callout-important}
+## This page replaces the old Chapter 5 plan at the table
+Chapter 5 and its guide, print module and cheat card still describe the original plan (Sunken Armory, Three Passages, three endings). That plan is **out of date**. Session 7 is run from the [evening book (avondboek)](s7_avondboek.html). Where anything disagrees, [`CAMPAIGN_LOG.md`](../CAMPAIGN_LOG.md) wins first, then the evening book.
+
+For the story so far and each PC's arc, read [The Campaign So Far](../campaign_so_far.qmd).
+:::
+
+*The party wakes in the Grove of Grannus with five small gifts by the pool. South of the village Thusnelda offers to end the spear with his own blood on stones that would only feed the god. Under the skull-faced hill waits the temple of the war god, a machine built by every people that ever bled for him, and at its heart Mars himself. The party has already chosen to destroy the spear. Tonight is about how, and who pays.*
+
+**Level:** 7 · **Players:** 5 (Iris, Julia Jana, Tanit, Rivia, Ursula) · **Time:** about 4 hours · **Type:** finale: one short fight (Vercingetorix), one climax fight (the ritual against Mars), the rest roleplay and exploration
+
+---
+
+## What is fixed (GM decisions, 10 and 11 Dec 2026)
+
+| Decision | Meaning at the table |
+|---|---|
+| **Session 7 is the last session** | The campaign ends tonight. No Session 8. |
+| **The spear will be destroyed** | No choice between destroy, Rome and Mars. One ending, in three grades: clean, costly, near-failure. |
+| **The dungeon is the temple of the war god** | Rome calls him Mars. Germans carved TIWAZ, the Gauls used their own name. The temple is a machine that feeds and empowers the god. **Janus is only at the threshold**; it is not his temple. |
+| **The dungeon is mostly empty** | Objects, history, the odd trap. Solo or duo moments of one or two minutes. No fights outside room J (Vercingetorix) and room F (the ritual). |
+| **No Bone Naga fight** | The bone bridge is a short narrated skill moment. |
+| **If a fight adds nothing to the story, cut it** | Replace it with a narrated beat or one roll. |
+| **Corruption is 0 for every PC** | Overrides the old values on the character sheets. |
+| **Iris's war is Rome against Carthage** | The Punic wars, not a war older than Rome. Sparta is at most a side note. |
+
+## The evening in one table
+
+Times are table time from the start. The full version, with read-alouds, DCs and MapTool buttons, is in the evening book.
+
+| Time | Scene | Where | Kind |
+|---|---|---|---|
+| 0:00 | Waking in the North Grove: recap, the five gifts | Grove of Grannus | Narrated |
+| 0:10 | The South Grove: Thusnelda's false unmaking, the golem clock | Seven stones | Roleplay and a clock |
+| 0:40 | The bone bridge (no fight) | Skull-faced hill | One skill moment |
+| 0:55 | **K**, the ossuary: the two chieftain Wraiths confess (who paid them), the OTHALAN niches | Blood Omens map | Roleplay and a riddle |
+| 1:15 | **I**, the blood-growth (optional, cut first) | Blood Omens map | One action |
+| 1:25 | Break | | |
+| 1:40 | **J**, Vercingetorix: the sun-path braziers, a champion's duel or he kneels, his last minute | Blood Omens map | **Fight 1** (short) |
+| 2:15 | **The threshold of Janus**, the box, the glabrezu's bargain, Mars steps out of the red light | J to F | Roleplay |
+| 2:30 | **F**, the Unmaking Ritual: chains, blood, the seat and the blow | Blood Omens map | **Fight 2** (climax) |
+| 3:15 | The spear breaks; epilogue: Thusnelda, Vindolanda, citizenship, a year later | | Narrated |
+
+**Hard checkpoints:** in room J by 1:40, initiative in F by 2:30, the spear broken by 3:15. **Never cut:** Janus's question, the ritual, Vercingetorix's last minute, the epilogue. **The spear always breaks:** the safety nets ("Enough" at 3:15, everyone down, tension 6) are in section A4 of the evening book.
+
+## The ritual and its price, in short
+
+- **Three steps, one per round:** (1) lock the four chain winches, (2) sever the bloodline at the altar, (3) someone sits in the iron seat and another PC strikes the spear on the anvil.
+- **The price:** whoever sits in the seat stays there forever as the guardian. That can be a PC, or **Thusnelda** if he came along and volunteers.
+- **Three grades** set by the tension track: clean (peace on the frontier for a long time), costly (one last season of war on the Danube), near-failure (the Marcomannic war flares up for years).
+- **Epilogue:** back to Vindolanda. Corvinus reads his own sealed orders and seals Lucius's citizenship letters. Whether citizenship is automatic or a choice per PC is still open (question C3).
+
+## The Session 7 documents
+
+Use them in this order. Files ending in `.html` open here on the site. Files ending in `.md` open on GitHub.
+
+| Document | What it is | Status |
+|---|---|---|
+| [Evening book (avondboek), HTML](s7_avondboek.html) | **The one document for the table.** Times, cut order, safety nets, every scene with read-aloud, DCs, MapTool buttons, the epilogue. Dutch, read-alouds in English. | Ready |
+| [Evening book, source](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_avondboek.md) | The same book as Markdown, including section C (which contradiction was resolved how) and D (open questions). | Ready |
+| [Open questions for Chris](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_OPEN_VRAGEN.md) | Every decision still needed before Sunday, one by one, with a default. Written to be read aloud. | Ready |
+| [Room design (kamers ontwerp)](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_kamers_ontwerp.md) | Room by room: what is in each room of the temple, what it does in the machine, objects with player notes and GM notes. | Ready |
+| [Rooms, HTML view](s7_kamers.html) | The room design as a page. | Ready |
+| [Personal arcs (persoonlijke bogen)](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_persoonlijke_bogen.md) | Per PC: sources, the main moment, the player's choice, how their Session 6 vision pays off. Mostly proposals for the GM. | Ready |
+| [Walkthrough: scenes and puzzles](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_walkthrough_scenes_puzzels.md) | Step by step through every scene and puzzle. | Being written on the night of 11 to 12 Dec; if the link gives a 404, it is not pushed yet |
+| [Walkthrough: roleplay](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_walkthrough_rollenspel.md) | Step by step through every NPC conversation and personal moment. | Being written on the night of 11 to 12 Dec |
+| [History behind the finale (geschiedenis)](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_geschiedenis.md) | The real history the finale leans on. | Being written on the night of 11 to 12 Dec |
+| [Audit: spells and stat blocks](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_audit_spreuken_statblokken.md) | Check of spells and stat blocks against the rules. | Being written on the night of 11 to 12 Dec |
+| [Visual QA in MapTool](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_visuele_qa.md) | Test of the finale save `s7_finale.cmpgn` in real MapTool: checklist, bugs, fixes. | Ready (updated through the night) |
+| [Check rounds (controlerondes)](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_controlerondes.md) | The plan for the overnight check rounds. | Ready |
+
+**Background and history of the prep** (read only if a question goes deeper than the evening book): [finale plan](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_finale_plan.md) (10 Dec, the first plan), [room proposal](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_blood_omens_rooms_PROPOSAL.md), [player audit](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_audit_spelers.md), [encounter audit](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_audit_encounters.md), [MapTool audit](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_audit_maptool.md), [macro audit](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_audit_macros.md), [build log](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_build_log.md), [draft message to the players](https://github.com/DnD-Kamitor/DnDVault---Roman-Campaign/blob/main/gm_tools/s7_bericht_spelers_CONCEPT.md) (not sent). The [Session 6 grove visions](s6_grove_visions.html) hold the "On waking" card and every PC's vision.
+
+## MapTool
+
+Open **`s7_finale.cmpgn`** (not `15nov`, not `3nov`). The GM button **S7 Ritual panel** controls heartbeat, tension, sabotage, ritual step, gifts and the portal. The save is local only (it contains third-party maps), so it is not in this repository. Test notes are in the visual QA report above.
