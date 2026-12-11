@@ -245,6 +245,11 @@ GM, so every room's contents, purpose and connections are agreed before any scen
 then fit the Session 6 rest and the Session 7 finale (dungeon rooms, Vercingetorix, Janus, the ritual and the
 Choice) onto those rooms, using the grove visions as the ritual's clues.
 
+**GM DECISIONS (Chris, 2026-12-11), for Session 7:**
+- **Corruption: all PCs are at 0** at the start of Session 7 (overrides the old JSON values Julia Jana 2, Ursula 1).
+- **The dungeon is the temple of the god of war**, not of Janus. Rome calls him Mars; other peoples worship the same war god under their own names. Janus appears only at the threshold.
+- **The dungeon is mostly empty:** objects, history and the odd trap, solo or duo interactions, no extra fights outside J and F.
+
 **GM DECISIONS (Chris, 2026-12-10), for Session 7 on Sunday 13 Dec 2026:**
 - **Session 7 is the LAST session.** The campaign ends that evening; there is no Session 8.
 - **The party has already decided to DESTROY the spear.** The Choice (destroy / Rome / Mars) is no longer a three-way
