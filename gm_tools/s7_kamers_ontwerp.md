@@ -63,7 +63,7 @@
 | O9 (= D9) | 16.5, 29.7 | D ↔ E | Open. |
 | O10 (= D10) | 11.5, 31.0 | gang C ↔ B | Open. |
 | O11 (= D11) | 16.5, 33.9 | zigzaggang ↔ A | Open. |
-| (O12) | ca. 14, 35 (schuin) | B ↔ A | **Controleren:** op de kaart een bruine balk in de schuine muur, niet in de lijst van Chris. Hier behandeld als dichtgemetseld. |
+| (O12) | ca. 14, 35 (schuin) | B ↔ A | **Opening** (opdracht 11 dec: bruine balken in de paden zijn deuren, en de deuren zijn weg). Controleren in MapTool of de muur hier open is. Speelt pas na de finale. |
 | (O13) | 15-16, 42 | A ↔ buiten | De oude buitenpoort, onder het puin van de heuvel. Gaat niet open. |
 | kloof | 14, 16-18 | oostgang ↔ bovenkant F | Smalle doorgang **zonder deur** (Chris). Op de kaart donker en zonder vloertegels: ruwe rots. |
 
@@ -145,7 +145,7 @@ inham boven in F (kol 11-14, rij 17-18). Daar staat de klep.
 1. **Vóór Vercingetorix (fase 0-1):** de inham en de kloof zijn gevuld met rode druk, als hitte met een gezicht.
    Wie erin stapt: **DC 15 Wis**. Mislukt: bang tot het einde van je volgende beurt, en je deinst terug naar J (of de
    oostgang). Gelukt: je kunt in de inham staan en F inkijken (het altaar gloeit, de pilaren, verder niemand), maar
-   elke beurt in F zelf kost **2d6 vuur**, en de box gilt. Er valt in F nog niets te halen. Vercingetorix ziet wie naar
+   elke beurt in F zelf kost **2d6 vuur**, en de box gilt. Er valt in F zelf nog niets te halen (G ligt erachter: wie het waagt, mag). Vercingetorix ziet wie naar
    O7 sluipt: *"Not before me."* (geen worp; hij gaat er niet tussen staan, hij zegt het alleen).
 2. **Na Vercingetorix (fase 2):** de druk zakt tot warme wind. Je kunt erdoor zonder worp.
 3. **Janus (fase 3):** hij staat op **kol 13, rij 18**, precies waar de inham en de kloof samenkomen: één gezicht naar
@@ -173,8 +173,8 @@ Summon, de yochlol) en maken het ritueel lichter, niet makkelijk.
 
 | Waar | Sabotage | Wie / worp | Effect in de finale |
 |---|---|---|---|
-| K | De sortering van de botten kapotmaken (de teller van de mond) | 1 speler: Athletics DC 10, of automatisch met 2. **Pas na de biecht**: ervoor worden de hoofdmannen 1 ronde vijandig en vervagen. | Mars kan **Summon the Fallen** niet gebruiken (geen schaduwdemon). |
-| I | De pilaar (de pomp) verbranden | 1 speler, 1 actie, vuurbron (olie uit G of van Sigrun, alchemist's fire, een vuurspreuk, fakkel + olie). Geen worp. | De yochlol verschijnt **niet** in ritueelronde 2 (plan). |
+| K | De sortering van de botten kapotmaken (de teller van de mond) | 1 speler: Athletics DC 10, of automatisch met 2. **Pas na de biecht**: ervoor worden de hoofdmannen 1 ronde vijandig en vervagen. | Mars kan **Summon the Fallen** niet gebruiken (geen schaduwdemon). Vanavond staat Summon toch uit (avondboek C6): alleen sfeer, telt niet mee voor de 3. |
+| I | De pilaar (de pomp) verbranden | 1 speler, 1 actie, vuurbron (eigen lampolie of fakkel, Sigrun's alchemist's fire, een vuurspreuk) of radiant. Geen worp. De olie uit G ligt achter F. | Geen yochlol in het ritueel (avondboek C5). |
 | Aderknoop (westkant I, kol 19-20, rij 15-17) | De knoop doorhakken of verbranden waar alle aders samenkomen | 1 speler: vuur = automatisch; anders slashing + Athletics DC 13 (mislukt: 1d6 gif, opnieuw mag). | Mars heeft in de eerste fase **1 legendary action** in plaats van 2. |
 | H | Het reservoir (de grote cluster broedzakken) leegsteken of verbranden | 1 speler met vuur (1 actie), of 2 spelers met wapens: één Athletics DC 13 (de ander helpt). Wie het doet: DC 12 Con of vergiftigd 1 minuut. | **−1 Spanning** aan het begin van het ritueel. |
 | M | De eedketting doorknippen (de geloften van de zonen) | 1 speler: Athletics DC 12, of smith's/thieves' tools DC 10. | **−1 Spanning** aan het begin van het ritueel. |
@@ -266,7 +266,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Read-aloud** (Chris live; id `s7_room_J`):
 
-> A long hall, cold as a cellar. In the middle lies a great slab of stone, tilted on its bed, and beside it stands a tall man in old war-gear who does not look at you yet. Sconces on both end walls hold candles that have never been lit. A crack runs across the floor towards the south, and out of it comes warm air that smells of iron.
+> A long hall, cold as a cellar. In the middle lies a great slab of stone, tilted on its bed, and beside it stands a tall man in old war-gear who does not look at you yet. At the middle of each wall stands an iron fire-bowl, cold, packed with old pitch. A crack runs across the floor towards the south, and out of it comes warm air that smells of iron.
 
 **Objecten:**
 
@@ -289,8 +289,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_J3_Torc`
 - **J4 The four fire-bowls (Sun-Path)** (oost kol 13, rij 14; zuid kol 10, rij 15; west kol 7, rij 14; noord kol 10, rij 13)
   - *Doen:* Plan: aansteken in de loop van de zon (oost, zuid, west, noord), 1 actie per schaal. Fout = alles dooft, opnieuw.
-  - *Notes (spelers, EN):* "Four iron bowls on short legs stand at the four sides of the hall, packed with old pitch and cold. Each has a small sun cut into its rim, at a different height: rising, high, setting, gone."
-  - *GM Notes:* Plan (Zonnepad, ongewijzigd). Het zonnetje op de rand is een vierde aanwijzing naast lied, droom en het heiligdom. In de machine: zon tegen oorlog, het enige dat de regelaar kan stilzetten. Vuur uit G (olie) of een fakkel volstaat.
+  - *Notes (spelers, EN):* "Four iron bowls on short legs stand at the four sides of the hall, packed with old pitch and cold. Each has a small sun cut into its rim: on the east bowl the sun is half risen, on the south bowl it stands high, on the west bowl it is half set, and the north bowl shows only the line where the sun went down."
+  - *GM Notes:* Plan (Zonnepad, ongewijzigd). Het zonnetje op de rand is een vierde aanwijzing naast lied, droom en het heiligdom. In de machine: zon tegen oorlog, het enige dat de regelaar kan stilzetten. Een fakkel, tinderbox of vuurspreuk volstaat (de olie in G ligt achter F en is er pas in het ritueel). Elke schaal heeft in de Notes zijn eigen zon, zodat de volgorde uit het token zelf te halen is.
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_J4_Firebowl_E / _S / _W / _N`
 - **J5 The warm crack** (kol 12-13, rij 14 (loopt naar het zuiden))
   - *Doen:* Hand erboven: geen worp. Hier hoor en voel je de hartslag het best.
@@ -381,7 +381,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 - **F2 The four winches** (bij de vier pilaren (zie plek))
   - *Doen:* Plan: 1 actie per winch, DC 13 Athletics of tools. Bekijken: Rivia of smith's tools, geen worp: één pal zit vast door roest, **olie uit G** = voordeel op die winch.
   - *Notes (spelers, EN):* "Four iron winches stand by the pillars, older than anything else in the room that is made of iron. Each is stamped with Roman workshop marks too worn to read, and a small charging bull."
-  - *GM Notes:* Laag 3. Canon (`chapter05_print.html`): Caesars ingenieurs smeedden ze "to bind a god". De stier is een {VH} (embleem van Caesars legioenen). De rem van de machine. Mechaniek: plan, ongewijzigd; de vastzittende pal is alleen een reden om G te gebruiken.
+  - *GM Notes:* Laag 3. Canon (`chapter05_print.html`): Caesars ingenieurs smeedden ze "to bind a god". De stier is een {VH} (embleem van Caesars legioenen). De rem van de machine. Mechaniek: plan, ongewijzigd; de vastzittende pal is alleen een reden om G te gebruiken. Het is dezelfde winch als Rivia's gebarsten pal (avondboek, fragment R-2).
   - *Wie kan het lezen:* Iedereen; Rivia ziet de pal · *Token:* `S7_Caesar_Chain_Winch ×4 (bestaat)`
   - *Extra (clip `s7_trace_caesar_01`, ca. 29 s, optioneel; open: iedereen kan hem aanklikken):* "When Caesar's engineers came to this hill, they did not come to worship. They came to build a brake. Four iron winches, forged by the same kind of men who walled in Alesia, set beside four pillars, with chains strong enough to hold a god still. The iron is old now, and stiff with rust. But Roman work was made to last."
   - *Beloning voor wie luistert:* Hint voor Rivia: één pal zit vast; olie uit G helpt.
@@ -481,9 +481,9 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 **Objecten:**
 
 - **I1 The pillar** (kol 24, rij 15)
-  - *Doen:* **Verbranden:** 1 speler, 1 actie, een vuurbron (olie uit G, Sigrun's alchemist's fire, een vuurspreuk, fakkel + olie) of radiant. Geen worp. Wie dat binnen 10 ft doet: de yochlol slaat één keer uit (+6, 1d6+2 bludgeoning + 3d6 gif {VH}, halve gifschade van het plan omdat het geen gevecht is). Gooien van verder dan 10 ft: geen risico.
+  - *Doen:* **Verbranden:** 1 speler, 1 actie, een vuurbron (eigen lampolie of fakkel, Sigrun's alchemist's fire, een vuurspreuk; de olie uit G ligt achter F) of radiant. Geen worp. Wie dat binnen 10 ft doet: de yochlol slaat één keer uit (+6, 1d6+2 bludgeoning + 3d6 gif {VH}, halve gifschade van het plan omdat het geen gevecht is). Gooien van verder dan 10 ft: geen risico.
   - *Notes (spelers, EN):* "A pillar of dark, smooth flesh as thick as a tree, warm to stand near. Something inside it is curled up, and it is almost ready."
-  - *GM Notes:* Plan, versimpeld (regel Chris): **één keuze, één actie.** Verbrand = de yochlol komt niet in ritueelronde 2, en de Aderloper verschrompelt. Niet verbrand = plan: hij verschijnt in ronde 2 aan Mars' kant (68+40 HP).
+  - *GM Notes:* Plan, versimpeld (regel Chris): **één keuze, één actie.** Verbrand = de yochlol komt niet in ritueelronde 2, en de Aderloper verschrompelt. Niet verbrand: avondboek C5 geldt (alleen als de groep er bewust langs liep: 40 HP, 1 Slam met 3d6 gif, Mars 1 legendary action minder; overgeslagen om tijd = niets).
   - *Wie kan het lezen:* Iedereen · *Token:* `S6_Yochlol (in de pilaar, Hidden)`
   - *Extra (clip `s7_trace_pump_01`, ca. 38 s, optioneel; alleen Iris (haar visioen)):* "The chieftains did not build this pillar of stone. They grew it. Fed on what was taken from the sons in the rooms to the north, it swells and pulls tight in time with the beat below, pushing blood along the veins towards the altar. Something curls inside it, waiting for the god to call. In a grove under the moon, one of you once saw a torch fall onto a pillar like this one. It burned. The thing inside never woke."
   - *Beloning voor wie luistert:* Clue: vuur stopt de pilaar (sluit aan op Iris' visioen).

@@ -30,7 +30,7 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 | **2:30** | **Initiatief in F** | Glabrezu weg, Janus in één regel, ○-momenten aan de wanden van J weg. |
 | **3:15** | **De speer is gebroken** | Vangnet "Enough" (A4, punt 1). Geen discussie, direct doen. |
 
-Tussenstappen (zacht): 0:45 uit de Zuidelijke Gaard · 1:00 op de brug · 1:05 beslissen over I · 1:25 pauze begint ·
+Tussenstappen (zacht, telkens uiterlijk): 0:45 uit de Zuidelijke Gaard · 1:00 op de brug · 1:05 beslissen over I · 1:25 pauze begint ·
 2:20 uit J · 3:25 epiloog begonnen.
 
 ### A2. Schrapvolgorde bij uitloop (in deze volgorde)
@@ -80,7 +80,9 @@ Tussenstappen (zacht): 0:45 uit de Zuidelijke Gaard · 1:00 op de brug · 1:05 b
 4. **Spanning 6 en er staan nog stappen open:** de speer maakt ze zelf af aan het eind van de ronde. Daarna punt 3.
 5. **Derde mislukte death save:** is de zetel leeg, dan kiest de speler: sterven of de zetel nemen. Is de zetel bezet:
    eerst Myling's Rest of Spare the Dying; anders sterft de PC. (Mars slaat niemand die neer ligt, dus dit is zeldzaam.)
-6. **F uit lopen kan niet.** *"A door closes from one side. Not this one. Not yet."* Geen worp, terug.
+6. **Terug naar het noorden (langs Janus naar J) kan niet**, zeker niet met de speer. *"A door closes from one side. Not
+   this one. Not yet."* Geen worp, terug. G (west), gang C naar B (zuidwest) en de gang naar E (zuidoost) mogen wel: dat
+   zijn de renroutes van het ritueel.
 7. **Mars op 0 HP:** hij knielt (*"Good. Now finish what you started."*). Het ritueel moet nog af; zijn aanvallen
    geven geen Spanning meer.
 
@@ -96,6 +98,8 @@ het zelf eerst.
 | 1 | Na K (de box gaat J in) | *"The red veins in the walls swell with every beat now, and the crack in the floor breathes out air as warm as a forge, smelling of iron."* |
 | 2 | Na Vercingetorix' dood | *"When the gold fades, the red rushes in to fill it. The beat doubles. The walls sweat, and from the south a light the colour of a fresh wound comes creeping up the passage."* |
 | 3 | Bij Janus | *"Then nothing. The beat stops between one breath and the next, as if the whole hill were standing at a door, listening."* |
+
+Stierf hij zonder Zonnepad (door radiant): lees fase 2 vanaf *"The beat doubles."* (er is geen goud dat dooft).
 
 In F begint de slag weer: fase 2 aanzetten bij aankomst in F. Na de epiloog: `off`.
 
@@ -114,7 +118,7 @@ start van het ritueel `apply now`.
 | B | de seizoensklok | Religion of Investigation DC 13 | War Cry laadt niet extra op door mislukte worpen |
 
 **Plafond:** samen hooguit **−2 Spanning**, nooit onder 0. Hooguit **3** sabotage-effecten tellen (bij meer kiezen de
-spelers er 3).
+spelers er 3). Sabotage K telt niet mee voor die 3 (alleen sfeer).
 
 ---
 
@@ -180,6 +184,9 @@ Daarna in het paneel bij **Portal**: `South Grove → skull hill` (verplaatst de
 **Gelukt:** hij laat het mes zakken. *"Then I was feeding it. For twenty years, I fed it."* Hij gaat mee naar beneden
 en kan zich in F melden voor de zetel.
 
+**Sleep, Command, Suggestion of Charm Person op hem:** werkt (27 HP, Wis +3). Uitkomst: gered maar gesleept. Niet
+overtuigd, dus hij gaat niet mee naar beneden.
+
 **Speer op de steen gelegd:** klok direct naar 1, de box schreeuwt, en het ritueel begint straks met **+1 Spanning**.
 
 **Klok af: de golems (geen gevecht, ontsnappen).**
@@ -194,7 +201,7 @@ en kan zich in F melden voor de zetel.
 - Mislukt = één Slam, **3d8+6** (gemiddeld 19), maar je komt er toch uit. Gooi die met de hand (de knop `Slam` rolt er
   twee).
 - **Niemand sterft hier.** Op 0 HP word je naar buiten gesleept, stabiel op 1 HP.
-- De golems kunnen de ring niet verlaten (30 ft voorbij de stenen). Stone Golem: AC 17, HP 178 (doet er niet toe).
+- De golems komen niet verder dan 30 ft buiten de ring. Stone Golem: AC 17, HP 178 (doet er niet toe).
 - Buiten de ring, trillend: *"...Thank you."*
 
 **Afloop:** gered en overtuigd = gaat mee naar beneden. Gered maar gesleept = wacht bij de schedelmond en zingt.
@@ -226,7 +233,8 @@ Vraag dan: **"How do you cross?"**
 
 **DC's (ieder één worp, eigen aanpak):** Acrobatics DC 12 (losse botten) · Athletics DC 12 (iemand vasthouden) ·
 Perception DC 13 (zien waar de gal bolt) · Arcana/Religion DC 13 (de bliksem zien komen: voordeel op de Dex-save).
-Sluipen kan niet (de box).
+Sluipen kan niet (de box). Vallen ze een naga aan: één ronde, die naga gooit de
+bliksem op de aanvaller, en beide zakken terug in de gal. Geen gevecht.
 
 **De bliksem (één keer):** Lightning Bolt 8d6, DC 12 Dex voor de helft. In een rij: iedereen in de lijn. Wie zei
 "spread out" (Ursula's visioen): maar één PC geraakt.
@@ -268,7 +276,7 @@ Tokens: de twee hoofdmannen (Wraith, Chieftain Spirit), de drie nissen. Op elk o
 | Wat | Worp |
 |---|---|
 | Biecht van de hoofdmannen | Religion of Persuasion DC 14 · Lucius' houten paardje laten zien = automatisch · Tanit belooft "ik vertel het zoals het was" = voordeel |
-| Raadsel zonder biecht | OTHALAN in de muur zetten (geen worp) |
+| Raadsel zonder biecht | OTHALAN in de muur zetten (geen worp). Het amberen teken mag erin en daarna weer mee: het gordijn blijft open, de +2 in F blijft. |
 | Botgordijn naar J (O5) | DC 12 Wis of +1 corruptie, tenzij OTHALAN gezet of de biecht gehoord |
 
 **De biecht (gelukt):** een Romein met de brede purperen streep betaalde het zilver. Brutus' naam pas als Tanit het
@@ -289,7 +297,8 @@ Na twee verkeerde pogingen zeggen de hoofdmannen het zelf.
 > left to ask."*
 
 **Hintladder (OTHALAN):** (1) de box gloeit bij de OTHALAN-nis · (2) Tanit, of History DC 13 (runen) · (3) de
-hoofdmannen zeggen het.
+hoofdmannen zeggen het. Zijn de hoofdmannen weg (Turn Undead, aangevallen): Thusnelda leest de rune, of Rivia herkent
+dezelfde rune in haar box. Lukt niets: het botgordijn kost alleen de Wis-worp. Niemand zit vast.
 
 **Persoonlijk moment:**
 
@@ -317,6 +326,12 @@ hoofdmannen zeggen het.
 De kerker is leeg: geen gevechten. Gaan ze een zijkamer in, gebruik dan deze regels. Elke kamer kost tijd die uit de
 pauze of uit I komt. MapTool: paneel **Show players room** (`M`, `N`, `H`, `B`); fog met de hand.
 
+- **Alle zijkamers lopen via J** (M via O4, I en H via O6). Komen ze door J vóór scène 5, lees dan alleen: *"A long
+  hall, its roof low enough to touch. At its centre, a slab of grey stone like a bier, and at each of the four walls an
+  iron fire-bowl, cold, packed with old pitch. A tall man in rusted Gallic armour stands at the head of the bier. He
+  watches you, and says nothing."* Hij houdt niemand tegen. Scène 5 begint pas als iemand naar de baar loopt, hem
+  aanspreekt of een schaal aansteekt. Hartslag fase 1 gaat hier al aan (de box is in J).
+- **Olie:** de kruiken in G liggen achter F (pas in het ritueel). Vóór F: eigen fakkel of lamp, een vuurspreuk, of radiant.
 - **Box in een zijkamer:** Con DC 14 in plaats van 12 (de hartslag is daar sterker).
 - **De hoofdmannen drijven mee:** K, dan J, dan M, dan N. In N krijgen ze een tweede kans op de biecht: DC 14, voordeel
   met het dagboek N3.
@@ -328,7 +343,7 @@ pauze of uit I komt. MapTool: paneel **Show players room** (`M`, `N`, `H`, `B`);
   Brutus, niet van de Jana's.
 - **H, het reservoir:** H1 de grote tros (clip reservoir_01, open; sabotage H: vuur, of 2 spelers Athletics DC 13, dan
   DC 12 Con; −1 Spanning) · H2 de man in de zak (clip auxiliary_01, open; het hulptroepen-diploma).
-- **G, de wachterskamer (ook tijdens het ritueel bereikbaar):** G1 de kist (kruk, olie, zalf; zie scène 7) · G3 de
+- **G, de wachterskamer (ook tijdens het ritueel bereikbaar):** G1 de kist (slinger, olie, zalf; zie scène 7) · G3 de
   tabletten.
 - **B en A (zuidhelft, standaard dicht):** B1 de vier tegels (sabotage B: Religion of Investigation DC 13) · A1/A2
   pilaren en schedels.
@@ -342,19 +357,24 @@ pauze of uit I komt. MapTool: paneel **Show players room** (`M`, `N`, `H`, `B`);
 **Standaard: overslaan als je achterloopt.** Wordt I overgeslagen omdat de tijd op is, dan gebeurt er **niets** (geen
 yochlol in F).
 
-**Lees voor (als ze gaan):** een pilaar van zwart vlees, iets met te veel ledematen erin, gloeiende aders naar het
-zuiden. (Vrij voorlezen; er is geen vaste tekst.)
+**Lees voor (als ze gaan):**
+
+> *The walls stop being stone. Dark red growth, wet-looking and veined, covers them like ivy on a ruin, and swells into
+> clusters of glossy sacs in three corners of the room. In the middle a single pillar rises, smooth and dark, and inside
+> it, pressed against its skin, something with too many limbs turns over in its sleep. Every few heartbeats the whole
+> room pulls tight, and the veins in the floor run red towards the west.*
 
 **MapTool:** paneel **Show players room**: `I`. Token Yochlol (GM-laag), Aderloper (GM-laag).
 
-**Regels:** pilaar AC 10, 30 HP, kwetsbaar voor vuur en radiant. Wie binnen 10 ft gaat staan: één Slam +6,
-1d6+2 + 3d6 gif. Verbrand = weg (sabotage I).
+**Regels:** één actie met vuur (fakkel, lampolie, vuurspreuk) of radiant (Guiding Bolt, Sacred Flame): de pilaar brandt
+weg, geen worp (sabotage I). Alleen gewone wapens: AC 10, 30 HP. Wie het binnen 10 ft doet: één Slam +6, 1d6+2 + 3d6
+gif. Van verder weg: geen risico.
 
 **Alleen als de groep er bewust langs liep** (wist dat hij er was en liet hem staan): in het ritueel komt de yochlol
 erbij met **40 HP en 1 Slam** (+6, 1d6+2 + 3d6 gif), en Mars verliest 1 legendary action. Geen Dretch.
 
 **Aderloper (vein-crawler, voorstel):** DC 12 Dex of gegrepen, 1d6 necrotic; sterft aan vuur, radiant of 5 schade.
-(check met GM)
+Wordt I niet bezocht, dan geen Aderloper (zelfde reden als C5). (check met GM)
 
 **Lore-extra's:** I2 de bronzen schaal (patera_01, open) · I3 de aderknoop (pump_01, alleen Iris; sabotage I3).
 
@@ -423,6 +443,9 @@ worden: **één Dread Spatha per ronde** (+9, 1d8+5 slash + 2d8 necrotic), geen 
 
 **Hij knielt ook zonder duel** als iemand een zon-geraakt wapen laat zien en belooft de speer te breken. Geen worp.
 
+**Wil niemand de laatste slag geven** (voorstel, check met GM): hij steekt zelf de laatste schaal aan en stapt in het
+goud. Het verhaal stopt niet op een weigering; F gaat open.
+
 **Volledig gevecht** alleen als de groep weigert te praten: CR 11, AC 18, HP 150, 3 aanvallen, Fear Aura (DC 15 Wis),
 `Command the Fallen` (1d4 skeletten), Relentless. Gebruik **niet** het token *Vercingetorix the Red*.
 
@@ -456,7 +479,9 @@ Wie zijn laatste woorden hoorde: voordeel op de Bloedstap.
 - **Ursula ○:** de verse Marcomannische ever-standaard aan de wand. Fragment **U-1** (opgenomen clip).
 - **Rivia ● (≈ 2:15, einde J):** ze legt haar hand op de box. Fragment **R-1** (opgenomen clip). Keuze:
   A zelf openen en speer en bijl scheiden (het koopje vervalt; Ursula gooit nu haar DC 14) /
-  B het koopje van de glabrezu (scène 6) / C dicht laten (+1 Spanning bij het ritueel).
+  B het koopje van de glabrezu (scène 6) / C dicht laten (+1 Spanning bij het ritueel). Denkt niemand eraan, geef Rivia: *"The nail in your pocket is warm. Part
+  them."* Mislukt Ursula hier haar DC 14 (geen Mars in zicht): één beurt slaat ze op de steen of de baar, nooit op een
+  bondgenoot.
 
 **Lore-extra's:** J1 de baar (alesia_01, na History DC 10 voor Romeinen, DC 13 voor anderen) · J2 zes schakels
 (alesia_02, Insight of History DC 12) · J3 de gouden torque (geen clip; 75 gp na zijn dood) · J4 de vuurschalen
@@ -519,6 +544,10 @@ vriend. Prijs altijd: open de box, laat de speer liggen. **Aannemen:** de box ga
 krijgt 2 corruptie, het ritueel begint met **+1 Spanning**. **Weigeren of aanvallen:** duisternis, en Mars trekt hem
 het licht in. Nooit uitvechten. Token Glabrezu: knoppen `Pincer`, `Fist` (niet nodig).
 
+**Box nog dicht als het ritueel begint:** openen is één actie binnen 5 ft van het altaar, geen worp; de speer gaat op
+het aambeeld. Ursula's DC 14 valt dan (in razernij valt ze Mars aan). Mars' volgende aanval gaat naar wie de speer
+aanraakte.
+
 **Mars stapt uit het rode licht:**
 
 > *The red light in the altar leans toward you, the way a fire leans toward a draught. The demon stops talking. A hand
@@ -556,7 +585,7 @@ box bij initiatief. Daarna sabotage (max −2).
 
 | Stap | Actie | Worp | MapTool |
 |---|---|---|---|
-| **1. Kettingen** | 1 actie per winch, bij een pilaar 20 ft van het altaar. Meerdere PC's per ronde mogen. | **DC 13** Athletics, smith's/thieves'/tinker's tools of Sleight of Hand. Rivia voordeel (spijker). Help = voordeel. | Winch-token: `Lock chain`. Bij 4/4 gaat Mars vanzelf naar fase 2 (AC 16, geen LR). |
+| **1. Kettingen** | 1 actie per winch, bij een pilaar, naast het altaar. Meerdere PC's per ronde mogen. | **DC 13** Athletics, smith's/thieves'/tinker's tools of Sleight of Hand. Rivia voordeel (spijker). Help = voordeel. | Winch-token: `Lock chain`. Bij 4/4 gaat Mars vanzelf naar fase 2 (AC 16, geen LR). |
 | **2. Bloed** | 1 actie binnen 5 ft van het altaar, de ronde na stap 1. | **DC 14** Religion, Arcana of Performance. Voordeel (één, stapelt niet): Vercingetorix' woorden gehoord, of de biecht, of Janus' voordeel. **+2** met het amberen OTHALAN-teken. | Mars: `Mars phase 3: bloodline severed` |
 | **3. Lijst** | (a) iemand gaat in de ijzeren zetel zitten (actie, geen worp), (b) daarna, ook in dezelfde ronde, slaat een andere PC de speer op het aambeeld. | (b) aanval tegen **AC 10** met een magisch, zon-geraakt of spreuk-wapen (Rivia's handschoenen tellen; de ram-oog-kling uit E telt), of **DC 15 Str** met iets anders. | Paneel: Ritual step `next` |
 
@@ -571,7 +600,8 @@ box bij initiatief. Daarna sabotage (max −2).
 
 - **+1** per mislukte ritueelworp (ook een gemiste aanval tegen AC 10).
 - **+1** de **eerste** keer dat een PC door Mars naar 0 HP gaat (per PC één keer).
-- **+1** per volle ronde waarin stap 2 klaar is en niemand in de zetel zit.
+- **+1** per volle ronde ná de ronde van stap 2 waarin niemand in de zetel zit (de ronde van stap 2 zelf telt niet:
+  zitten kan pas de ronde daarna).
 - **0-1 Schoon · 2-3 Duur · 4+ Bijna mislukt.** Bij 6: A4, punt 3.
 
 **Kettingen vast (lees voor):**
@@ -627,7 +657,8 @@ Frame. He told you."*
   - Tanit: *"Write it down, little scribe. Rome wrote Carthage down too."*
   - Rivia: *"You built me a fine house, smith. I lived in it very well."*
   - Ursula: *"Your mother fed me for twenty years. Rome only finished the meal."*
-- **Rivia ● (stap 1, begin F):** ze ziet als eerste de gebarsten pal op een winch. Fragment **R-2** (strookje).
+- **Rivia ● (stap 1, begin F):** ze ziet als eerste de gebarsten pal op een winch. Fragment **R-2** (strookje). Het is de
+  winch met de vastgeroeste pal uit F2: olie uit G geeft voordeel op die winch.
   Keuze: A repareren (gewone DC 13) / B de banden van de box gebruiken (die winch automatisch vast) / C laten
   (die winch DC 16).
 - **Iris ● (stap 2, ≈ 2:35):** waarheid in plaats van bloed. Keuze: A haar kwelling hardop uitspreken / B het laten
@@ -637,7 +668,7 @@ Frame. He told you."*
 - **Ursula:** de bijl en de slag (zie boven).
 
 **Lore-extra's F en G:** F1 de rand met namen (mars_01, na Religion of History DC 13) · F2 de winches (caesar_01,
-open) · F3 de ijzeren zetel (keepers_01, open) · G1 de kist (keepers_02, open: kruk = voordeel op één winch,
+open) · F3 de ijzeren zetel (keepers_01, open) · G1 de kist (keepers_02, open: slinger (zwengel) = voordeel op één winch,
 olie ×2, zalf 2×(2d4+2)) · G3 de tabletten (storeman_01, na History DC 13).
 
 **Schrappen bij uitloop:** niets in het ritueel zelf. Om 3:15 geldt A4, punt 1.
