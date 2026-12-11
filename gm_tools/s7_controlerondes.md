@@ -14,7 +14,7 @@ Regel per ronde: een checker die het werk NIET zelf gebouwd heeft. Alleen PASS m
 | 6 | Boek online: tegenstrijdigheden, finale-hoofdstuk, live check | klaar | hoofdstuk 4/5 en intro gecorrigeerd; nieuwe pagina's campaign_so_far + finale; live gecontroleerd | s7_boek_consistentie.md |
 | 7 | Wijzigingen uit rondes 2-6 in MapTool verwerkt en met screenshot bewezen | bezig | | |
 | 8 | Onafhankelijke MapTool-hertest vanaf nul (andere checker) | gepland | | |
-| 9 | Volledige sessie gesimuleerd van begin tot eind met tijdmeting | gepland | | |
+| 9 | Volledige sessie gesimuleerd van begin tot eind met tijdmeting | klaar | A (snel) af ≈ 3:15 OK; B (kletsen) ≈ 3:50, 'Enough' kost een graad, OK; C (chaos) ≈ 3:50 alleen als Chris 'hij zet zichzelf in het goud' goedkeurt (NEEDS CHRIS); 13 gaten gedicht in het avondboek (o.a. glippende pal, schrappen op tijd, hoofdmannen/Janus aanvallen) | s7_ronde09_simulatie.md |
 | 10 | Spelersclient: wat ziet een speler, lekt er GM-info | gepland | | |
 | 11 | Kruiscontrole alle documenten onderling (namen, DC's, kamers, getallen) | gepland | | |
 | 12 | Avondboek als GM gelezen: kan Chris het zonder twijfel volgen | gepland | | |
