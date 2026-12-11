@@ -152,8 +152,19 @@ Server starten en verbinden gaat met een klein Java-startprogramma dat dezelfde 
 `MacroButtonProperties.executeMacro(tokenId)`: de functie die MapTool zelf bij een klik op een knop gebruikt.
 Beide programma's schrijven daarna hun chat weg. Testprogramma en uitvoer staan alleen in /tmp.
 
-Uitkomst laatste volledige run: **64 knoppen, 155 keer afgevuurd, 0 fouten**, echte dobbelstenen (elke klik
-andere getallen). De meeste knoppen 3 keer; fase-knoppen, Sun-Path-stappen en Voice 1 keer.
+Uitkomst laatste volledige run (op de definitieve save): **358 keer afgevuurd**, echte dobbelstenen (elke klik
+andere getallen): de 64 S7-knoppen (meestal 3 keer; fase-knoppen, Sun-Path-stappen en Voice 1 keer), alle
+30 gewijzigde PC-knoppen (1 keer) en alle knoppen van drie monsters (Mars, Skeleton 1, Stone_Golem 3; 1 keer).
+**0 fouten**, behalve 4 knoppen die een invulvenster openen (Take Damage, Heal Damage, Death Save,
+Concentration): het venster opent, het testprogramma sluit het zonder invullen, MapTool meldt dan een fout.
+Die knoppen zijn niet veranderd t.o.v. 3nov; met de hand invullen is niet getest.
+
+**Gewijzigde PC-knoppen (alle 1 keer getest, geen fout):** Iris: Roll Initiative, Dagger ATK, Longbow ATK,
+Guiding Bolt, Starry Archer, Primal Savagery. Julia Jana: Roll Initiative, Hastile Optio, Gladius ATK, Pugio ATK,
+Toll the Dead, Guiding Bolt, Heavy Pilum, Light Pilum. Tanit: Roll Initiative, Pugio ATK, Vicious Mockery.
+Rivia: Roll Initiative, Thunder Gauntlets ATK, Magic Stone, Thunder Gauntlets (STR), Booming Blade.
+Ursula: Roll Initiative, Bipennis ATK, Francisca ATK, Reckless ATK, Frenzy Bonus ATK, Great weapon master, Mary,
+Mary GWM. Verder geen enkele PC-knop aangeraakt.
 
 | Groep | Knoppen (getest) | GM ziet | Speler ziet |
 |---|---|---|---|
@@ -177,6 +188,9 @@ Sun-Path-stand, winch-telling, Mars-fase). Wel de PC-worpen (die zijn bedoeld op
 - **Rode X**: 45 nieuwe plaatjes (markers, Mars, winches, ...) stonden wel in de zip maar niet in `<assetMap>`.
   MapTool laadt alleen wat daar staat. `cmpgn_inspect.py --check` keurde dit goed; nu meldt het NOT-IN-ASSETMAP.
   Na de fix: 0 keer "image not resolved" in het MapTool-log van GM en speler.
+- `broadcast()` mag alleen in een "vertrouwde" macro. Melek's Unarmed ATK/DMG (31 monsters) stonden op
+  "spelers mogen bewerken" en gaven daardoor "You do not have permission to call the broadcast function".
+  Alle 63 knoppen die getallen naar de GM sturen staan nu op "spelers mogen niet bewerken".
 
 ## Eigenaar, Lore2 en lore-popup
 
@@ -239,4 +253,6 @@ het venster), bij de GM en bij de speler. Bestanden in `/tmp/claude-1000/s/13962
 3. De schuine muur B-A: kom je er niet doorheen?
 4. Als speler: kun je de Notes van een S7_Obj-token lezen (hover)? De GM Notes mogen niet zichtbaar zijn.
 5. Klik zelf een paar monsterknoppen (Mars, een Skeleton) met een speler verbonden: speler ziet alleen de zin.
-6. Mars-plaatje: de rptok heeft een vrouw met een witte hoofddoek. Vervang het als dat niet de bedoeling is.
+6. Alle niet-PC-tokens zijn nu van de GM, ook `Spear_of_Mars` en Thusnelda. Wil je dat de spelers die
+   zelf bewegen, zet dan bij dat token de eigenaar terug (rechtsklik > Edit > Ownership).
+7. Mars-plaatje: de rptok heeft een vrouw met een witte hoofddoek. Vervang het als dat niet de bedoeling is.
