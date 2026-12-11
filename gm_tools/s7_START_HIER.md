@@ -122,7 +122,8 @@ Er lopen vannacht vijftien controlerondes. Het overzicht staat in `gm_tools/s7_c
 
 ## 4. Alle open keuzes, de belangrijkste eerst
 
-Dit zijn alle open vragen uit alle rapporten, ontdubbeld. Wat het log al beslist heeft, staat er niet meer in:
+Dit zijn alle open vragen uit alle rapporten, ontdubbeld. Deel C van het avondboek (25 botsingen tussen oude
+documenten) is al verwerkt; lees dat alleen bij twijfel. Wat het log al beslist heeft, staat er niet meer in:
 Thusnelda is een hij, Iris' oorlog is Carthago, iedereen staat op corruptie 0, Brian speelt niet. Elke keuze heeft een
 standaard. Zeg je niets, dan geldt die.
 
@@ -147,7 +148,8 @@ standaard. Zeg je niets, dan geldt die.
    dan, en Ursula gooit op dat moment haar ene DC 14.
 9. **Mars-tuning.** Standaard: T2 aan, dus vier pilums in fase 1. De lair action T1 alleen als het ritueel te makkelijk
    loopt.
-10. **Wat als niemand Vercingetorix wil doden?** Standaard: hij steekt zelf de laatste schaal aan en stapt in het goud.
+10. **Wat als niemand Vercingetorix wil doden?** Standaard: hij steekt zelf de schalen aan, in de goede volgorde, en
+    knielt in het goud. Je leest zijn laatste minuut toch voor: alleen hij legt het ritueel uit.
 11. **Valt het duel weg om tijd, knielt hij dan voor Ursula?** Standaard: ja, en zij geeft de zon-slag. Zo houdt ze haar
     moment.
 12. **Valt iemand Vercingetorix aan tijdens het duel?** Standaard: één ronde vol gevecht, daarna biedt hij het knielen
@@ -175,50 +177,61 @@ standaard. Zeg je niets, dan geldt die.
 28. **De regel "AUDIO: ...mp3" die spelers bij stemknoppen zien.** Standaard (voorstel): laten staan. Geen tijd meer
     voor een nieuwe bouw.
 29. **Kleine kamerlinks in het paneel, en het plaatje van Thusnelda.** Standaard: allebei laten.
-30. **Kleine statwaarden.** Stone Golem AC 17 en HP 178. Shadow Demon plus 5. Fear Aura van Vercingetorix DC 15.
+30. **Een pal glipt door de lair action T1.** Voorstel van ronde 9: de winch weer los, Mars terug naar fase 1 maar
+    zonder Legendary Resistance, geen Spanning. Standaard: zo doen.
+31. **Gaan ze niet naar de Gaard?** Voorstel van ronde 9: Thusnelda sterft daar alleen, ze horen het zingen stoppen.
+    Standaard: zo doen.
+32. **Willen ze Vercingetorix meenemen?** Standaard: hij kan J niet uit, de baar houdt hem.
+33. **Vercingetorix in J: onderdeel van de tempel-machine, of alleen een bewaakte gevangene?** Standaard: onderdeel van
+    de machine.
+34. **De kleine fragmenten aan het eind van J.** Tanit, Iris, Ursula en Rivia vallen bijna tegelijk. Standaard: alleen
+    Tanit en Rivia zeker, de rest als er tijd is.
+35. **Kleine statwaarden.** Stone Golem AC 17 en HP 178. Shadow Demon plus 5. Fear Aura van Vercingetorix DC 15.
     Standaard: zo laten. Ze spelen vanavond nauwelijks.
 
 ### 4c. Verhaal en sfeer
 
-31. **Burgerschap in de epiloog: per speler kiezen, of iedereen automatisch?** Standaard: per speler.
-32. **Is de Wight-generaal uit sessie 1 dood?** Standaard: dood. Dan geen cameo in de epiloog.
-33. **Iris' schaduwfase, en heeft ze ooit een niet-strijder gedood?** Standaard: fase 1, nee.
-34. **Kwamen de geloften van de spelers zelf?** Julia's "Rule 1 en Rule 2", Tanit's "never falsify an omen", Rivia en
+36. **De veer van Iris is een ravenveer**, van de zegen van de Raven Queen. Standaard: ja.
+
+37. **Burgerschap in de epiloog: per speler kiezen, of iedereen automatisch?** Standaard: per speler.
+38. **Is de Wight-generaal uit sessie 1 dood?** Standaard: dood. Dan geen cameo in de epiloog.
+39. **Iris' schaduwfase, en heeft ze ooit een niet-strijder gedood?** Standaard: fase 1, nee.
+40. **Kwamen de geloften van de spelers zelf?** Julia's "Rule 1 en Rule 2", Tanit's "never falsify an omen", Rivia en
     Vulcan, Iris' familie. Standaard: licht gebruiken.
-35. **Mag Vercingetorix Ursula's moeder noemen?** Standaard: alleen als Ursula zelf haar naam en verhaal geeft.
-36. **De purperen streep van Brutus.** Kan de tafel aan Julia's vader laten denken. Standaard: laten, Brutus niet bij
+41. **Mag Vercingetorix Ursula's moeder noemen?** Standaard: alleen als Ursula zelf haar naam en verhaal geeft.
+42. **De purperen streep van Brutus.** Kan de tafel aan Julia's vader laten denken. Standaard: laten, Brutus niet bij
     naam noemen.
-37. **Namen van de oorlogsgod.** Standaard: Tiwaz mag, de Gallische naam niet noemen.
-38. **Mars' vijf persoonlijke zinnen, één per speler?** Standaard: ja.
-39. **De buit aan de wanden van J?** Carthago, Sparta, de Marcomannen. Standaard: ja, als klein moment, als eerste
+43. **Namen van de oorlogsgod.** Standaard: Tiwaz mag, de Gallische naam niet noemen.
+44. **Mars' vijf persoonlijke zinnen, één per speler?** Standaard: ja.
+45. **De buit aan de wanden van J?** Carthago, Sparta, de Marcomannen. Standaard: ja, als klein moment, als eerste
     geschrapt.
-40. **Hoe kwam Vercingetorix in J?** Standaard: één zin. Na de aanval kwam hij stervend naar de heuvel om te wachten,
+46. **Hoe kwam Vercingetorix in J?** Standaard: één zin. Na de aanval kwam hij stervend naar de heuvel om te wachten,
     en de heuvel hield hem.
-41. **"Two hundred" of "three hundred" jaar?** Zijn stemknop zegt drie, de voorleesteksten twee. Standaard: zeg twee.
-42. **Ursula's masker.** Vercingetorix spreekt haar aan in een oude taal, zij antwoordt vloeiend. Standaard: ja, als
+47. **"Two hundred" of "three hundred" jaar?** Zijn stemknop zegt drie, de voorleesteksten twee. Standaard: zeg twee.
+48. **Ursula's masker.** Vercingetorix spreekt haar aan in een oude taal, zij antwoordt vloeiend. Standaard: ja, als
     het uitkomt.
-43. **Hild en Hilde: één persoon of twee?** Standaard (voorstel ronde 12): twee. Hild is de moeder van de
+49. **Hild en Hilde: één persoon of twee?** Standaard (voorstel ronde 12): twee. Hild is de moeder van de
     verdronken jongen, Hilde de leerling van Thusnelda.
-44. **De naam van Julia's vader.** Standaard: Senator Gaius Janus, zoals op haar blad.
-45. **Spreken ze daar Grieks, of schreven ze Keltisch in Griekse letters?** Standaard: schrijven.
-46. **De weg van de speer: eerst de legaat, toen terug naar Caesar?** Standaard: akkoord.
-47. **Lore-tekst keepers_01**, die klinkt alsof de speer in F verzegeld werd. Standaard (voorstel): laten. Hooguit "far
+50. **De naam van Julia's vader.** Standaard: Senator Gaius Janus, zoals op haar blad.
+51. **Spreken ze daar Grieks, of schreven ze Keltisch in Griekse letters?** Standaard: schrijven.
+52. **De weg van de speer: eerst de legaat, toen terug naar Caesar?** Standaard: akkoord.
+53. **Lore-tekst keepers_01**, die klinkt alsof de speer in F verzegeld werd. Standaard (voorstel): laten. Hooguit "far
     from here" erbij, na zondag.
-48. **Nieuwe sporen**, zoals Ariovistus en Massalia. Standaard: geen. De avond is vol.
-49. **Handouts-kaart: handout 04 gegeven, Hild ontmoet, doden zichtbaar, lore laag 2.** Standaard: ja, ja, ja, en jij
+54. **Nieuwe sporen**, zoals Ariovistus en Massalia. Standaard: geen. De avond is vol.
+55. **Handouts-kaart: handout 04 gegeven, Hild ontmoet, doden zichtbaar, lore laag 2.** Standaard: ja, ja, ja, en jij
     zet laag 2 vrij met één klik.
-50. **Was er een holmgang in het dorp?** Standaard: geen gevolgen vanavond.
-51. **Voorlezen in het Engels of het Nederlands?** Standaard: Engels.
+56. **Was er een holmgang in het dorp?** Standaard: geen gevolgen vanavond.
+57. **Voorlezen in het Engels of het Nederlands?** Standaard: Engels.
 
 ### 4d. Na zondag
 
-52. **Derdenmateriaal staat nog openbaar in de repo.** Vijf uitgevers-PDF's in `modules/`, uitgepakte kaarten, twee
+58. **Derdenmateriaal staat nog openbaar in de repo.** Vijf uitgevers-PDF's in `modules/`, uitgepakte kaarten, twee
     Meleks-saves en spelersbestanden in `players/`. Dat botst met de regel in CLAUDE.md. Standaard: na zondag
     verwijderen, ook uit de geschiedenis, met eerst een backup. Dit is de belangrijkste keuze na zondag.
-53. **Thusnelda heet in oude hoofdstukken zo'n 150 keer "she".** Standaard: de melding bovenaan is genoeg.
-54. **Oude NPC-bestanden bijwerken.** Standaard: na de finale.
-55. **De schuine balk tussen kamer B en A: deur of opening?** Standaard: opening. Speelt pas na de finale.
-56. **De D&D-kroniek van Frank's campagne.** Zes vragen: transcript naar Claude, wie schrijft, welke taal, wie leest
+59. **Thusnelda heet in oude hoofdstukken zo'n 150 keer "she".** Standaard: de melding bovenaan is genoeg.
+60. **Oude NPC-bestanden bijwerken.** Standaard: na de finale.
+61. **De schuine balk tussen kamer B en A: deur of opening?** Standaard: opening. Speelt pas na de finale.
+62. **De D&D-kroniek van Frank's campagne.** Zes vragen: transcript naar Claude, wie schrijft, welke taal, wie leest
     mee, online of aan tafel, waar je notities staan. Standaard: zie `s7_OPEN_VRAGEN.md` deel F.
 
 ---
@@ -231,7 +244,10 @@ standaard. Zeg je niets, dan geldt die.
    `~/dnd/DnDVault---Roman-Campaign/Maptool/campaigns/5e/s7_finale.cmpgn`. Een kopie staat in je Nextcloud-repo,
    in `Maptool/campaigns/5e/`. Let op: op de server stond MapTool nog open met een oude sessie. Sluit die eerst.
    Klik daar **niet** op Save, anders overschrijf je de nieuwe save.
-3. **Open `s7_finale.cmpgn`.** Niet `15nov`, niet `3nov`. Is de save weg of kapot: maak hem opnieuw met
+3. **Open `s7_finale.cmpgn`.** Niet `15nov`, niet `3nov`. **Is het de nieuwste?** Rechtsklik op Mars en kijk of
+   de knop `Tuning T2 off (3 pilums)` er is. Is hij er niet, dan heb je de oude save van 11 december. De nieuwe staat
+   in de repo-kopie in `Maptool/campaigns/5e/` (gebouwd 12 december, 0:23, met alle knoppen); kopieer die naar de
+   server, of wacht op ronde 13 en 15, die hem neerzetten. Is de save weg of kapot: maak hem opnieuw met
    `python3 scripts/maptool/build_s7_finale.py --fresh`, met MapTool dicht.
 4. **Start de server.** Strict token ownership: uit.
 5. **Spelersnamen.** Laat iedereen verbinden met dezelfde naam als vorige keer. In de save bestaan: Julia, Rivia, Tanit,

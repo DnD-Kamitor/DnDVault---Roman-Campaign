@@ -42,7 +42,7 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 | **2:30-3:15** | [7 Ritueel](#s7) | Mars `Mars phase 1: chains loose` · paneel Tension, Sabotage `apply now`, Ritual step `next` · winches `Lock chain` | 3 stappen, één per ronde |
 | **3:15-3:45** | [8 Speer breekt, epiloog](#s8) | Heartbeat `off` | graad, prijs, een jaar later |
 
-**Harde checkpoints** ([A1](#a1)): **1:40** in J · **2:30** initiatief in F · **3:15** speer gebroken (anders "Enough", [A4.1](#a4)).
+**Harde checkpoints** ([A1](#a1)): **1:40** scène 5 begint (in J, iemand spreekt Vercingetorix aan) · **2:30** initiatief in F · **3:15** speer gebroken (anders "Enough", [A4.1](#a4)).
 **Schrapvolgorde** ([A2](#a2)): lore-clips en ○-momenten → I → koopje → Gaard 10 min → brug 5 min → duel weg →
 Janus één regel → "een jaar later" één regel. **Nooit schrappen:** Janus' vraag, ritueel, laatste minuut van
 Vercingetorix, ●-momenten in F, epiloog.
@@ -104,16 +104,24 @@ Vercingetorix, ●-momenten in F, epiloog.
 | ze terug naar het noorden willen | [A4.6](#a4) |
 | Mars op 0 HP staat | [A4.7](#a4) |
 | de box opengaat (wanneer dan ook) | [A3 Ursula's vloek](#a3) · [box in F](#s6) |
+| ze niet naar de Gaard gaan | [scène 1](#s1) |
 | ze Thusnelda slapen of betoveren | [scène 1](#s1) |
 | ze een naga aanvallen | [scène 2](#s2) |
 | ze de verkeerde nis kiezen, of de hoofdmannen weg zijn | [scène 3](#s3) |
+| ze de hoofdmannen aanvallen | [scène 3](#s3) |
+| de groep splitst | [A3](#a3) |
 | ze een zijkamer in gaan | [Zijkamers](#zijkamers) |
 | I is overgeslagen | [scène 4](#s4): niets, geen yochlol |
 | niemand Vercingetorix wil doden | [scène 5, "Wil niemand"](#s5) |
 | ze weigeren met hem te praten | [scène 5, volledig gevecht](#s5) |
 | iemand het duel breekt | [scène 5](#s5) |
+| ze Vercingetorix willen meenemen | [scène 5](#s5) |
+| iemand F in wil vóór zijn dood | [scène 6, zachte grendel](#s6) |
+| ze Janus aanvallen | [scène 6](#s6) |
 | de glabrezu zijn koopje doet | [scène 6](#s6) |
-| iemand een stap te vroeg doet, of niemand gaat zitten | [scène 7](#s7) · [Spanning](#spanning) |
+| iemand een stap te vroeg doet, de speer te vroeg wil breken, of niemand gaat zitten | [scène 7](#s7) · [Spanning](#spanning) |
+| de speer om 3:15 niet in F is | [A4.1](#a4) |
+| er een pal glipt (T1) | [Mars, tuning](#mars) |
 | je wilt weten wie Mars aanvalt | [Mars, doelkeuze](#mars) |
 | iemand Tiny Hut of een summon gebruikt | [Mars, spreuken](#mars) |
 | je twijfelt over een regel uit een ander document | [deel C](#c) |
