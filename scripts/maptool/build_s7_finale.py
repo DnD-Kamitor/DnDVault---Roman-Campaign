@@ -786,6 +786,20 @@ def step7_lore_owner(s, work, log):
             changed += 1
         s = z.put(s)
     log.append(f"ownership: {changed} non-PC tokens from ALL to GM-only; {kept} PC/Lib tokens left as they were")
+    # 1b. broadcast() is a trusted function: a macro players may edit is untrusted, so its GM-only
+    #     broadcast fails ("You do not have permission to call the broadcast function"). Every
+    #     macro that sends numbers to the GM gets "Allow players to edit macro" off.
+    n_trust = 0
+    def _lock(m):
+        nonlocal n_trust
+        b = m.group(0)
+        if ("&quot;gm&quot;)" in b or '"gm")' in b) and "<allowPlayerEdits>true</allowPlayerEdits>" in b:
+            n_trust += 1
+            return b.replace("<allowPlayerEdits>true</allowPlayerEdits>", "<allowPlayerEdits>false</allowPlayerEdits>")
+        return b
+    s = re.sub(r"<net\.rptools\.maptool\.model\.MacroButtonProperties>.*?</net\.rptools\.maptool\.model\.MacroButtonProperties>",
+               _lock, s, flags=re.S)
+    log.append(f"trusted macros: {n_trust} GM-broadcast buttons set to 'players may not edit' (else broadcast is refused)")
     # 2. state Lore2 (Campaign Properties > States), GM-only dot
     if "<string>Lore2</string>" not in s:
         i = s.index("</tokenStates>")
