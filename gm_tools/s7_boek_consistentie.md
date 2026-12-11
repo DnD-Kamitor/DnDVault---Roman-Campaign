@@ -98,4 +98,5 @@ maar wel openbaar op GitHub. Die heb ik meegenomen voor zover ze feiten bevatten
 
 - Lokale render: `quarto render --to html` eindigt met exit 0. Zes waarschuwingen "Div ... unclosed", precies dezelfde zes als vóór mijn werk. Geen ontbrekende bestanden.
 - Commits: `aea83ee` (de twee nieuwe pagina's) en `c1dc175` (de verbeteringen), allebei gepusht; `origin/main` was gelijk aan mijn HEAD.
-- De publicatie-run en de controle van de live site staan in de laatste commit van dit verslag en in het eindbericht.
+- Publicatie: de runs voor beide commits en voor dit verslag (`45a090f`) zijn geslaagd (Render and Publish, success).
+- Live gecontroleerd op de site (met een cache-buster): The Campaign So Far en Session 7 the Finale geven allebei 200. De gids van hoofdstuk 5 toont "Out of date: Session 7 is run from the finale chapter". Het voorwoord toont "five chapters, played at the table over seven sessions". De cheat card van hoofdstuk 5 toont de rode balk. De finalepagina noemt `s7_finale.cmpgn`.
