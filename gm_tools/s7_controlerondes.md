@@ -6,13 +6,13 @@ Regel per ronde: een checker die het werk NIET zelf gebouwd heeft. Alleen PASS m
 
 | Ronde | Focus | Status | Uitslag | Rapport |
 |---|---|---|---|---|
-| 1 | MapTool visueel, alle knoppen/macro's/popups (GM + speler), ronde 1-4 | bezig | | s7_visuele_qa.md |
-| 2 | Scènes en puzzels doorgespeeld per personage | bezig | | s7_walkthrough_scenes_puzzels.md |
-| 3 | Geschiedenis-tijdlijn + lore-teksten | bezig | | s7_geschiedenis.md |
-| 4 | Rollenspel: NPC's en persoonlijke bogen | bezig | | s7_walkthrough_rollenspel.md |
-| 5 | Spreuken, statblokken, macro-dobbelstenen, moeilijkheid gevechten | bezig | | s7_audit_spreuken_statblokken.md |
-| 6 | Boek online: tegenstrijdigheden, finale-hoofdstuk, live check | bezig | | s7_boek_consistentie.md |
-| 7 | Wijzigingen uit rondes 2-6 in MapTool verwerkt en met screenshot bewezen | gepland | | |
+| 1 | MapTool visueel, alle knoppen/macro's/popups (GM + speler), ronde 1-4 | klaar | 11 fouten gerepareerd en gezien; foutvenster bij nieuwe spelernaam -> ronde 7 | s7_visuele_qa.md |
+| 2 | Scènes en puzzels doorgespeeld per personage | klaar | geen harde lock; 1 doodlopend pad (niemand doodt Vercingetorix) naar Chris; ~20 fixes | s7_walkthrough_scenes_puzzels.md |
+| 3 | Geschiedenis-tijdlijn + lore-teksten | klaar | tijdlijn compleet, 52 lore-teksten getoetst, 6 nieuwe sporen voorgesteld | s7_geschiedenis.md |
+| 4 | Rollenspel: NPC's en persoonlijke bogen | klaar | iedereen een moment; Ursula kwetsbaar bij inkorten; 12 vragen | s7_walkthrough_rollenspel.md |
+| 5 | Spreuken, statblokken, macro-dobbelstenen, moeilijkheid gevechten | klaar | Mars te makkelijk -> tuning standaard aan; 28 MapTool-wijzigingen; GM-lek oude Thusnelda-token | s7_audit_spreuken_statblokken.md |
+| 6 | Boek online: tegenstrijdigheden, finale-hoofdstuk, live check | klaar | hoofdstuk 4/5 en intro gecorrigeerd; nieuwe pagina's campaign_so_far + finale; live gecontroleerd | s7_boek_consistentie.md |
+| 7 | Wijzigingen uit rondes 2-6 in MapTool verwerkt en met screenshot bewezen | bezig | | |
 | 8 | Onafhankelijke MapTool-hertest vanaf nul (andere checker) | gepland | | |
 | 9 | Volledige sessie gesimuleerd van begin tot eind met tijdmeting | gepland | | |
 | 10 | Spelersclient: wat ziet een speler, lekt er GM-info | gepland | | |
