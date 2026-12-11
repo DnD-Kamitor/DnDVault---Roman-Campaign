@@ -11,10 +11,10 @@
 - Portaal 2 (heuvel naar K): speler staat in K en ziet K.
 - Lore-popup werkt ook als de speler op een andere kaart staat (fout D14 opgelost).
 - Alle 37 lore-objecten: laag 1 tekst klopt; 27 objecten hebben laag 2 en die verschijnt pas als je de state aanzet.
-- Spelers lopen K, J, F, G, M, N, I, H. Uit K naar buiten slepen lukt niet (muren houden).
+- Spelers lopen K, J, F, G, M, N, I, H. Uit K naar het westen slepen: token stopt bij de muur.
 - Hartslag zichtbaar bij speler, rood licht uit F zichtbaar, ook voor een speler die later inlogt.
 - Ritual-paneel: Tension stopt op 0 en 6, sabotage maar één keer, spelers zien "Tension: x / 6" ook na sabotage.
-- Monsteraanvallen: GM ziet getallen, speler alleen de zin. 64 S7-macro's los gedraaid: geen enkele to-hit of schade bij de speler.
+- Monsteraanvallen: GM ziet getallen, speler alleen de zin. 99 S7-macro's los gedraaid: geen enkele to-hit of schade bij de speler.
 - Op 1366x768 (het scherm van Chris' laptop) past het ritual-paneel en de lore-popup, alle knoppen bereikbaar.
 
 **Nog open, keuze voor Chris:**
@@ -22,9 +22,12 @@
 2. Thusnelda-plaatje is een man met baard (D5).
 3. Vanuit K zie je door de opening bij het botten-gordijn een stuk van J (D17). Wil je J verborgen tot ze erin lopen?
 4. Stem-macro's tonen spelers de regel "AUDIO: audio/clips/....mp3" (D16).
-5. Foutvenster bij de GM als een speler met een NIEUWE naam verbindt (D2). Vaste namen: geen venster.
+5. Foutvenster bij de GM als een speler met een NIEUWE naam verbindt (D2). Buiten deze code; vaste namen gebruiken.
+6. Kamerlinks in het paneel zijn klein (D15). Werkt wel, ook op 1366x768.
 
-**Niet getest:** zuidkamers lopend (E, D, C, B, A), geluid, strict-modus, Chris' eigen computer zelf.
+**Server:** de nieuwe save staat op de server (md5 `335bb314...`), `--check` daar: 0 missing. Backup van de oude: `s7_finale.cmpgn.bak-pre-qa-308e4456`.
+
+**Niet getest:** zuidkamers lopend (E, D, C, B, A), geluid, strict-modus, Chris' eigen computer zelf, uitgezoomd beeld van Fort Vindula na portaal 1.
 
 **Let op bij de server:** daar draait MapTool nog met de oude sessie open. Heropen de campagne voor je speelt.
 Doe je in de oude sessie "Save", dan overschrijf je de nieuwe save.
@@ -82,7 +85,7 @@ Bron: `cmpgn_inspect --json`: 7 kaarten, 802 tokens, 65 campagne-macro's, 26 GM-
 | 21 | Lopen J naar M | PASS | `r2_pl_67_s.jpg` |
 | 22 | Lopen M naar N | PASS (na fix D11) | `r3_pl_11_N.png` |
 | 23 | Lopen J, oostgang, I en H | PASS | `r2_pl_73_s.jpg`, `r2_pl_74_s.jpg` |
-| 24 | Uit K slepen naar west (3,20) en noord (8,8) | PASS: token stopt bij de muur | `r4_pl_21_leak.png` |
+| 24 | Uit K slepen naar west (3,20) en noord (8,8) | West: PASS, token stopt op 5,20 bij de muur. Noord: token bewoog niet; kan ook een gemiste sleep zijn, dus geen bewijs | `r4_pl_21_leak.png` |
 | 25 | Lopen naar de zuidkamers (E, D, C, B, A) | **NIET GETEST** (tot gang 20,29 onder F) | `r2_pl_75_s.jpg` |
 | 26 | Ritual-paneel alleen bij GM | PASS | ronde 1 |
 | 27 | Speler typt zelf de GM-macro's | PASS: "GM only." en "S7 ritual panel: GM only." | `r3_pl_40_gmlink.png` |
@@ -95,7 +98,7 @@ Bron: `cmpgn_inspect --json`: 7 kaarten, 802 tokens, 65 campagne-macro's, 26 GM-
 | 34 | Ritual step next/back | PASS: stopt op stap 3 en op "not started" | chat ronde 3 |
 | 35 | Sun-Path reset, gaven doorstrepen en reset, nachtmodus aan/uit, preview aan/dicht | PASS | `r3_gm_30_gifts.png`, `r3_gm_3233.jpg` |
 | 36 | Monsteraanvallen: GM getallen, speler alleen de zin | PASS | `gm_70_s.jpg`, `pl_70_s.jpg` |
-| 37 | Alle 64 eigen S7-macro's op BloodOmenss los gedraaid | PASS: geen foutmelding, geen getallen bij speler (alleen tokennaam en "30 ft"). Zie D16 | `iso_results.txt` |
+| 37 | Alle 99 eigen S7-macro's op BloodOmenss los gedraaid | PASS voor 98: geen foutmelding, geen getallen bij speler (alleen tokennaam en "30 ft"). Zombie "Undead Fortitude" vraagt invoer; mijn hulpje sluit dat venster, daardoor een fout: met de hand niet getest. Halo-macro's (Aderloper, Vercingetorix) geven geen chat; de halo zelf niet bekeken. Zie D16 | `iso_results.txt` |
 | 38 | Initiatief: speler ziet geen verborgen NPC's | PASS (ronde 1) | `pl_72_s.jpg`, `gm_72_s.jpg` |
 | 39 | Opslaan en opnieuw openen | PASS: alles bewaard, geen foutmelding | `r2_sv_01_reopen.png` |
 | 40 | Scherm 1366x768: paneel en lore-popup | PASS: alles past, Close-knop bereikbaar | `r4_lo_01_panel.png`, `r4_lo_02_lore.png` |
@@ -109,7 +112,7 @@ een fout, omdat mijn hulpje het venster dichtklikt. Dat zegt niets over echt geb
 | ID | Wat was er mis | Ernst | Bewijs | Status |
 |---|---|---|---|---|
 | D1 | Foutmelding "Unknown Lib: token ShadowOfMars" bij laden en bij elke speler | HOOG | `r2_gm_00_onInit_LibShadowOfMars_error.png` | OPGELOST, gezien in ronde 2, 3 en 4 |
-| D2 | Foutvenster "LibraryNotValidException" bij de GM als een speler met een **nieuwe** naam verbindt | LAAG | `r3_gm_03_D2.png` | OPEN: komt uit Melek's framework. Bestaande naam (Julia): geen venster, `r3_gm_20_s.jpg` |
+| D2 | Foutvenster "LibraryNotValidException" bij de GM als een speler met een **nieuwe** naam verbindt | LAAG | `r3_gm_03_D2.png` | BUITEN SCOPE: komt uit Melek's framework. Oplossing: vaste spelernamen (Julia gaf geen venster, `r3_gm_20_s.jpg`) |
 | D3 | Links in het ritual-paneel onleesbaar | MIDDEL | `gm_76_s` | OPGELOST |
 | D4 | Lege regel "S7 Tension:" naar spelers | LAAG | | OPGELOST |
 | D5 | Token Thusnelda toont een man met baard | Chris | `thus_img` | OPEN: keuze Chris |
@@ -122,7 +125,7 @@ een fout, omdat mijn hulpje het venster dichtklikt. Dat zegt niets over echt geb
 | D12 | Portaal zonder PC's: lege melding en toch beeld omgezet | LAAG | | OPGELOST |
 | D13 | "apply now" twee keer trok twee keer af | MIDDEL | | OPGELOST |
 | D14 | Lore-link faalde als speler op een andere kaart stond | MIDDEL | `r3_pl_21_s.jpg` | OPGELOST en gezien: `r4_pl_12_D14.png` |
-| D15 | Kamerlinks K J F I H M N B in het paneel zijn klein en staan dicht op elkaar | LAAG | `r4_lo_01_panel.png` | OPEN (werkt wel) |
+| D15 | Kamerlinks K J F I H M N B in het paneel zijn klein en staan dicht op elkaar | LAAG | `r4_lo_01_panel.png` | NIET GEFIXT: cosmetisch, klikbaar op 1366x768 (schermafdruk). Fix kost een nieuwe build; vraag 5 voor Chris |
 | D16 | Stem-macro's (Mars, Vercingetorix, Wraith, Glabrezu) tonen spelers "AUDIO: audio/clips/...mp3" | LAAG | `iso_results.txt` | OPEN: zo ontworpen in `link_token_audio.py`; keuze Chris |
 | D17 | Vanuit K zien spelers door de opening bij het botten-gordijn een wig van J (portaal en lopen leggen zicht bloot) | Chris | `r4_pl_11_portal2.png` | OPEN: dicht te maken met een zichtmuur (VBL) op het gordijn; lopen blijft dan kunnen |
 
@@ -133,3 +136,4 @@ een fout, omdat mijn hulpje het venster dichtklikt. Dat zegt niets over echt geb
 2. Ander plaatje voor Thusnelda?
 3. Moet J verborgen blijven tot de spelers door het botten-gordijn gaan?
 4. Mag de regel "AUDIO: ...mp3" weg bij de spelers, zodat alleen de gesproken zin blijft?
+5. Moeten de kamerlinks in het paneel groter (D15)?
