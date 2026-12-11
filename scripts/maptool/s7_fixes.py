@@ -21,7 +21,7 @@ D2_MAKE = '''[h: p = json.get(macro.args, "player")]
 [h: libMap = getTokenMap(this)]
 [h: LtokName = "Lib:" + p]
 [h, if(findToken(LtokName, libMap) == ""), CODE: {
-	[h: img = json.get(json.get(getLibProperty("Lib" + listGet(this, 1, ":"), this), "DOimages"), "doIMGLibPlayerToken")]
+	[h: img = json.get(json.get(json.get(getLibProperty("Lib" + listGet(this, 1, ":"), this), "DOsettings"), "DOimages"), "doIMGLibPlayerToken")]
 	[h: tX = getTokenX(0, this, libMap)]
 	[h: tY = getTokenY(0, this, libMap)]
 	[h: tokID = createToken(json.set("{}", "name", LtokName, "tokenImage", "asset://" + img, "size", "medium", "layer", "token", "gmName", "", "relativeto", "map", "x", 0, "y", 0))]
