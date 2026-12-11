@@ -172,6 +172,7 @@ def move(t, ind, col, row):
 
 # ----------------------------------------------------------------------------- new tokens (append only)
 new_assets = {}
+extra_files = {}   # zip path -> bytes, written/replaced by write_cmpgn (add-on libraries)
 
 
 def rptok_token(file, display, col, row, layer, visible, large=False):
@@ -294,6 +295,8 @@ def write_cmpgn(src, dst, content):
         for item in zin.infolist():
             if item.filename == "content.xml":
                 zout.writestr(item, content.encode("utf-8"))
+            elif item.filename in extra_files:
+                continue
             else:
                 zout.writestr(item, zin.read(item.filename))
         added = 0
@@ -302,7 +305,10 @@ def write_cmpgn(src, dst, content):
                 zout.writestr(f"assets/{md5}", desc)
                 zout.writestr(f"assets/{md5}.{ext}", data)
                 added += 1
+        for name, data in extra_files.items():
+            zout.writestr(name, data)
     new_assets.clear()
+    extra_files.clear()
     return added
 
 
@@ -455,6 +461,7 @@ def plain_token(name, png, label, px, py, layer, visible, notes, gm_notes, size=
            f"<hasSight>false</hasSight><notes>{xml_esc(notes)}</notes><gmNotes>{xml_esc(gm_notes)}</gmNotes>"
            f"<gmNotesType>text/plain</gmNotesType><propertyMapCI><store>{pm}</store></propertyMapCI><state/>"
            f"<macroPropertiesMap/><speechMap/></net.rptools.maptool.model.Token>")
+    xml = xml.replace("><", ">\n  <")  # one field per line, like MapTool writes it (tokens_in() relies on this)
     return (f"<entry><net.rptools.maptool.model.GUID><baGUID>{guid()}</baGUID></net.rptools.maptool.model.GUID>"
             f"{xml}</entry>")
 
@@ -470,7 +477,7 @@ ADER_GM = ("[voorstel, check met GM] De Aderloper (kluwen bloedrank). Fase 1: I 
            "Bereikt hij F: lost op in het altaar, de slag versnelt.")
 TENSION_GM = ("Spanning (s7_finale_plan.md): 0-1 = Schoon, 2-3 = Duur, 4+ = Bijna mislukt; bij 6 sluit de zetel zich op "
               "wie de speer vasthoudt. Teller staat in het label (zichtbaar voor iedereen) en in property Tension. "
-              "Aanpassen: macro 'Tension +1 / -1' op Lib:S7 (of rechtsklik > Edit > label).")
+              "Knoppen op dit token: Tension +1 / -1 / reset, de vijf gaven, Sun-Path reset.")
 
 
 def step5_objects(s, work, log):
@@ -508,13 +515,297 @@ def step5_objects(s, work, log):
     return z.put(s)
 
 
-STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects}
+# ----------------------------------------------------------------------------- step 6: macros (gm_tools/s7_audit_macros.md)
+import html as _html
+import uuid as _uuid
+
+
+def _macros(tx):
+    """[(start, end, label, command)] of every MacroButtonProperties in a token."""
+    out = []
+    for m in re.finditer(r"<net\.rptools\.maptool\.model\.MacroButtonProperties>.*?</net\.rptools\.maptool\.model\.MacroButtonProperties>", tx, re.S):
+        lab = re.search(r"<label>(.*?)</label>", m.group(0), re.S)
+        cmd = re.search(r"<command>(.*?)</command>", m.group(0), re.S)
+        out.append((m.start(), m.end(), _html.unescape(lab.group(1)) if lab else "",
+                    _html.unescape(cmd.group(1)) if cmd else ""))
+    return out
+
+
+def set_command(tx, pred, new_cmd, stats, tag):
+    """Replace the command of every macro whose label satisfies pred(label) (new_cmd may be a function)."""
+    n = 0
+    for st, en, lab, cmd in reversed(_macros(tx)):
+        if not pred(lab):
+            continue
+        c = new_cmd(lab, cmd) if callable(new_cmd) else new_cmd
+        if c is None or c == cmd:
+            continue
+        block = tx[st:en]
+        block = re.sub(r"<command>.*?</command>", lambda m: "<command>" + xml_esc(c) + "</command>", block, count=1, flags=re.S)
+        tx = tx[:st] + block + tx[en:]
+        n += 1
+    stats[tag] = stats.get(tag, 0) + n
+    return tx
+
+
+def add_macro(tx, label, cmd, group, color="maroon"):
+    keys = [int(k) for k in re.findall(r"<entry>\s*<int>(\d+)</int>\s*<net\.rptools\.maptool\.model\.MacroButtonProperties>", tx)]
+    k = max(keys + [0]) + 1
+    e = (f"<entry><int>{k}</int><net.rptools.maptool.model.MacroButtonProperties>"
+         f"<macroUUID>{_uuid.uuid4()}</macroUUID><saveLocation>Token</saveLocation><index>{k}</index>"
+         f"<colorKey>{color}</colorKey><hotKey>None</hotKey><command>{xml_esc(cmd)}</command>"
+         f"<label>{xml_esc(label)}</label><group>{xml_esc(group)}</group><sortby></sortby><autoExecute>true</autoExecute>"
+         f"<includeLabel>false</includeLabel><applyToTokens>false</applyToTokens><fontColorKey>white</fontColorKey>"
+         f"<fontSize>1.00em</fontSize><minWidth></minWidth><maxWidth/><allowPlayerEdits>false</allowPlayerEdits><toolTip/>"
+         f"<displayHotKey>true</displayHotKey><commonMacro>false</commonMacro><compareGroup>true</compareGroup>"
+         f"<compareSortPrefix>true</compareSortPrefix><compareCommand>true</compareCommand><compareIncludeLabel>true</compareIncludeLabel>"
+         f"<compareAutoExecute>true</compareAutoExecute><compareApplyToSelectedTokens>true</compareApplyToSelectedTokens>"
+         f"</net.rptools.maptool.model.MacroButtonProperties></entry>")
+    if "<macroPropertiesMap/>" in tx:
+        return tx.replace("<macroPropertiesMap/>", "<macroPropertiesMap>" + e + "</macroPropertiesMap>", 1)
+    i = tx.rindex("</macroPropertiesMap>")
+    return tx[:i] + e + tx[i:]
+
+
+def put_prop(tx, key, value):
+    try:
+        return set_prop(tx, key, value)
+    except SystemExit:
+        e = (f"<entry><string>{key.lower()}</string><net.rptools.CaseInsensitiveHashMap_-KeyValue><key>{key}</key>"
+             f"<value class=\"string\">{xml_esc(str(value))}</value></net.rptools.CaseInsensitiveHashMap_-KeyValue></entry>")
+        if re.search(r"<propertyMapCI>\s*<store/>", tx):
+            return re.sub(r"<propertyMapCI>\s*<store/>", "<propertyMapCI><store>" + e + "</store>", tx, count=1)
+        i = tx.index("</store>", tx.index("<propertyMapCI>"))
+        return tx[:i] + e + tx[i:]
+
+
+def _starts(prefix):
+    return lambda lab: _html.unescape(re.sub(r"<[^>]+>", "", lab)).startswith(prefix)
+
+
+def step6_macros(s, work, log):
+    sys.path.insert(0, str(HERE))
+    import s7_macros as M
+    stats = {}
+    # a Shadow Demon for Mars' Summon the Fallen (max 1 tonight), hidden in F
+    z = Zone(s, "BloodOmenss")
+    append_tokens(z, [rptok_token("S7_Shadow_Demon", "Shadow Demon", 14, 24, "GM", False, False)])
+    s = z.put(s)
+    log.append("added Shadow Demon (S7_Shadow_Demon.rptok) hidden in F [14,24] for Summon the Fallen")
+
+    def per_token(zone_name, want):
+        nonlocal s
+        z = Zone(s, zone_name)
+        for st, en, nm, ind in tokens_in(z.x):
+            if not want(nm):
+                continue
+            z.edit_tok(nm, lambda tx, ind, nm=nm: fix_token(nm, tx))
+        s = z.put(s)
+
+    def fix_token(nm, tx):
+        if nm == "Mars":
+            for lab, cmd in M.MARS.items():
+                tx = set_command(tx, _starts(lab), cmd, stats, "Mars")
+            for lab, cmd, grp in M.MARS_NEW:
+                tx = add_macro(tx, lab, cmd, grp)
+            tx = put_prop(put_prop(tx, "MarsFase", 1), "AC", 22)
+        elif nm.startswith("Vercingetorix"):
+            for lab, cmd in M.VERC.items():
+                tx = set_command(tx, _starts(lab), cmd, stats, "Vercingetorix")
+            for lab, cmd, grp in M.VERC_NEW:
+                tx = add_macro(tx, lab, cmd, grp)
+        elif nm in M.WINCHES:
+            for lab, cmd, grp in M.WINCH:
+                tx = add_macro(tx, lab, cmd, grp)
+            tx = re.sub(r"<gmNotes>.*?</gmNotes>", "<gmNotes>" + xml_esc(M.WINCH_GM) + "</gmNotes>", tx, count=1, flags=re.S)
+            stats["winch"] = stats.get("winch", 0) + 1
+        elif nm.startswith("S7_Obj_J4_Firebowl_"):
+            tx = add_macro(tx, "Light the bowl", M.sun_bowl(nm[-1]), "Sun-Path")
+            stats["firebowl"] = stats.get("firebowl", 0) + 1
+        elif nm == "S7 Tension":
+            for lab, cmd, grp in M.TENSION:
+                tx = add_macro(tx, lab, cmd, grp)
+            tx = put_prop(tx, "SunPath", "")
+        for key, cmds in M.SIMPLE.items():
+            if nm.startswith(key):
+                for lab, cmd in cmds.items():
+                    tx = set_command(tx, _starts(lab), cmd, stats, key)
+        if nm.startswith("Thusnelda"):
+            tx = set_command(tx, _starts("Ritual Clock"), M.THUS_CLOCK[2][1], stats, "Thusnelda clock")
+            tx = set_command(tx, lambda l: "Ritual Clock" in l, M.THUS_CLOCK[2][1], stats, "Thusnelda clock")
+            for lab, cmd, grp in M.THUS_CLOCK[:2]:
+                tx = add_macro(tx, lab, cmd, grp)
+            tx = put_prop(tx, "KlokRonde", 2)
+        # framework saves/skills/info: numbers to the GM only
+        tx = set_command(tx, lambda l: True, lambda lab, cmd: M.privatize(re.sub(r"<[^>]+>", "", lab) if not lab.startswith("<b>Roll") and not lab.startswith("<b>End") else lab, cmd),
+                         stats, "framework->GM")
+        tx = set_command(tx, lambda l: True, lambda lab, cmd: M.slash_first(cmd), stats, "slash command moved to front")
+        return tx
+
+    monsters_blood = lambda nm: nm.startswith("S7_Obj_J4_Firebowl_") or not nm.startswith(("S7_Obj_", "Door ActionPad", "Aderloper"))
+    per_token("BloodOmenss", monsters_blood)
+    fort = ("Stone_Golem", "Bone Naga", "Thusnelda 1", "Myling")
+    per_token("Fort Vindula", lambda nm: nm.startswith(fort))
+
+    # PC cantrips at level 5+ (all copies of the PC tokens, any map)
+    pcs = 0
+    for zn in ("Fort Vindula", "0.0 Simple 5e Library"):
+        z = Zone(s, zn)
+        for st, en, nm, ind in tokens_in(z.x):
+            t0 = z.x[st:en]
+            t = t0
+            t = set_command(t, _starts("Toll the Dead"), lambda l, c: c.replace("[e: 1d8] necrotic", "[e: 2d8] necrotic (missing HP: [e: 2d12])").replace("1d12 necrotic instead", "2d12 necrotic instead"), stats, "cantrip")
+            t = set_command(t, _starts("Vicious Mockery"), lambda l, c: c.replace("[e: 1d4] psychic", "[e: 2d4] psychic"), stats, "cantrip")
+            t = set_command(t, _starts("Primal Savagery"), lambda l, c: c.replace("[e: 1d10] acid", "[e: 2d10] acid"), stats, "cantrip")
+            t = set_command(t, _starts("Booming Blade"), lambda l, c: c.replace("thunder<br>", "thunder + [e: 1d8] thunder (Booming Blade, level 5+)<br>", 1).replace("+1d8 thunder damage", "+2d8 thunder damage"), stats, "cantrip")
+            if _html.unescape(nm).startswith(("Iris", "Julia Jana", "Tanit", "Rivia", "Ursula")):
+                t = set_command(t, lambda l: True, lambda lab, cmd: M.slash_first(cmd), stats, "slash command moved to front (PCs)")
+            if t != t0:
+                z.x = z.x[:st] + t + z.x[en:]
+                pcs += 1
+        s = z.put(s)
+    for k, v in sorted(stats.items()):
+        log.append(f"macros rewritten/added: {k}: {v}")
+    log.append(f"PC tokens with cantrip dice for level 5+: {pcs}")
+    return s
+
+
+# ----------------------------------------------------------------------------- step 7: ownership, Lore2, lore popup
+PCS = ("Iris", "Julia Jana", "Tanit", "Rivia", "Ursula")
+LORE_NS = "net.shadowofmars.lore"
+LORE_MTS = r"""[h: id = json.get(macro.args, "id")]
+[h: tierState = getLibProperty("tierState", "Lib:ShadowOfMars")]
+[h, if(tierState == ""): tierState = "Lore2"]
+[h: base = getLibProperty("audioBase", "Lib:ShadowOfMars")]
+[h: nm = getName(id)]
+[h: t1 = getNotes(id)]
+[h: gmn = getGMNotes(id)]
+[h: s2 = indexOf(gmn, "<!--tier2-->")]
+[h: e2 = indexOf(gmn, "<!--/tier2-->")]
+[h: t2 = if(s2 >= 0 && e2 > s2, substring(gmn, s2 + 12, e2), "")]
+[h: unlocked = if(listFind(getTokenStates(), tierState) >= 0, getState(tierState, id), 0)]
+[h: sa = indexOf(gmn, "<!--audio:")]
+[h: clip = if(sa >= 0, substring(gmn, sa + 10, indexOf(gmn, "-->", sa)), "")]
+[h: img = getTokenPortrait("", id)]
+[h, if(img == ""): img = getTokenImage("", id)]
+[h: listen = if(clip == "" || base == "", "", "<p><a id='listen' href='" + macroLinkText("listen@lib:net.shadowofmars.lore", "none", clip) + "'>&#9654; Listen / Read to me</a></p>")]
+[h: more = if(unlocked && t2 != "", "<hr><p><i>" + t2 + "</i></p>", "")]
+[h: page = "<html><head><title>" + nm + "</title></head><body style='background:#241c15;color:#eadbc0;font-family:serif;padding:8px'><h2>" + nm + "</h2><img id='pic' src='" + img + "' style='max-width:200px;float:right;margin-left:8px'><div>" + t1 + "</div>" + more + listen + "</body></html>"]
+[dialog5("Lore: " + nm, "width=520; height=440; temporary=1"): {[r: page]}]
+"""
+LISTEN_MTS = r"""[h: clip = macro.args]
+[h: base = getLibProperty("audioBase", "Lib:ShadowOfMars")]
+[h: r = if(base == "", 0, playStream(base + clip, 1, 1.0))]
+[h, if(r != 1): broadcast("Audio not found: " + clip, getPlayerName())]
+"""
+LORE_LINK = ('[h: lnk = macroLink("Lore: " + getName(), "lore@lib:' + LORE_NS + '", "none", json.set("{}", "id", currentToken()))]'
+             '[h: broadcast("<i>Click to read:</i> " + lnk)]')
+LORE2_STATE = """        <entry>
+          <string>Lore2</string>
+          <net.rptools.maptool.client.ui.token.ColorDotTokenOverlay>
+            <name>Lore2</name>
+            <order>52</order>
+            <group>S7</group>
+            <mouseover>false</mouseover>
+            <opacity>80</opacity>
+            <showGM>true</showGM>
+            <showOwner>false</showOwner>
+            <showOthers>false</showOthers>
+            <color>
+              <red>230</red>
+              <green>180</green>
+              <blue>40</blue>
+              <alpha>255</alpha>
+            </color>
+            <stroke>
+              <width>3.0</width>
+              <join>2</join>
+              <cap>0</cap>
+              <miterlimit>10.0</miterlimit>
+              <dash__phase>0.0</dash__phase>
+            </stroke>
+            <corner>SOUTH_EAST</corner>
+          </net.rptools.maptool.client.ui.token.ColorDotTokenOverlay>
+        </entry>
+"""
+
+
+def zone_names(s):
+    return re.findall(r"<boardChanged>[^<]*</boardChanged>\s*<name>([^<]*)</name>", s)
+
+
+def lore_mtlib():
+    import io, json
+    lib = {"name": "Lore", "version": "0.1.0", "namespace": LORE_NS,
+           "description": "Lore popups (Notes, GM-released tier 2, portrait; optional audio once a URL is set)",
+           "shortDescription": "Lore", "allowsUriAccess": True, "authors": ["GM"], "license": "private"}
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, data in (("library.json", json.dumps(lib, indent=1)),
+                           ("mts_properties.json", json.dumps({"properties": []})),
+                           ("library/mtscript/public/lore.mts", LORE_MTS),
+                           ("library/mtscript/public/listen.mts", LISTEN_MTS)):
+            zi = zipfile.ZipInfo(name, (2026, 12, 11, 0, 0, 0))   # fixed date: same bytes every build
+            z.writestr(zi, data)
+    return lib, buf.getvalue()
+
+
+def step7_lore_owner(s, work, log):
+    import hashlib, json
+    # 1. ownership: every non-PC token owned by ALL becomes GM-only (built-in owner setting)
+    changed = kept = 0
+    for zn in zone_names(s):
+        z = Zone(s, zn)
+        for st, en, nm, ind in reversed(tokens_in(z.x)):
+            t = z.x[st:en]
+            if f"\n{ind}<ownerType>1</ownerType>" not in t:
+                continue
+            if _html.unescape(nm).startswith(PCS) or nm.startswith("Lib:"):
+                kept += 1
+                continue
+            z.x = z.x[:st] + t.replace(f"\n{ind}<ownerType>1</ownerType>", f"\n{ind}<ownerType>0</ownerType>", 1) + z.x[en:]
+            changed += 1
+        s = z.put(s)
+    log.append(f"ownership: {changed} non-PC tokens from ALL to GM-only; {kept} PC/Lib tokens left as they were")
+    # 2. state Lore2 (Campaign Properties > States), GM-only dot
+    if "<string>Lore2</string>" not in s:
+        i = s.index("</tokenStates>")
+        i = s.rindex("\n", 0, i) + 1
+        s = s[:i] + LORE2_STATE + s[i:]
+        log.append("campaign state 'Lore2' added (gold dot, GM-only)")
+    # 3. lore add-on library in the save (as in gm_tools/s7_audio_spike.md, without audio)
+    lib, data = lore_mtlib()
+    md5 = hashlib.md5(data).hexdigest()
+    extra_files["libraries/libraries.json"] = json.dumps({"libraries": [{"details": lib, "md5Hash": md5}]}, indent=1).encode()
+    extra_files[f"libraries/assets/{md5}"] = data
+    log.append(f"add-on library {LORE_NS} (lore, listen) md5 {md5}")
+    # 4. Lib:ShadowOfMars settings, lore button on the S7 objects
+    n_lib = n_obj = 0
+    for zn in zone_names(s):
+        z = Zone(s, zn)
+        for st, en, nm, ind in reversed(tokens_in(z.x)):
+            t0 = z.x[st:en]
+            t = t0
+            if nm == "Lib:ShadowOfMars":
+                t = put_prop(put_prop(t, "tierState", "Lore2"), "audioBase", "")
+                n_lib += 1
+            elif nm.startswith("S7_Obj_") and "Lore: link to players" not in t:
+                t = add_macro(t, "Lore: link to players", LORE_LINK, "Lore", color="teal")
+                n_obj += 1
+            if t != t0:
+                z.x = z.x[:st] + t + z.x[en:]
+        s = z.put(s)
+    log.append(f"Lib:ShadowOfMars tierState=Lore2, audioBase='' (no audio yet): {n_lib}; lore buttons on objects: {n_obj}")
+    return s
+
+
+STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default=os.environ.get("S7_WORK", "/tmp/s7_build"))
-    ap.add_argument("--steps", default="1,2,3,4,5")
+    ap.add_argument("--steps", default="1,2,3,4,5,6,7")
     ap.add_argument("--fresh", action="store_true", help="start again from 3nov.cmpgn")
     a = ap.parse_args()
     work = Path(a.work)
