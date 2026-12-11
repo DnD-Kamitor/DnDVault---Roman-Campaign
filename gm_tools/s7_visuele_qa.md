@@ -3,7 +3,7 @@
 ## STAND NU (12 dec 2026, ronde 5: D2, audit, rondes 9, 11 en 14)
 
 **Save:** `Maptool/campaigns/5e/s7_finale.cmpgn`, md5 `750110b92ceee9110c793ab94ad33c30` (build 9, stap 1-10).
-`--check`: 954 assets, 0 missing, 0 broken. Dezelfde md5 staat in de privé-repo en op de server (zie onder).
+`--check`: 954 assets, 0 missing, 0 broken. Dezelfde md5 staat in de privé-repo. Server (chris-mainmachine): was offline om 12 dec; sync volgt zodra hij online is (backup eerst).
 
 **D2 opgelost (de blokkade).** Oorzaak: de dobbelsteen-bibliotheek (`Lib:DiceOverlay`) maakte bij een nieuwe naam
 een token aan op de computer van de speler. MapTool 1.18.8 op de computer van de GM (die ook de server is) zag dat
