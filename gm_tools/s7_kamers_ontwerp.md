@@ -352,7 +352,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Gevaar:** De zachte grendel vóór Vercingetorix: DC 15 Wis, en 2d6 vuur per beurt in F (zie "De zachte grendel").
 
-**MapTool:** Token-laag, Hidden tot fase 3: `S7_Janus_(Threshold_Vision)` op kol 13, rij 18 (de save heeft al een Janus-token: één is genoeg). Object-laag (nog te maken): `S7_Obj_T1_Tally_Sticks` (kol 11, rij 17). Licht: rood, sterker per fase.
+**MapTool:** Token-laag, Hidden tot fase 3: `S7_Janus_(Threshold_Vision)` op kol 13, rij 18 (de save heeft al een Janus-token: één is genoeg). Object-laag (nog te maken): `S7_Obj_T1_Tally_Sticks` (kol 11, rij 17), `S7_Obj_T2_Cleft` (kol 14, rij 17). Licht: rood, sterker per fase.
 
 ---
 
@@ -509,7 +509,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Gevaar:** Uithaal van de yochlol binnen 10 ft (zie I1). De zakken: DC 12 Con (DC 14 met de box in de kamer) of vergiftigd 1 minuut bij aanraken.
 
-**MapTool:** Token-laag, Hidden: `S6_Yochlol` (kol 24, rij 15), Aderloper (nog te maken; tijdelijk elk klein token, kol 24, rij 16). Object-laag (nog te maken): `S7_Obj_I2_Patera` (kol 25, rij 14), `S7_Obj_I3_Vein_Knot` (kol 19, rij 16). Licht: rood, pulserend.
+**MapTool:** Token-laag, Hidden: `S6_Yochlol` (kol 24, rij 15), Aderloper (nog te maken; tijdelijk elk klein token, kol 24, rij 16). Object-laag (nog te maken): `S7_Obj_I1_Pillar` (kol 24, rij 15), `S7_Obj_I2_Patera` (kol 25, rij 14), `S7_Obj_I3_Vein_Knot` (kol 19, rij 16). Licht: rood, pulserend.
 
 ---
 
@@ -777,7 +777,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Gevaar:** Mislukte worp: DC 12 Dex of 2d6 force.
 
-**MapTool:** Object-laag (nog te maken): `S7_Obj_B1_Tiles` (kol 11, rij 33). Fog: dicht tot iemand erheen rent.
+**MapTool:** Object-laag (nog te maken): `S7_Obj_B1_Tiles` (kol 11, rij 33), `S7_Obj_B2_Scratched_Year` (kol 11, rij 36). Fog: dicht tot iemand erheen rent.
 
 ---
 

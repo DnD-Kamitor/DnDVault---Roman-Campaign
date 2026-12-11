@@ -68,6 +68,22 @@ PC_L7 = {"Iris": {"Proficiency": 3, "SpellSaveDC": 14, "HP": 52, "MaxHP": 52},
          "Ursula Günther": {"Proficiency": 3, "HP": 80, "MaxHP": 80}}
 
 
+# ---------- round 11 (gm_tools/s7_ronde11_kruiscontrole.md section 4) ----------
+MARS_NOTES = ("Mars, the starved avatar. AC 22 (16 once all four chains are locked). Divine Pilum +10, 2d6+5 piercing + 1d6 radiant. "
+              "Phase 1: 4 Pilum (3 without tuning T2), 2 legendary actions, Legendary Resistance 3/day. "
+              "Phase 2 (4 winches locked): 2 Pilum, 2 legendary, AC 16, no LR, speed 0. Phase 3 (bloodline cut): 1 Pilum, 1 legendary. Session 7.")
+MARS_GM = ("Sessie 7, finale in F (avondboek #mars). Eén uitkomst: de speer wordt vernietigd. Fase 1 kettingen los: AC 22, 4 Pilum (T2), "
+           "2 legendary, LR 3/dag. Fase 2 (4 winches vast): AC 16, 2 Pilum, 2 legendary, geen LR, speed 0. Fase 3 (bloedlijn door): "
+           "1 Pilum, 1 legendary, geen Divine Smite. Legendary: Pilum Strike (1), Divine Presence (1, DC 18 Wis), Divine Smite (2). "
+           "Summon the Fallen: NIET vanavond (C6). War Cry recharge 5-6, DC 18 Wis. Doelkeuze: Multiattack op wie het laatst aan het ritueel "
+           "werkte, legendary op een ander, nooit meer dan 2 keer per ronde op dezelfde PC. Glipt een pal (T1): Unlock chain + Mars phase 1, geen LR terug.")
+WINCH_NOTES = ("Four iron winches stand by the pillars, older than anything else in the room that is made of iron. Each is stamped with "
+               "Roman workshop marks too worn to read, and a small charging bull.")
+WINCH_GM = ("Lore F2 (s7_kamers_ontwerp.md): Caesars ingenieurs smeedden ze 'to bind a god'; de stier is het embleem van Caesars legioenen. "
+            "Rivia of smith's tools: één pal zit vast door roest, olie uit G = voordeel op die winch.")
+SESSION5_TOKENS = ("Vercingetorix, Bound", "Bone Naga", "Chieftain Wraith", "Janus (Threshold Vision)")
+
+
 def _lab(lab):
     return _html.unescape(re.sub(r"<[^>]+>", "", lab)).strip()
 
@@ -104,6 +120,7 @@ def step10(s, work, log, B):
         return f
 
     thus1_macros = None
+    WINCH_CLIP, WINCH_X = B._extras()["F2"]
     for zn in B.zone_names(s):
         z = B.Zone(s, zn)
         for a, e, nm, ind in reversed(B.tokens_in(z.x)):
@@ -201,6 +218,39 @@ def step10(s, work, log, B):
                     for k, v in PC_L7[n].items():
                         t = B.put_prop(t, k, str(v))
                     bump("24 PC level 7")
+            # ---- round 11 ----
+            def notes_sub(tt, field, fn, tag):
+                m = re.search(r"(\n" + ind + "<" + field + r">)(.*?)(</" + field + ">)", tt, re.S)
+                if not m:
+                    return tt
+                old = _html.unescape(m.group(2))
+                new = fn(old)
+                if new == old:
+                    return tt
+                bump(tag)
+                return tt[:m.start(2)] + B.xml_esc(new) + tt[m.end(2):]
+            if zn == "BloodOmenss" and n == "Yochlol (optional)":
+                t = B.put_prop(t, "HP", "40"); t = B.put_prop(t, "MaxHP", "40"); bump("R11 yochlol 40 HP")
+                t = notes_sub(t, "notes", lambda x: x.replace("CR 10.", "CR 6.", 1), "R11 yochlol CR note")
+                t = notes_sub(t, "gmNotes", lambda x: x.replace("HP 65 (10d8 + 20)", "HP 40 tonight (avondboek C5)").replace("(1d6+3 bludgeoning + 6d6 poison)", "(1d6+2 bludgeoning + 3d6 poison, 1 Slam)"), "R11 yochlol gm note")
+            if zn == "Fort Vindula" and n.startswith("Stone_Golem"):
+                t = notes_sub(t, "notes", lambda x: x.replace("HP 120.", "HP 178.").replace("DC 17 Con save", "DC 17 Wis save"), "R11 golem note")
+            if zn == "Fort Vindula" and n == "Myling":
+                t = notes_sub(t, "notes", lambda x: x.replace("CR 1.", "CR 1/2.", 1), "R11 myling note")
+            if zn == "BloodOmenss" and n == "Mars":
+                t = notes_sub(t, "notes", lambda x: MARS_NOTES + (x[x.index("\n\n[AUDIO"):] if "\n\n[AUDIO" in x else ""), "R11 Mars notes")
+                t = notes_sub(t, "gmNotes", lambda x: (x.split("\n")[0] + "\n\n" if x.startswith("SECRET") else "") + MARS_GM, "R11 Mars gm")
+            if n.startswith(SESSION5_TOKENS):
+                for f in ("notes", "gmNotes"):
+                    t = notes_sub(t, f, lambda x: x.replace("Session 5", "Session 7").replace("session 5", "session 7"), "R11 Session 5->7")
+            if zn == "BloodOmenss" and n.startswith("Chain Winch") and "LoreTitle" not in t:
+                t = notes_sub(t, "notes", lambda x: WINCH_NOTES, "R11 winch lore")
+                t = notes_sub(t, "gmNotes", lambda x: x + "\n" + WINCH_GM + "\n<!--tier2-->" + WINCH_X + "<!--/tier2--><!--audio:" + WINCH_CLIP + ".wav-->", "_")
+                t = B.put_prop(t, "LoreTitle", "The four winches")
+                t = B.add_macro(t, "Lore: link to players", B.LORE_LINK, "Lore", color="teal")
+                t = B.add_macro(t, "Lore: tier 2 on/off", '[h: x = 1 - getState("Lore2")][h: setState("Lore2", x)]'
+                                '[h: broadcast("<b>" + getName() + "</b>: lore tier 2 " + if(x, "released (players see the extra text in the popup)", "hidden") + ".", "gm")]',
+                                "Lore", color="teal")
             if t != t0:
                 z.x = z.x[:a] + t + z.x[e:]
         s = z.put(s)
@@ -222,7 +272,7 @@ def step10(s, work, log, B):
             "5 Thusnelda intervene", "6 naga Lightning Bolt", "7 naga bite text", "T2 pilum count", "8 Mars pilum label", "9 Mars phase1 text",
             "10 Mars summon label", "11 Mars saves", "12 yochlol finale slam", "13 yochlol prof", "14-15 Verc props", "16 shadow demon dex",
             "17 Julia sanctuary", "19 Rivia field", "20 Rivia thunderwave", "21 Iris bolt", "22 Ursula Mary dmg", "23 Ursula reckless",
-            "24 PC level 7", "26 Tanit macros", "27 Mars lair + T2 switch", "28 Verc legendary spatha", "R9 MarsT2 = 1", "R9 Verc visible in J"]
+            "24 PC level 7", "26 Tanit macros", "27 Mars lair + T2 switch", "28 Verc legendary spatha", "R9 MarsT2 = 1", "R9 Verc visible in J", "R11 yochlol 40 HP", "R11 yochlol CR note", "R11 golem note", "R11 myling note", "R11 Mars notes", "R11 Mars gm", "R11 Session 5->7", "R11 winch lore"]
     missing = [k for k in need if not st.get(k)]
     if missing:
         raise SystemExit(f"step10: nothing changed for {missing}")
