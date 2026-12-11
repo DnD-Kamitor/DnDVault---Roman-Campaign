@@ -76,7 +76,9 @@ maar wel openbaar op GitHub. Die heb ik meegenomen voor zover ze feiten bevatten
 - **"Older than Rome" in hoofdstuk 1** gaat over de oorlogsgod zelf. Klopt.
 - **De S7-bestanden** (`gm_tools/s7_*`). Die zijn van de andere agents van vannacht. Ik link er alleen naar.
 - **Thusnelda als "she"** in de lopende tekst van hoofdstuk 3, de locaties, de appendix en andere pagina's: ongeveer 150 keer. Een automatische vervanging raakt ook andere vrouwen (Hild, Gerlind, Cassia). Daarom staat er een melding bovenaan, maar de tekst zelf zegt nog "she".
-- **Cheat card en printmodule van hoofdstuk 4** tonen nog het oude sessie 6-plan. Het avondboek gebruikt de dorpstab van die cheat card nog, dus die heb ik niet aangeraakt.
+- **Cheat card, printmodule en NPC-kaarten van hoofdstuk 4** hebben nu wel een rode balk bovenaan: sessie 6 eindigde in het Noordelijk Woud, het dorpsdeel blijft geldig, alles vanaf de Zuidelijke Gaard staat in het avondboek. De tabs zelf zijn niet veranderd.
+- **Appendix (handouts):** melding bovenaan dat "Session N" daar hoofdstuk N betekent, en dat het avondboek zegt welke handout in de finale wanneer uitgaat.
+- **Spelerspagina's** (journal, player_guide, corruption): die noemen "Session 1 tot 5" als hoofdstukken. Daar heb ik niets aan gedaan, omdat het spelerskant is zonder spoilers en er niets onjuists over het verhaal in staat.
 - **Levels in de karakterbestanden** (nog level 4). Of spelers zelf levelen is vraag A2.
 
 ## Nieuwe pagina's
