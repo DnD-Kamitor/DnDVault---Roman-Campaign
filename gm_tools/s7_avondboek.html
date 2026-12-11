@@ -168,40 +168,167 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <style>
-  *{box-sizing:border-box}
-  body{background:#0e0e0e;color:#ccc;font-family:Arial,sans-serif;font-size:14px;line-height:1.45;max-width:1000px;margin:0 auto;padding:16px 20px}
-  header#title-block-header{display:none}
-  h1{color:#c8a84b;font-size:1.5em;border-bottom:2px solid #c8a84b;padding-bottom:6px}
-  h2{color:#c8a84b;font-size:1.2em;background:#1a1400;border-left:4px solid #c8a84b;padding:6px 10px;margin-top:28px}
-  h3{color:#e8d8b0;font-size:1.05em;background:#181818;border:1px solid #252525;border-left:4px solid #8a2a2a;padding:6px 10px;margin-top:22px}
-  h4{color:#88aaff;font-size:.95em}
-  strong{color:#e8d8b0}
-  a{color:#aac8ff}
-  code{color:#8bc88b;background:#0a0a0a;border:1px solid #2a2a2a;padding:0 4px;font-size:.9em}
-  blockquote{font-style:italic;color:#c8b898;border-left:3px solid #c8a84b;background:#15120a;margin:8px 0;padding:6px 12px}
-  blockquote p{margin:4px 0}
-  table{width:100%;border-collapse:collapse;font-size:.88em;margin:8px 0}
-  th{color:#999;text-align:left;padding:4px 6px;border-bottom:1px solid #444;font-style:italic;font-weight:normal}
-  td{padding:4px 6px;border-bottom:1px solid #222;vertical-align:top}
-  li{margin-bottom:3px}
-  hr{border:0;border-top:1px solid #333;margin:18px 0}
-  @page{size:A4;margin:12mm}
-  @media print{
-   body{background:#fff;color:#111;font-size:10.5pt;max-width:none;padding:0}
-   h1,h2{color:#5a3e0a;background:none;border-color:#5a3e0a}
-   h3{color:#111;background:#f2ede2;border-color:#ccc;border-left-color:#7a1f1f}
-   h4{color:#223}
-   strong{color:#000}
-   code{color:#133d13;background:#f4f4f4;border-color:#ccc}
-   blockquote{color:#222;background:#f7f3ea;border-left-color:#8a6a1a}
-   th{color:#444;border-color:#999} td{border-color:#ddd}
-   h2{break-before:page}
-   h3[id^="scène"]:not([id^="scène-0"]){break-before:page}
-   h2,h3,h4{break-after:avoid}
-   blockquote,tr{break-inside:avoid}
-   a{color:#000}
-  }
-  </style>
+      html {
+        color: #1a1a1a;
+        background-color: #fdfdfd;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 36em;
+        padding-left: 50px;
+        padding-right: 50px;
+        padding-top: 50px;
+        padding-bottom: 50px;
+        hyphens: auto;
+        overflow-wrap: break-word;
+        text-rendering: optimizeLegibility;
+        font-kerning: normal;
+      }
+      @media (max-width: 600px) {
+        body {
+          font-size: 0.9em;
+          padding: 12px;
+        }
+        h1 {
+          font-size: 1.8em;
+        }
+      }
+      @media print {
+        html {
+          background-color: white;
+        }
+        body {
+          background-color: transparent;
+          color: black;
+          font-size: 12pt;
+        }
+        p, h2, h3 {
+          orphans: 3;
+          widows: 3;
+        }
+        h2, h3, h4 {
+          page-break-after: avoid;
+        }
+      }
+      p {
+        margin: 1em 0;
+      }
+      a {
+        color: #1a1a1a;
+      }
+      a:visited {
+        color: #1a1a1a;
+      }
+      img {
+        max-width: 100%;
+      }
+      svg {
+        height: auto;
+        max-width: 100%;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        margin-top: 1.4em;
+      }
+      h5, h6 {
+        font-size: 1em;
+        font-style: italic;
+      }
+      h6 {
+        font-weight: normal;
+      }
+      ol, ul {
+        padding-left: 1.7em;
+        margin-top: 1em;
+      }
+      li > ol, li > ul {
+        margin-top: 0;
+      }
+      blockquote {
+        margin: 1em 0 1em 1.7em;
+        padding-left: 1em;
+        border-left: 2px solid #e6e6e6;
+        color: #606060;
+      }
+      code {
+        font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+        font-size: 85%;
+        margin: 0;
+        hyphens: manual;
+      }
+      pre {
+        margin: 1em 0;
+        overflow: auto;
+      }
+      pre code {
+        padding: 0;
+        overflow: visible;
+        overflow-wrap: normal;
+      }
+      .sourceCode {
+       background-color: transparent;
+       overflow: visible;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #1a1a1a;
+        height: 1px;
+        margin: 1em 0;
+      }
+      table {
+        margin: 1em 0;
+        border-collapse: collapse;
+        width: 100%;
+        overflow-x: auto;
+        display: block;
+        font-variant-numeric: lining-nums tabular-nums;
+      }
+      table caption {
+        margin-bottom: 0.75em;
+      }
+      tbody {
+        margin-top: 0.5em;
+        border-top: 1px solid #1a1a1a;
+        border-bottom: 1px solid #1a1a1a;
+      }
+      th {
+        border-top: 1px solid #1a1a1a;
+        padding: 0.25em 0.5em 0.25em 0.5em;
+      }
+      td {
+        padding: 0.125em 0.5em 0.25em 0.5em;
+      }
+      header {
+        margin-bottom: 4em;
+        text-align: center;
+      }
+      #TOC li {
+        list-style: none;
+      }
+      #TOC ul {
+        padding-left: 1.3em;
+      }
+      #TOC > ul {
+        padding-left: 0;
+      }
+      #TOC a:not(:hover) {
+        text-decoration: none;
+      }
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      div.columns{display: flex; gap: min(4vw, 1.5em);}
+      div.column{flex: auto; overflow-x: auto;}
+      div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+      /* The extra [class] is a hack that increases specificity enough to
+         override a similar rule in reveal.js */
+      ul.task-list[class]{list-style: none;}
+      ul.task-list li input[type="checkbox"] {
+        font-size: inherit;
+        width: 0.8em;
+        margin: 0 0.8em 0.2em -1.6em;
+        vertical-align: middle;
+      }
+      .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    </style>
 </head>
 <body>
 <header id="title-block-header">
@@ -341,17 +468,21 @@ Sabotage <code>apply now</code>, Ritual step <code>next</code> · winches
 <strong>1:40</strong> scène 5 begint (in J, iemand spreekt Vercingetorix
 aan) · <strong>2:30</strong> initiatief in F · <strong>3:15</strong>
 speer gebroken (anders “Enough”, <a href="#a4">A4.1</a>).</p>
-<p><strong>Onthullen</strong> (ronde 14): alle NPC’s staan verborgen op
-de GM-laag. Rechtsklik op het token → Change to → Token (laag), en zet
-het zichtbaar voor spelers (menu niet nagelopen door ronde 14; test het
-zondagochtend één keer). Wanneer: <strong>Thusnelda 1</strong> bij
-aankomst in de Gaard · golems bij klok 0 · twee naga’s op de brug ·
-<strong>Chieftain Wraith 1 en 2</strong> bij binnenkomst in K ·
-Vercingetorix staat al zichtbaar in J (ronde 9) · <strong>Janus</strong>
-bij de drempel · <strong>Glabrezu</strong> bij het koopje ·
-<strong>Mars</strong> als hij uit het licht stapt. Zien spelers zwart:
-<strong>Show players room</strong> schuift alleen het beeld, fog open je
-met de hand (Expose). Lees gewoon voor; het token is bijzaak.</p>
+<p><strong>Onthullen</strong> (ronde 14, getest 12 dec): alle NPC’s
+staan verborgen op de GM-laag. Eén klik in het
+<strong>GM-paneel</strong>, groep <strong>Onthul</strong> (de knop zet
+het token op de Token-laag en zichtbaar; de speler zag het meteen):
+<code>Onthul: Thusnelda 1 (Gaard)</code> bij aankomst in de Gaard ·
+<code>Onthul: golems 3+4 (klok 0)</code> ·
+<code>Onthul: 2 naga's (brug)</code> ·
+<code>Onthul: hoofdmannen (K)</code> bij binnenkomst in K ·
+<code>Onthul: Thusnelda in K (kwam mee)</code> · Vercingetorix staat al
+zichtbaar in J (ronde 9) · <code>Onthul: Janus (drempel)</code> ·
+<code>Onthul: Glabrezu (koopje)</code> ·
+<code>Onthul: Mars (verbergt Glabrezu)</code> als hij uit het licht
+stapt. Zien spelers zwart: <strong>Show players room</strong> schuift
+alleen het beeld, fog open je met de hand (Expose). Lees gewoon voor;
+het token is bijzaak.</p>
 <p><strong>Schrapvolgorde</strong> (<a href="#a2">A2</a>): lore-clips en
 ○-momenten → I → koopje → Gaard 10 min → brug 5 min → duel weg → Janus
 één regel → “een jaar later” één regel. <strong>Nooit

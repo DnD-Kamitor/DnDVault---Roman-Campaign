@@ -44,11 +44,13 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 
 **Harde checkpoints** ([A1](#a1)): **1:40** scène 5 begint (in J, iemand spreekt Vercingetorix aan) · **2:30** initiatief in F · **3:15** speer gebroken (anders "Enough", [A4.1](#a4)).
 
-**Onthullen** (ronde 14): alle NPC's staan verborgen op de GM-laag. Rechtsklik op het token → Change to → Token (laag),
-en zet het zichtbaar voor spelers (menu niet nagelopen door ronde 14; test het zondagochtend één keer). Wanneer: **Thusnelda 1** bij aankomst in de Gaard · golems bij klok 0 · twee naga's
-op de brug · **Chieftain Wraith 1 en 2** bij binnenkomst in K · Vercingetorix staat al zichtbaar in J (ronde 9) ·
-**Janus** bij de drempel · **Glabrezu** bij het koopje · **Mars** als hij uit het licht stapt. Zien spelers zwart:
-**Show players room** schuift alleen het beeld, fog open je met de hand (Expose). Lees gewoon voor; het token is bijzaak.
+**Onthullen** (ronde 14, getest 12 dec): alle NPC's staan verborgen op de GM-laag. Eén klik in het **GM-paneel**, groep
+**Onthul** (de knop zet het token op de Token-laag en zichtbaar; de speler zag het meteen):
+`Onthul: Thusnelda 1 (Gaard)` bij aankomst in de Gaard · `Onthul: golems 3+4 (klok 0)` · `Onthul: 2 naga's (brug)` ·
+`Onthul: hoofdmannen (K)` bij binnenkomst in K · `Onthul: Thusnelda in K (kwam mee)` · Vercingetorix staat al zichtbaar
+in J (ronde 9) · `Onthul: Janus (drempel)` · `Onthul: Glabrezu (koopje)` · `Onthul: Mars (verbergt Glabrezu)` als hij
+uit het licht stapt. Zien spelers zwart: **Show players room** schuift alleen het beeld, fog open je met de hand
+(Expose). Lees gewoon voor; het token is bijzaak.
 
 **Schrapvolgorde** ([A2](#a2)): lore-clips en ○-momenten → I → koopje → Gaard 10 min → brug 5 min → duel weg →
 Janus één regel → "een jaar later" één regel. **Nooit schrappen:** Janus' vraag, ritueel, laatste minuut van

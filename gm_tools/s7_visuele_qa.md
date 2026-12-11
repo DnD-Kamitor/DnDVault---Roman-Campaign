@@ -1,43 +1,36 @@
 # S7 visuele QA: `s7_finale.cmpgn` echt in MapTool getest
 
-## STAND NU (11 dec 2026, laat, ronde 4)
+## STAND NU (12 dec 2026, ronde 5: D2, audit, rondes 9, 11 en 14)
 
-**Save:** `Maptool/campaigns/5e/s7_finale.cmpgn`, md5 `335bb314f60f05162480e2fe036fa355` (build 4).
-`cmpgn_inspect --check`: 0 missing, 0 broken. `cmpgn_diff` tegen build 3: alleen nieuwe token-ID's, geen andere verschillen.
+**Save:** `Maptool/campaigns/5e/s7_finale.cmpgn`, md5 `750110b92ceee9110c793ab94ad33c30` (build 9, stap 1-10).
+`--check`: 954 assets, 0 missing, 0 broken. Dezelfde md5 staat in de privé-repo en op de server (zie onder).
 
-**Met eigen ogen gezien (schermafdruk) en goed:**
-- Laden zonder foutmelding, speler verbindt zonder foutmelding.
-- Portaal 1 (South Grove naar schedelheuvel): speler ziet de heuvel meteen, zonder klik (fout D6 opgelost).
-- Portaal 2 (heuvel naar K): speler staat in K en ziet K.
-- Lore-popup werkt ook als de speler op een andere kaart staat (fout D14 opgelost).
-- Alle 37 lore-objecten: laag 1 tekst klopt; 27 objecten hebben laag 2 en die verschijnt pas als je de state aanzet.
-- Spelers lopen K, J, F, G, M, N, I, H. Uit K naar het westen slepen: token stopt bij de muur.
-- Hartslag zichtbaar bij speler, rood licht uit F zichtbaar, ook voor een speler die later inlogt.
-- Ritual-paneel: Tension stopt op 0 en 6, sabotage maar één keer, spelers zien "Tension: x / 6" ook na sabotage.
-- Monsteraanvallen: GM ziet getallen, speler alleen de zin. 99 S7-macro's los gedraaid: geen enkele to-hit of schade bij de speler.
-- Op 1366x768 (het scherm van Chris' laptop) past het ritual-paneel en de lore-popup, alle knoppen bereikbaar.
+**D2 opgelost (de blokkade).** Oorzaak: de dobbelsteen-bibliotheek (`Lib:DiceOverlay`) maakte bij een nieuwe naam
+een token aan op de computer van de speler. MapTool 1.18.8 op de computer van de GM (die ook de server is) zag dat
+token twee keer binnenkomen en gaf bij de eerste keer de foutmelding. Nu vraagt de speler de GM om het token te maken
+(nieuwe macro `makePlayerLib`). Getest met 8 namen: Zephyrine, Kord7, Bramwellow (nieuw) en Julia, Tanit, Rivia,
+Ursula, Iris. Elke keer: 0 foutmeldingen bij GM en speler, het token `Lib:<naam>` bestaat, chat zegt
+"Lib:DiceOverlay - Loaded for <naam>". Schermafdrukken `r5_d2_gm_<naam>.png` en `r5_d2_pl_<naam>.png`.
 
-**Nog open, keuze voor Chris:**
-1. Strict token ownership (D10): aan of uit bij "Start Server".
-2. Thusnelda-plaatje is een man met baard (D5).
-3. Vanuit K zie je door de opening bij het botten-gordijn een stuk van J (D17). Wil je J verborgen tot ze erin lopen?
-4. Stem-macro's tonen spelers de regel "AUDIO: audio/clips/....mp3" (D16).
-5. Foutvenster bij de GM als een speler met een NIEUWE naam verbindt (D2). Buiten deze code; vaste namen gebruiken.
-6. Kamerlinks in het paneel zijn klein (D15). Werkt wel, ook op 1366x768.
+**Met eigen ogen gezien (12 dec):**
+- Mars: `MarsT2`=1, knop `Mars phase 1` toont "Divine Pilum x4 (tuning T2 ON)", geen LR terug na een glippende pal.
+  `Divine Pilum` rolt 4 aanvallen. `Lair (T1)` zegt nu welke twee knoppen je dan klikt.
+- Yochlol 40/40 HP. Golem-notes HP 178, Myling CR 1/2 (ook in `npcs/*.json`, zodat een nieuwe build het niet terugzet).
+- Portaal 1 werkt ook als de PC's niet in de steenring staan (PC's op 20,20 gezet, daarna op de heuvel). Portaal 2 naar K.
+- Vercingetorix staat op de Token-laag in J; de speler ziet hem zodra J in beeld is.
+- Lore van de vier winches (F2): de speler opent de popup. Nieuwe objecten T2, I1 (alleen Iris, laag 2), B2.
+- Onthul-knoppen in het GM-paneel (groep Onthul): alle 8 getest, de speler ziet hoofdmannen, Thusnelda, Janus, Mars.
+  Mars-knop verbergt de glabrezu weer.
+- Mars-plaatje: marmeren hoofd met helm (was een vrouw met witte hoofddoek), op de kaart en op Handouts.
+- Notes die spelers bij hover zien: GM-tekst (CR, HP, AC, DC, audio-paden) weg bij 261 NPC-tokens op alle kaarten,
+  verplaatst naar GM Notes. Oude zichtbare "Thusnelda" op Fort Vindula staat nu verborgen.
+- Audit §6 (28 punten) en walkthrough §7 in builder-stap 10 (`scripts/maptool/s7_fixes.py`), PC's op level 7.
 
-**Server:** de nieuwe save staat op de server (md5 `335bb314...`), `--check` daar: 0 missing. Backup van de oude: `s7_finale.cmpgn.bak-pre-qa-308e4456`.
+**Nog open, keuze voor Chris:** strict token ownership (D10); Mars-plaatje goedkeuren (A5); stukje J zichtbaar vanuit
+K (D17); stem-macro's tonen spelers "AUDIO: ..." (D16). Let op: portaal 2 zet de PC's op de plek van de twee
+hoofdmannen in K; hun tokens liggen dan onder de PC's.
 
-**Niet getest:** zuidkamers lopend (E, D, C, B, A), geluid, strict-modus, Chris' eigen computer zelf, uitgezoomd beeld van Fort Vindula na portaal 1.
-
-**Let op bij de server:** daar draait MapTool nog met de oude sessie open. Heropen de campagne voor je speelt.
-Doe je in de oude sessie "Save", dan overschrijf je de nieuwe save.
-
----
-
-> Getest door Claude in MapTool 1.18.8, als GM (server) en als speler (tweede client), vier rondes van voor af aan.
-> Schermafdrukken staan NIET in git (kaarten van derden). Ze staan in de scratchmap van de sessie
-> (`/tmp/claude-1000/s/139620774795/scratchpad/qa/shots/`). Zes beelden staan bij Chris in
-> `~/Nextcloud/Voor-Chris-luisteren/s7-qa/`.
+**Niet getest:** zuidkamers lopend (E, D, C, B, A), geluid, strict-modus, Chris' eigen computer.
 
 ## Hoe ik test
 
