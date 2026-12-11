@@ -42,11 +42,13 @@ doorgerekend met gemiddelde HP per level en prof +3:
 
 | PC | Klasse | HP | AC | Wis-save | Relevant voor het ritueel |
 |---|---|---|---|---|---|
-| Ursula | Barbarian (Berserker) 7 | ≈ 79 | 15 | +0, maar **immuun voor frightened tijdens rage** (Mindless Rage, lvl 6) | Athletics +6 met voordeel (rage) |
-| Rivia | Artificer (Armorer) 7 | ≈ 52 | 19 | +0 | Smith's tools ≈ +10 (Tool Expertise), voordeel met de spijker |
-| Iris | Druid (Stars) 7 | ≈ 49 | 15 | +6 | Athletics −1; Myling's Rest aangenomen (immuun frightened) |
-| Tanit | Bard 6 / Hexblade 1 | ≈ 45 | 16 | +2 | Performance ≈ +9 (expertise) |
-| Julia Jana | Cleric (Twilight) 7 | ≈ 52 | 18 | +6 | Religion ≈ +5; **Twilight Sanctuary** (1d6+7 temp HP per ronde voor iedereen binnen 30 ft) |
+| Ursula | Barbarian (Berserker) 7 | ≈ 79 | 17 | +0, maar **immuun voor frightened tijdens rage** (Mindless Rage, lvl 6) | Athletics +6 met voordeel (rage) |
+| Rivia | Artificer (Armorer) 7 | ≈ 52 | 21 | +0 | Smith's tools ≈ +10 (Tool Expertise), voordeel met de spijker |
+| Iris | Druid (Stars) 7 | ≈ 49 | 17 | +6 | Athletics −1; Myling's Rest aangenomen (immuun frightened) |
+| Tanit | Bard 6 / Hexblade 1 | ≈ 45 | 15 | +2 | Performance ≈ +9 (expertise) |
+| Julia Jana | Cleric (Twilight) 7 | ≈ 52 | 21 | +6 | Religion ≈ +5; **Twilight Sanctuary** (1d6+7 temp HP per ronde voor iedereen binnen 30 ft) |
+
+*AC verbeterd op 12 dec volgens bladen en tokens (was 15/19/15/16/18). De Monte Carlo hieronder rekende met de oude, lagere AC's en schat Mars' schade dus iets te hoog. Zie `s7_audit_spreuken_statblokken.md` §4.*
 
 **Simulatie:** de repo heeft geen gevechtsengine (`scripts/scenario_engine.py` is voor NPC-gesprekken). Ik heb een eenvoudige
 Monte Carlo geschreven (20.000 runs per variant, scripts in de scratchpad, niet in de repo). Beperkingen: geen beweging,

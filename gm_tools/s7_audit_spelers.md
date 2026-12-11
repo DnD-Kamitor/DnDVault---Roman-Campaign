@@ -43,7 +43,7 @@ HP = gemiddeld per level bovenop het laatst bekende maximum. Prof +3 voor iedere
 | **HP / AC** | ≈ 52 (38 op L5 + 2×7) / 17 |
 | **Saves** | Wis +6, Int +3, Dex +4, Con +2, Str −1, Cha −1 |
 | **Spreuken** | DC 14, aanval +6. Slots 4/3/3/1. |
-| **Belangrijk** | **Guiding Bolt gratis 2×/LR (radiant 4d6)**, Starry Form Archer (bonus action, radiant 1d8+3) of Dragon (Int/Wis-check en concentratie: minimaal 10), **Cosmic Omen** (L6: reactie, +1d6 of −1d6 op een worp binnen 30 ft, 3×/LR), Wild Shape (CR 1/2, niet vliegen), Raven Queen's Blessing: bonus action **teleport 30 ft**, 2×/LR, met weerstand tegen alle schade tot haar volgende beurt. Weerstand necrotic, Darkvision. |
+| **Belangrijk** | **Guiding Bolt gratis 3×/LR (= prof; radiant 4d6)**, Starry Form Archer (bonus action, radiant 1d8+3) of Dragon (Int/Wis-check en concentratie: minimaal 10), **Cosmic Omen** (L6: reactie, +1d6 of −1d6 op een worp binnen 30 ft, 3×/LR; per lange rust óf de plus óf de min, een d6 na de rust bepaalt welke), Wild Shape (CR 1/2, niet vliegen), Raven Queen's Blessing: bonus action **teleport 30 ft**, 3×/LR (= prof), met weerstand tegen alle schade tot haar volgende beurt. Weerstand necrotic, Darkvision. |
 | **Spreuken (aanname)** | Guiding Bolt, Healing Word, Faerie Fire, Entangle, Moonbeam (radiant), Pass without Trace, Lesser Restoration, **Daylight**, Dispel Magic, Conjure Animals, **Polymorph** of Guardian of Nature (L4). |
 | **Items** | Longbow, pugio, druïdefocus. Geen magische items bekend. |
 | **Gave** | **Veer**: één reroll van een save tegen Mars of de speer. |
@@ -100,7 +100,7 @@ HP = gemiddeld per level bovenop het laatst bekende maximum. Prof +3 voor iedere
 | **Saves** | Str +7, Con +6, Dex +2 (Danger Sense: voordeel), Wis 0, Int 0, Cha −1 |
 | **Belangrijk** | Rage 4×/LR (+2 schade, **weerstand slash/pierce/blunt**), Reckless Attack, Extra Attack, Frenzy (exhaustion achteraf), **Mindless Rage** (L6: tijdens rage niet Charmed of **Frightened**), Feral Instinct (L7: voordeel op initiatief), Relentless Endurance 1×/LR (naar 1 HP in plaats van 0). |
 | **Wapens nu** | **Haar Goliath Berserker Greataxe (+2, magisch, vervloekt) zit in de box.** Ze vecht met spatha, jachtspeer en pila: **niet-magisch**. Spatha +7, 1d8+4 (+2 in rage). |
-| **Wapen uit de box** | +2 bijl: magisch, 1d12+9 in rage. Vloek: zie regel bij F. |
+| **Wapen uit de box** | +2 bijl: magisch, +9 te raken, 1d12+8 in rage (1d12 + Str 4 + 2 magisch + 2 rage). Vloek: zie regel bij F. |
 | **Gave** | **Schakel** (de ijzeren armen van de zetel, en haar eigen zelfbeheersing). |
 | **Corruptie** | 0 (Chris, 11 dec). |
 
@@ -117,7 +117,7 @@ Regel van de avond: **een slimme oplossing is geen probleem, het is een spotligh
 |---|---|---|
 | **Tanit: Persuasion met Silver Tongue** (minimum 19) | Ze haalt DC 18 met alleen woorden, en ook met het nadeel van de box (beide dobbelstenen tellen als minstens 10). | **Toestaan.** Het scheelt tijd. De echte kosten blijven: één actie per ronde praten, en de klok loopt. |
 | **Box verder dan 30 ft wegzetten** | Geen nadeel meer op Persuasion. | Toestaan, maar wie de box wegbrengt (meestal Rivia) staat niet bij de steen. Dat is haar keuze in deze scène. |
-| **Julia: Sleep** (altijd voorbereid; Thusnelda heeft 27 HP) of **Command** ("Halt", "Drop") | Hij valt in slaap of stopt. | Werkt. Uitkomst = **"gered maar gesleept"**: hij wacht bij de schedelmond en zingt. Niet overtuigd, dus hij gaat niet mee naar beneden. |
+| **Julia: Sleep** (altijd voorbereid; Thusnelda heeft 27 HP) of **Command** ("Halt", "Drop") | Command: hij stopt. Sleep: alleen met een slot van niveau 2 of hoger (7d8, gem. 31; niveau 1 = 5d8, gem. 22, haalt zijn 27 HP zelden). | Werkt. Uitkomst = **"gered maar gesleept"**: hij wacht bij de schedelmond en zingt. Niet overtuigd, dus hij gaat niet mee naar beneden. |
 | **Tanit: Suggestion / Charm Person** | Hij stopt het ritueel. | Werkt (Wis +3). Ook "gered maar gesleept". Na afloop van de charm weet hij het: in een vijandig dorp maakt dat het erger, niet beter. |
 | **Ursula: vastpakken** (Athletics +7, DC 13) | Ze sleurt hem weg. | Zoals in het plan: gered maar gesleept. |
 | **Iris: haar visioen** ("de steen drinkt mijn schaduw") | Ze weet al dat het fout is. | **Telt als "doorzien" zonder worp.** Laat haar het zeggen. |
@@ -134,7 +134,7 @@ Vulcan-visioen). *Suggestie.*
 | Speler kan | Wat gebeurt er | Regel voor de GM |
 |---|---|---|
 | **Julia: Radiant Soul** (vliegen 1 min) of **Steps of Night** (vliegen in schemer: de gal geeft groen schemerlicht) | Ze vliegt over. | **Automatisch over.** Ze kan nog wel in de lijn van de bliksem hangen (Dex-save). Bewaar Radiant Soul liever voor Vercingetorix of Mars: zeg dat ze 1×/LR is. |
-| **Iris: Raven Queen-teleport** (30 ft, 2×) | Twee sprongen = over. | Automatisch over. Kost beide teleports voor de rest van de avond. Zeg dat erbij. |
+| **Iris: Raven Queen-teleport** (30 ft, 3×) | Twee sprongen = over. | Automatisch over. Kost 2 van haar 3 teleports voor de rest van de avond. Zeg dat erbij. |
 | **Tanit: Misty Step** (30 ft) | Halverwege of het laatste stuk. | Eén worp minder, of automatisch als ze het laatste stuk springt. |
 | **Julia: Turn Undead** op de naga's (CR 4, Wis +2 tegen DC 15) | Een gekeerde naga zakt in de gal. | **Toestaan:** die kant geen Lightning Bolt. Kost 1 Channel Divinity (ze heeft er 2, terug bij short rest). |
 | **Julia: Silence** op een naga | Geen stem = geen Lightning Bolt (verbaal). | Toestaan. Mooie oplossing. |
