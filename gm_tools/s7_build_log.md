@@ -1,6 +1,6 @@
 # S7 bouwlog: `s7_finale.cmpgn`
 
-> Stand: 11 dec 2026. Basis `Maptool/campaigns/5e/3nov.cmpgn` (niet gewijzigd, 15nov ook niet).
+> Stand: 11 dec 2026 (avond). Basis `Maptool/campaigns/5e/3nov.cmpgn` (niet gewijzigd, 15nov ook niet).
 > De save zelf staat NIET in git (gitignored, bevat kaarten van derden). Alles is te herbouwen met
 > `python3 scripts/maptool/build_s7_finale.py --fresh` (MapTool moet dicht zijn).
 
@@ -16,12 +16,15 @@
 | PC's (Tanit, Ursula) | klaar op bestand | `cmpgn_diff` |
 | Kamer-objecten uit `s7_kamers_ontwerp.md` (36 + 3) | klaar op bestand | render |
 | De 3 controles uit het ontwerp | op bestand gecontroleerd | zie "Drie controles" |
-| Macro's (privacy, fouten, ontbrekende knoppen) | NOG NIET gedaan | volgt in de volgende ronde |
-| Screenshots in echte MapTool | NOG NIET gedaan | een andere MapTool-test draaide; volgt |
-| Speler-client: zien spelers Notes, en geen getallen | NOG NIET getest | volgt |
+| Macro's (privacy, fouten, ontbrekende knoppen) | klaar, **in echte MapTool 1.18.8 gedraaid** (GM-server + speler-client) | zie "Macrotest" |
+| Rode X bij nieuwe plaatjes | gevonden en opgelost (`assetMap`) | MapTool-log: 45 x "image not resolved" voor, 0 na |
+| Eigenaar monsters/NPC's: alleen GM | klaar, getest als speler | speler bezit 5 PC-tokens, 0 andere |
+| State `Lore2`, lore-popup (zonder audio) | gebouwd; popup zie "Lore" | |
+| Beelden uit echte MapTool | 8 renders per kant (GM en speler), in /tmp | zie "Beelden" |
+| Echte muisklik door een mens | **niet** gedaan | zie "Wat niet getest is" |
 
-**Nog niets hiervan is in de echte MapTool bekeken.** Alles hieronder is gecontroleerd op het bestand
-(XML, assets, verwijzingen, geometrie), niet in de applicatie.
+Stap 1-5 zijn op het bestand gecontroleerd. Stap 6-7 (macro's, eigenaar, lore) en de plaatjes zijn
+daarnaast in de echte MapTool gedraaid, zie hieronder.
 
 ## Hoe gebouwd (welke MapTool-functie per keuze)
 
@@ -35,8 +38,16 @@
 - **Verbergen:** GM-laag + "Visible to players" uit (standaard tokenvelden).
 - **Objecten:** gewone MapTool-tokens op de Object-laag, met de standaardvelden **Notes** (spelers, Engels) en
   **GM Notes** (Nederlands). Eigen ronde markers (code als K1, J4E): eigen werk, geen beeld van derden.
-- **Spanning-teller:** token `S7 Tension` (Object-laag, zichtbaar) met property `Tension`. De knoppen komen bij
-  de macro-ronde; de GM Notes van het token beschrijven nu wat er straks komt.
+- **Spanning-teller:** token `S7 Tension` (Object-laag, zichtbaar) met property `Tension` en `setLabel()`
+  ("Tension t/6"). Knoppen op het token: +1, -1, reset, Sun-Path reset, de vijf gaven, gaven reset.
+- **Monster-macro's:** de bestaande knoppen van Melek's Simple 5e en de tokens blijven; alleen de opdracht in de
+  knop is herschreven. Getallen gaan met de ingebouwde `broadcast(..., "gm")` naar de GM, de spelers krijgen
+  een Engelse `/me`-regel. Geen automatisch raak/mis.
+- **Winches:** de ingebouwde state `Restrained` = "vergrendeld"; telt 4/4 en zet dan Mars op fase 2.
+- **Mars-fase, klok, Sun-Path, gaven:** token-properties (`MarsFase`, `KlokRonde`, `SunPath`, `Gift<naam>`).
+- **Eigenaar:** het ingebouwde veld "owner" (ownerType). Niet-PC-tokens: alleen de GM.
+- **Lore:** ingebouwde Notes, GM Notes, Portrait en een token state (`Lore2`), plus de kleine add-on library
+  uit `s7_audio_spike.md` (zonder audio).
 
 ## Commando's
 
@@ -55,6 +66,8 @@ step 2 BloodOmenss   references 5779 (broken 0)  --check PASS  875 assets, 0 MIS
 step 3 Fort Vindula  references 5779 (broken 0)  --check PASS
 step 4 PC's          references 5779 (broken 0)  --check PASS
 step 5 objecten      references 5857 (broken 0)  --check PASS  914 assets, 0 MISSING, 0 BROKEN
+step 6 macro's       references 5920 (broken 0)  --check PASS  915 assets, 0 MISSING, 0 BROKEN, 0 NOT-IN-ASSETMAP
+step 7 eigenaar/lore references 5920 (broken 0)  --check PASS  915 assets, 0 MISSING, 0 BROKEN, 0 NOT-IN-ASSETMAP
 ```
 
 Extra controle: per kaart is `tokenOrderedList` gelijk aan `tokenMap` (alle 7 kaarten: aantal gelijk, uniek, geen gat).
@@ -130,6 +143,74 @@ Objecten op hetzelfde vak (K1 en de OTHALAN-nis; J2 en vuurschaal N) staan een h
 hernoemd "(spare)" en geparkeerd. Thusnelda 1: van het dorp naar de steenkring (237,64), GM-laag.
 Bone Naga x3: Large, GM-laag. Myling: AC 11, HP 13/13, CR 1/2.
 
+## Macrotest in echte MapTool (11 dec 2026)
+
+Opzet: twee MapTool 1.18.8-programma's op deze computer, elk met een eigen lege profielmap. Een **GM-server**
+(de save `s7_finale.cmpgn`) en een **speler-client** ("Player1", rol Player) die verbindt met localhost.
+Server starten en verbinden gaat met een klein Java-startprogramma dat dezelfde functies aanroept als
+*File > Start Server* en *Connect to Server* (zoals in de audio-spike). De knoppen worden afgevuurd met
+`MacroButtonProperties.executeMacro(tokenId)`: de functie die MapTool zelf bij een klik op een knop gebruikt.
+Beide programma's schrijven daarna hun chat weg. Testprogramma en uitvoer staan alleen in /tmp.
+
+Uitkomst laatste volledige run: **64 knoppen, 155 keer afgevuurd, 0 fouten**, echte dobbelstenen (elke klik
+andere getallen). De meeste knoppen 3 keer; fase-knoppen, Sun-Path-stappen en Voice 1 keer.
+
+| Groep | Knoppen (getest) | GM ziet | Speler ziet |
+|---|---|---|---|
+| Mars | Divine Pilum (fase 1/2/3: 3/2/1 aanvallen), War Cry, Pilum Strike, Divine Presence, Divine Smite (fase 3: niet beschikbaar), Summon the Fallen, fase 1/3, DEX, Perception, Hide, Stats, Voice | to-hit, schade, crit, DC | alleen de `/me`-zin |
+| Winches | Lock 4x: telt 1/4..4/4, bij 4/4 Mars naar fase 2 (AC 16); Unlock | telling | "the chain snaps taut" |
+| Vercingetorix | Dread Spatha, Fear Aura, Command the Fallen, Champion's Duel, Parry, CON | getallen | zin |
+| Overige monsters | Skeleton (2), Chieftain Wraith, Yochlol, Glabrezu (2), Janus (+ Voice), Shadow Demon (+5, 2d6+3), Zombie Slam, Thusnelda (2 tokens), Stone_Golem Slam/Slow, Bone Naga Bite/Hold Person/Ray, Myling Bone Chill/Wail | getallen | zin |
+| Ritueel | Tension +1/-1/reset, gaven (2e klik: "already spent"), gaven reset, Sun-Path goed (O-Z-W-N) en fout (reset), Thusnelda-klok 2 rondes | uitkomst | "Tension: t / 6" en de vuurschaal-zin |
+| PC-cantrips (lvl 5+) | Vicious Mockery 2d4, Toll the Dead 2d8/2d12, Primal Savagery 2d10, Booming Blade +1d8 | zoals voorheen | openbaar (PC-worpen) |
+
+**Speler-chat gecontroleerd:** geen to-hit, schade, DC of recharge van monsters; geen GM-teksten (Tension-uitkomst,
+Sun-Path-stand, winch-telling, Mars-fase). Wel de PC-worpen (die zijn bedoeld openbaar).
+
+**Fouten die de test vond en die zijn opgelost:**
+- `[h: ...]/me ...` zet in MapTool letterlijk "/me" in de chat: een slash-opdracht werkt alleen als eerste tekst
+  van de macro. Alle S7-knoppen (en 56 PC-knoppen met dezelfde fout) beginnen nu met `/me`.
+- Variabelen `d0`, `c0` worden als dobbelsteen gelezen ("d0"): parse-fout in elke aanval. Hernoemd.
+- `[h, if(... functie(a, b) ...), code: ...]`: komma's in een functie binnen de roll-optie breken de optie.
+  Eerst in een variabele, dan `if(go)`.
+- MTScript `if(a, b, c)` rekent beide kanten uit: `substring(..., -1)` crashte de lore-popup. Nu `[h, if(...): ...]`.
+- **Rode X**: 45 nieuwe plaatjes (markers, Mars, winches, ...) stonden wel in de zip maar niet in `<assetMap>`.
+  MapTool laadt alleen wat daar staat. `cmpgn_inspect.py --check` keurde dit goed; nu meldt het NOT-IN-ASSETMAP.
+  Na de fix: 0 keer "image not resolved" in het MapTool-log van GM en speler.
+
+## Eigenaar, Lore2 en lore-popup
+
+- 437 niet-PC-tokens van "iedereen" naar alleen GM. Getest bij de speler-client: Player1 is eigenaar van
+  5 tokens op Fort Vindula (Iris, Julia Jana, Tanit, Rivia, Ursula) en van 0 op BloodOmenss.
+- State **Lore2** (gouden stip, alleen GM ziet hem) in Campaign Properties.
+- Add-on library `net.shadowofmars.lore` (macro's `lore` en `listen` uit de spike) zit in de save.
+  `Lib:ShadowOfMars`: `tierState = Lore2`, `audioBase` leeg. Zolang `audioBase` leeg is, toont de popup
+  **geen** Listen-knop.
+- Elk S7-object heeft de GM-knop **"Lore: link to players"** (spelers mogen hem niet bewerken). Die zet een link
+  in de chat; een speler die erop klikt krijgt de popup op zijn eigen scherm. Getest: link kwam aan bij Player1,
+  geopend, venster "The teeth (Greek letters)" verscheen bij de speler.
+- Spelers zijn geen eigenaar van objecten en zien dus geen knoppen op objecten. De Notes van een object op de
+  Object-laag zijn de ingebouwde hover (niet apart getest; spike: alleen broncode).
+
+## Beelden (echte MapTool, niet het scherm)
+
+Het scherm gaf bij elke schermafdruk alleen zwart terug (ook buiten MapTool), dus geen echte screenshots.
+In plaats daarvan tekent MapTool zelf de kaart naar een plaatje (`ZoneRenderer.paint`, zelfde tekencode als
+het venster), bij de GM en bij de speler. Bestanden in `/tmp/claude-1000/s/139620774795/scratchpad/gui/run5/`
+(`gm_out/` en `pl_out/`): overzicht, J naar F, F met Mars, B-A schuine muur, F-H, M-boog.
+- GM: alle tokens met plaatje, geen rode X. Mars staat Large in F, de vier winches eromheen.
+- Speler: alles zwart behalve kamer K (Fog werkt), GM-tokens onzichtbaar.
+- De drie ontwerp-plekken zijn zichtbaar als getekende muren; VBL zelf tekent MapTool alleen met de VBL-tool
+  open. De VBL-controle blijft dus die op het bestand (zie "Drie controles").
+
+## Wat niet getest is
+
+- Een echte muisklik door een mens (de knoppen gingen via dezelfde functie als een klik).
+- Spelers op een andere computer; meer dan één speler.
+- Lore tier 2 en audio (geen URL; geen object heeft al `<!--tier2-->`-tekst in de GM Notes).
+- De ingebouwde marker-hover met Notes voor spelers.
+- Lopen met een token door de openingen in MapTool (beweging met MBL): alleen op het bestand getoetst.
+
 ## Keuzes en notities voor Chris
 
 - **Stone Golem HP 178:** `final_statblocks.html` heeft geen golem. 178 komt uit de cheat card ch4 (Monster
@@ -144,11 +225,18 @@ Bone Naga x3: Large, GM-laag. Myling: AC 11, HP 13/13, CR 1/2.
 - **Ursula:** HP terug op MaxHP (Fort Vindula en de library-kopie).
 - **Geen PC-kopieen op BloodOmenss:** kopieen lopen uit de pas (HP, level). Knip/plak de PC's zelf naar de kaart.
 - **Mars-token:** de afbeelding in `S7_Mars.rptok` is een vrouw met een witte hoofddoek. Bekijk dat voor de onthulling.
-- **Winches:** hun GM Notes komen nog uit de oude S5-versie (AC 22 naar 19 naar 16). Wordt bijgewerkt bij de macro-ronde.
+- **Winches:** GM Notes vervangen door de S7-regels (knoppen Lock/Unlock chain).
+- **Sue en Hero** (Fort Vindula) zijn nu GM-tokens. Was een van beide toch een speler, zet dan bij dat token
+  de eigenaar terug (rechtsklik > Edit > Ownership).
+- **PC-macro's:** ook bij de PC's stond `[h: ...]/me ...`, wat in MapTool letterlijk "/me" in de chat zet.
+  In 56 PC-knoppen is alleen de `/me` naar voren gezet (zelfde dobbelstenen, zelfde tekst).
+- **Initiatief** van monsters blijft openbaar (Melek's knop, ongewijzigd).
 
 ## Wat Chris zelf moet bekijken (in MapTool)
 
 1. Open `s7_finale.cmpgn`, kaart BloodOmenss: geen rode X, Fog dicht behalve K.
 2. Loop met een token K naar J naar F, en via de oostgang naar H: kom je er overal door?
 3. De schuine muur B-A: kom je er niet doorheen?
-4. Als speler: kun je de Notes van een S7_Obj-token lezen (hover of rechtsklik)? De GM Notes mogen niet zichtbaar zijn.
+4. Als speler: kun je de Notes van een S7_Obj-token lezen (hover)? De GM Notes mogen niet zichtbaar zijn.
+5. Klik zelf een paar monsterknoppen (Mars, een Skeleton) met een speler verbonden: speler ziet alleen de zin.
+6. Mars-plaatje: de rptok heeft een vrouw met een witte hoofddoek. Vervang het als dat niet de bedoeling is.
