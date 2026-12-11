@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nl" xml:lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Sessie 7: het avondboek</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  *{box-sizing:border-box}
+  body{background:#0e0e0e;color:#ccc;font-family:Arial,sans-serif;font-size:14px;line-height:1.45;max-width:1000px;margin:0 auto;padding:16px 20px}
+  header#title-block-header{display:none}
+  h1{color:#c8a84b;font-size:1.5em;border-bottom:2px solid #c8a84b;padding-bottom:6px}
+  h2{color:#c8a84b;font-size:1.2em;background:#1a1400;border-left:4px solid #c8a84b;padding:6px 10px;margin-top:28px}
+  h3{color:#e8d8b0;font-size:1.05em;background:#181818;border:1px solid #252525;border-left:4px solid #8a2a2a;padding:6px 10px;margin-top:22px}
+  h4{color:#88aaff;font-size:.95em}
+  strong{color:#e8d8b0}
+  a{color:#aac8ff}
+  code{color:#8bc88b;background:#0a0a0a;border:1px solid #2a2a2a;padding:0 4px;font-size:.9em}
+  blockquote{font-style:italic;color:#c8b898;border-left:3px solid #c8a84b;background:#15120a;margin:8px 0;padding:6px 12px}
+  blockquote p{margin:4px 0}
+  table{width:100%;border-collapse:collapse;font-size:.88em;margin:8px 0}
+  th{color:#999;text-align:left;padding:4px 6px;border-bottom:1px solid #444;font-style:italic;font-weight:normal}
+  td{padding:4px 6px;border-bottom:1px solid #222;vertical-align:top}
+  li{margin-bottom:3px}
+  hr{border:0;border-top:1px solid #333;margin:18px 0}
+  @page{size:A4;margin:12mm}
+  @media print{
+   body{background:#fff;color:#111;font-size:10.5pt;max-width:none;padding:0}
+   h1,h2{color:#5a3e0a;background:none;border-color:#5a3e0a}
+   h3{color:#111;background:#f2ede2;border-color:#ccc;border-left-color:#7a1f1f}
+   h4{color:#223}
+   strong{color:#000}
+   code{color:#133d13;background:#f4f4f4;border-color:#ccc}
+   blockquote{color:#222;background:#f7f3ea;border-left-color:#8a6a1a}
+   th{color:#444;border-color:#999} td{border-color:#ddd}
+   h2{break-before:page}
+   h3[id^="scène"]:not([id^="scène-0"]){break-before:page}
+   h2,h3,h4{break-after:avoid}
+   blockquote,tr{break-inside:avoid}
+   a{color:#000}
+  }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Sessie 7: het avondboek</h1>
+</header>
+<h1 id="sessie-7-het-avondboek-de-finale">Sessie 7: het avondboek (de
+finale)</h1>
+<blockquote>
+<p><strong>Eén bron aan tafel.</strong> Dit boek vervangt aan tafel alle
+andere S7-documenten (plan, audits, bogen, kamers, build-log). Waar die
+elkaar tegenspreken, staat hier één keuze; de lijst achterin (deel C)
+zegt welke en waarom. Bij twijfel wint <code>CAMPAIGN_LOG.md</code> (de
+GM-besluiten van 10 en 11 dec). Opgesteld 11 dec 2026. Keuzes met
+<strong>(check met GM)</strong> zijn voorstellen: Chris beslist.</p>
+</blockquote>
+<p><strong>Wat vaststaat (log, 10 en 11 dec):</strong> laatste sessie.
+De groep heeft al gekozen: de speer wordt <strong>vernietigd</strong>.
+Er is één einde, in drie graden (Schoon, Duur, Bijna mislukt). Corruptie
+staat bij iedereen op 0. De kerker is de tempel van de oorlogsgod (voor
+Rome heet hij Mars), Janus staat alleen op de drempel. De kerker is
+grotendeels leeg: geen gevechten buiten J en F. Aan tafel: Iris, Julia
+Jana, Tanit, Rivia, Ursula (Brian speelt niet). Level 7.</p>
+<p><strong>MapTool:</strong> open <code>s7_finale.cmpgn</code> (niet
+<code>15nov</code>, niet <code>3nov</code>). GM-knop <strong>S7 Ritual
+panel</strong> opent het paneel met hartslag, Spanning, sabotage,
+ritueelstap, gaven, portal en “Show players room”. Knopnamen in dit boek
+staan er letterlijk.</p>
+<hr />
+<h2 id="a.-bovenaan-tijd-schrappen-vangnetten">A. Bovenaan: tijd,
+schrappen, vangnetten</h2>
+<h3 id="a1.-drie-checkpoints-hard">A1. Drie checkpoints (hard)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tafeltijd</th>
+<th>Moet gebeurd zijn</th>
+<th>Zo niet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1:40</strong></td>
+<td>Pauze voorbij, de groep staat in <strong>J</strong></td>
+<td>Schrap I. Pauze korter (10 min). Duel op 2 rondes.</td>
+</tr>
+<tr>
+<td><strong>2:30</strong></td>
+<td><strong>Initiatief in F</strong></td>
+<td>Glabrezu weg, Janus in één regel, ○-momenten aan de wanden van J
+weg.</td>
+</tr>
+<tr>
+<td><strong>3:15</strong></td>
+<td><strong>De speer is gebroken</strong></td>
+<td>Vangnet “Enough” (A4, punt 1). Geen discussie, direct doen.</td>
+</tr>
+</tbody>
+</table>
+<p>Tussenstappen (zacht): 0:45 uit de Zuidelijke Gaard · 1:00 op de brug
+· 1:05 beslissen over I · 1:25 pauze begint · 2:20 uit J · 3:25 epiloog
+begonnen.</p>
+<h3 id="a2.-schrapvolgorde-bij-uitloop-in-deze-volgorde">A2.
+Schrapvolgorde bij uitloop (in deze volgorde)</h3>
+<ol start="0" type="1">
+<li>Lore-extra’s (de clips) en de ○-momenten aan de wanden van J (Iris’
+buit, Ursula’s ever-standaard).</li>
+<li>Kamer I (Bloedgroei).</li>
+<li>Het Glabrezu-koopje (vervalt toch al als Rivia de box in J
+opent).</li>
+<li>Zuidelijke Gaard naar 10 minuten (de 10-min-versie, zie scène
+1).</li>
+<li>Botbrug naar 5 minuten (één worp per speler, één bliksem).</li>
+<li>Vercingetorix knielt zonder duel (zon-geraakt wapen laten zien,
+belofte, klaar).</li>
+<li>Janus in één regel (zijn vraag, iemand antwoordt, door).</li>
+<li>“Een jaar later”: één regel per speler.</li>
+</ol>
+<p><strong>Nooit schrappen:</strong> Janus’ vraag, het ritueel, de
+laatste minuut van Vercingetorix, de ●-momenten in F, de epiloog.</p>
+<h3 id="a3.-vaste-regels-voor-de-hele-avond">A3. Vaste regels voor de
+hele avond</h3>
+<ul>
+<li><strong>Gaven</strong> (op tafel als kaartje): veer (Iris), sleutel
+(Julia Jana), spijker (Rivia), korst brood (Tanit), schakel (Ursula).
+Elk: <strong>één keer een reddingsworp tegen Mars of de speer opnieuw
+gooien.</strong> MapTool: op token <strong>S7 Tension</strong>, groep
+Gifts: <code>Gift: Feather (Iris)</code> enz. (tweede klik zegt “already
+spent”), of in het paneel bij <strong>Gifts</strong>.</li>
+<li><strong>Mars valt één PC hooguit 2 keer per ronde aan</strong>
+(Multiattack en legendary samen).</li>
+<li><strong>Eén ritueelstap per ronde.</strong> De volgende stap kan pas
+de ronde daarna beginnen. Het ritueel duurt dus minstens 3 rondes.</li>
+<li><strong>Ursula’s vloek: één keer DC 14 Wis</strong>, op het moment
+dat de box opengaat (de schakel mag herrollen). Mislukt: 1 beurt
+razernij. Daarna geen nieuwe saves per treffer. In razernij valt ze
+altijd Mars aan als hij in zicht is.</li>
+<li><strong>Box binnen 30 ft:</strong> nadeel op kalmerende Persuasion
+(Religion niet), +2 Intimidation, ondoden voelen de groep van verder
+weg.</li>
+<li><strong>Ares-bloed (Iris):</strong> alleen voordeel op Cha als Iris
+Mars toespreekt. Het oude nadeel vervalt. (check met GM)</li>
+<li><strong>Regels 2014</strong> (DMG 2014, de DC’s zijn daarop
+gebouwd), tenzij Chris anders zegt (zie deel D).</li>
+</ul>
+<h3 id="a4.-vangnetten-de-speer-breekt-altijd">A4. Vangnetten: de speer
+breekt altijd</h3>
+<ol type="1">
+<li><p><strong>3:15, “Enough”.</strong> Is de speer om 3:15 nog heel:
+Mars laat zijn pilum zakken. Alle open stappen lukken meteen. Zit
+niemand in de zetel: eerst mag iemand vrijwillig gaan zitten, anders wie
+de speer het laatst aanraakte, anders wie het dichtst bij de zetel
+staat. De volgende slag op het aambeeld lukt vanzelf. <strong>De graad
+gaat één stap omlaag.</strong></p>
+<blockquote>
+<p><em>Mars lowers his pilum. He looks at you the way a teacher looks at
+a slate full of mistakes, and the right answer scratched in at the
+bottom. “Enough,” he says. “Finish it. I am tired of watching you
+almost.”</em></p>
+</blockquote></li>
+<li><p><strong>Iedereen neer.</strong> Mars stopt. Iedereen staat op met
+1 HP, Spanning wordt minstens 4, Mars valt niet meer aan.</p>
+<blockquote>
+<p><em>The last of you hits the stone. The red light dims, as if it is
+holding its breath. Mars stands over you and does not strike. “No,” he
+says. “Not like this. I want witnesses, not corpses.” He steps back to
+the altar. “Get up. Finish it, if you can.”</em></p>
+</blockquote></li>
+<li><p><strong>Spanning 6.</strong> De zetel sluit zich op wie de speer
+het laatst aanraakte (vlak daarvoor mag iemand vrijwillig gaan zitten,
+als reactie). Graad: Bijna mislukt.</p></li>
+<li><p><strong>Spanning 6 en er staan nog stappen open:</strong> de
+speer maakt ze zelf af aan het eind van de ronde. Daarna punt
+3.</p></li>
+<li><p><strong>Derde mislukte death save:</strong> is de zetel leeg, dan
+kiest de speler: sterven of de zetel nemen. Is de zetel bezet: eerst
+Myling’s Rest of Spare the Dying; anders sterft de PC. (Mars slaat
+niemand die neer ligt, dus dit is zeldzaam.)</p></li>
+<li><p><strong>F uit lopen kan niet.</strong> <em>“A door closes from
+one side. Not this one. Not yet.”</em> Geen worp, terug.</p></li>
+<li><p><strong>Mars op 0 HP:</strong> hij knielt (<em>“Good. Now finish
+what you started.”</em>). Het ritueel moet nog af; zijn aanvallen geven
+geen Spanning meer.</p></li>
+</ol>
+<h3 id="a5.-de-hartslag-vier-fasen">A5. De hartslag (vier fasen)</h3>
+<p>MapTool: paneel <strong>S7 Ritual panel</strong>, regel
+<strong>Heartbeat</strong>: <code>0 slow</code> · <code>1 fast</code> ·
+<code>2 double</code> · <code>3 silence</code> · <code>off</code>. De
+knop zet de overlay bij alle spelers en het rode licht uit F (10 / 25 /
+45 ft). Met <code>preview on my screen</code> zie je het zelf eerst.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Klik wanneer</th>
+<th>Lees voor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Binnenkomst in K</td>
+<td><em>“Far below, something beats once, slow and heavy, like a heart
+that has gone a long time without food. You wait. It beats
+again.”</em></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Na K (de box gaat J in)</td>
+<td><em>“The red veins in the walls swell with every beat now, and the
+crack in the floor breathes out air as warm as a forge, smelling of
+iron.”</em></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Na Vercingetorix’ dood</td>
+<td><em>“When the gold fades, the red rushes in to fill it. The beat
+doubles. The walls sweat, and from the south a light the colour of a
+fresh wound comes creeping up the passage.”</em></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Bij Janus</td>
+<td><em>“Then nothing. The beat stops between one breath and the next,
+as if the whole hill were standing at a door, listening.”</em></td>
+</tr>
+</tbody>
+</table>
+<p>In F begint de slag weer (fase 2 aanzetten zodra Mars uit het licht
+stapt). Na de epiloog: <code>off</code>.</p>
+<h3 id="a6.-sabotage-maximaal-2-spanning">A6. Sabotage (maximaal −2
+Spanning)</h3>
+<p>Alleen als de spelers het zelf bedenken. Niet aansturen. MapTool:
+paneel, regel <strong>Sabotage</strong>: aanvinken, en bij de start van
+het ritueel <code>apply now</code>.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Waar</th>
+<th>Wat</th>
+<th>Worp</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K</td>
+<td>de botten omgooien (na de biecht)</td>
+<td>Athletics DC 10</td>
+<td>Alleen sfeer: Summon the Fallen wordt vanavond toch niet gebruikt
+(zie C6)</td>
+</tr>
+<tr>
+<td>I</td>
+<td>de pilaar verbranden</td>
+<td>actie, vuur</td>
+<td>Geen yochlol in het ritueel</td>
+</tr>
+<tr>
+<td>I3</td>
+<td>de aderknoop</td>
+<td>vuur automatisch, of Athletics DC 13</td>
+<td>Mars heeft in fase 1 maar 1 legendary action</td>
+</tr>
+<tr>
+<td>H</td>
+<td>het reservoir</td>
+<td>vuur, of 2 spelers Athletics DC 13; daarna DC 12 Con</td>
+<td>−1 Spanning</td>
+</tr>
+<tr>
+<td>M</td>
+<td>de eedketting</td>
+<td>Athletics DC 12 / tools DC 10</td>
+<td>−1 Spanning</td>
+</tr>
+<tr>
+<td>B</td>
+<td>de seizoensklok</td>
+<td>Religion of Investigation DC 13</td>
+<td>War Cry laadt niet extra op door mislukte worpen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plafond:</strong> samen hooguit <strong>−2 Spanning</strong>,
+nooit onder 0. Hooguit <strong>3</strong> sabotage-effecten tellen (bij
+meer kiezen de spelers er 3).</p>
+<hr />
+<h2 id="b.-de-avond-scène-voor-scène">B. De avond, scène voor scène</h2>
+<p>Elke scène heeft dezelfde vakken: tijd · lees voor · MapTool · DC’s ·
+gelukt/mislukt · hintladder · persoonlijk moment · lore-extra ·
+schrappen bij uitloop.</p>
+<p><strong>Hintladder (overal hetzelfde):</strong> trede 1 = de wereld
+laat iets zien · trede 2 = een worp of een herinnering · trede 3 = een
+NPC zegt het. Zit de tafel 2-3 minuten vast: één trede omhoog.</p>
+<hr />
+<h3 id="scène-0.-ontwaken-in-het-noordelijk-woud-000-10-min">Scène 0.
+Ontwaken in het Noordelijk Woud (0:00, 10 min)</h3>
+<p><strong>Lees voor:</strong> “On waking” uit
+<code>s6_grove_visions.html</code> (de vijf gaven). Daarna de
+overgang:</p>
+<blockquote>
+<p><em>You eat the bread standing up. Nobody says much. South of the
+grove the oaks give way to birch, and the birch gives way to nothing,
+and in the nothing, faint as a fly in a closed room, you hear a man
+singing. It is Thusnelda’s voice. He has gone ahead without
+you.</em></p>
+</blockquote>
+<p><strong>MapTool:</strong> Fort Vindula,
+<code>SacredTreePublic</code>. Leg de vijf gaven-kaartjes op tafel.
+Controleer of de PC-tokens op level 7 staan en of Ursula niet meer op 0
+HP staat.</p>
+<p><strong>Regels:</strong> level 7. Een lange rust hier haalt 1
+exhaustion weg bij de drager van de Myling (als de Rite of Rest gedaan
+is, draagt niemand hem nog).</p>
+<p><strong>Persoonlijk moment:</strong> iedere speler krijgt haar gave
+(kaartje). De veer van Iris is een ravenveer (van de Raven Queen-zegen).
+(check met GM)</p>
+<p><strong>Schrappen bij uitloop:</strong> niets; deze scène is al
+kort.</p>
+<hr />
+<h3
+id="scène-1.-de-zuidelijke-gaard-zeven-stenen-010-30-min-uit-om-045">Scène
+1. De Zuidelijke Gaard, zeven stenen (0:10, 30 min, uit om 0:45)</h3>
+<p><strong>Lees voor (aankomst):</strong></p>
+<blockquote>
+<p><em>South of the village the oaks give way to birch and then to
+nothing. Seven standing stones in a ring, carved with marks that look
+old until you look closer. In the centre, a flat stone stained dark.
+Thusnelda stands on it barefoot, the flint knife in his hand. He looks
+at the box, not at you.</em></p>
+<p><em>“Put the spear on the stone. My blood breaks it, and the war ends
+with me. Isn’t that what you came for?”</em></p>
+</blockquote>
+<p>Als hij alleen ging (standaard): hij bloedt al een tijdje, zijn
+handen trillen.</p>
+<p><strong>MapTool:</strong> Fort Vindula, de steenring
+(ForestRitualSite). Token <strong>Thusnelda</strong>: knop
+<code>Ritual clock: start (2 rounds, village hostile)</code> bij
+binnenkomst, dan elke ronde <code>Ritual clock: next round</code>. Twee
+golems liggen verborgen op de GM-laag; pas zichtbaar maken bij klok 0.
+Golem-knoppen: <code>Slam</code>, <code>Slow</code>. Daarna in het
+paneel bij <strong>Portal</strong>:
+<code>South Grove → skull hill</code> (verplaatst de 5 PC’s, HP
+blijft).</p>
+<p><strong>De klok:</strong> <strong>2 rondes</strong> (het dorp is
+vijandig). Eén klokronde = iedere speler doet of zegt één ding.</p>
+<p><strong>DC’s:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Wat</th>
+<th>Worp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Doorzien (één is genoeg)</td>
+<td>Religion/History DC 14 (TIWAZ over oude zonnetekens) · Arcana DC 14
+(kracht stroomt de steen in) · ΗΛΙΟΣ onder de krassen lezen: geen
+worp</td>
+</tr>
+<tr>
+<td>Overtuigen</td>
+<td>met bewijs Persuasion DC 14, voordeel · alleen woorden DC 18 · box
+binnen 30 ft: nadeel</td>
+</tr>
+<tr>
+<td>Vastpakken</td>
+<td>Athletics DC 13 (contest)</td>
+</tr>
+<tr>
+<td>Ontsnappen (klok af)</td>
+<td>DC 13 Athletics of Acrobatics · Thusnelda meeslepen DC 15 (Help =
+voordeel)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gelukt:</strong> hij laat het mes zakken. <em>“Then I was
+feeding it. For twenty years, I fed it.”</em> Hij gaat mee naar beneden
+en kan zich in F melden voor de zetel.</p>
+<p><strong>Speer op de steen gelegd:</strong> klok direct naar 1, de box
+schreeuwt, en het ritueel begint straks met <strong>+1
+Spanning</strong>.</p>
+<p><strong>Klok af: de golems (geen gevecht, ontsnappen).</strong></p>
+<blockquote>
+<p><em>The grinding stops. For one breath there is no sound at all. Then
+the two tallest stones split down the middle like bread, and what steps
+out of them has a face carved by the same hand that cut the war-rune.
+They do not look at the spear. They look at the blood on the centre
+stone, and then, slowly, at you.</em></p>
+<p><em>“Run,” says Thusnelda, very calmly. “Run, and leave me. I have
+earned it.”</em></p>
+</blockquote>
+<ul>
+<li>Eén ontsnapronde. Ieder gooit DC 13 Athletics of Acrobatics; wie
+Thusnelda sleept DC 15.</li>
+<li>Mislukt = één Slam, <strong>3d8+6</strong> (gemiddeld 19), maar je
+komt er toch uit. Gooi die met de hand (de knop <code>Slam</code> rolt
+er twee).</li>
+<li><strong>Niemand sterft hier.</strong> Op 0 HP word je naar buiten
+gesleept, stabiel op 1 HP.</li>
+<li>De golems kunnen de ring niet verlaten (30 ft voorbij de stenen).
+Stone Golem: AC 17, HP 178 (doet er niet toe).</li>
+<li>Buiten de ring, trillend: <em>“…Thank you.”</em></li>
+</ul>
+<p><strong>Afloop:</strong> gered en overtuigd = gaat mee naar beneden.
+Gered maar gesleept = wacht bij de schedelmond en zingt. Dood = de
+stenen drinken; Mars begint de finale met War Cry opgeladen. Stervend:
+<em>“Tell Hild… tell her I was trying.”</em></p>
+<p><strong>Hintladder (Thusnelda’s valse ontbinding):</strong> (1)
+<em>“Those marks were not here when I was six.”</em> · (2)
+Religion/History DC 14, of iemand herinnert aan de botten van de jongen
+· (3) <em>“They should be singing.”</em> Daarna: de 10-min-versie.</p>
+<p><strong>Persoonlijk moment:</strong> Iris’ visioen helpt het
+doorzien. Ursula is de voor de hand liggende grijper.</p>
+<p><strong>Lore-extra:</strong> geen (de clips beginnen in K).</p>
+<p><strong>Schrappen bij uitloop (10-min-versie):</strong> hij twijfelt
+al. Eén bewijsstuk of één goede zin is genoeg. Geen klok.</p>
+<hr />
+<h3 id="scène-2.-de-botbrug-040-15-min-op-de-brug-om-100">Scène 2. De
+botbrug (0:40, 15 min, op de brug om 1:00)</h3>
+<p><strong>Lees voor:</strong></p>
+<blockquote>
+<p><em>The serpents of spine and skull hang over the bone road, one on
+each side, green fire running down them like water. They do not come
+onto the road. They watch where you put your feet. The air between them
+starts to tick, the way a roof ticks before a storm.</em></p>
+</blockquote>
+<p>Vraag dan: <strong>“How do you cross?”</strong></p>
+<p><strong>MapTool:</strong>
+<code>SkeletonFortressEntrancePublic</code>. De twee Bone Naga’s als
+decor (knoppen <code>Bite</code>, <code>Hold Person</code>,
+<code>Ray of Enfeeblement</code> niet nodig). Bliksem: Draw tools, Line.
+Daarna paneel <strong>Portal</strong>: <code>skull hill → K</code>.</p>
+<p><strong>DC’s (ieder één worp, eigen aanpak):</strong> Acrobatics DC
+12 (losse botten) · Athletics DC 12 (iemand vasthouden) · Perception DC
+13 (zien waar de gal bolt) · Arcana/Religion DC 13 (de bliksem zien
+komen: voordeel op de Dex-save). Sluipen kan niet (de box).</p>
+<p><strong>De bliksem (één keer):</strong> Lightning Bolt 8d6, DC 12 Dex
+voor de helft. In een rij: iedereen in de lijn. Wie zei “spread out”
+(Ursula’s visioen): maar één PC geraakt.</p>
+<p><strong>Mislukt:</strong> uitglijden in de gal: 3d6 zuur, en de
+eerste keer DC 12 Wis of +1 corruptie.</p>
+<p><strong>Aan de overkant (lees voor):</strong></p>
+<blockquote>
+<p><em>The last of you steps off the bones onto stone. Behind you, the
+serpents hiss once, together, and sink back into the bile until only the
+green fire in their eyes shows. They were never guarding the door. They
+were guarding the order of the bones. Inside the skull’s mouth a stair
+turns down into the dark, and from somewhere below comes a slow pulse,
+like a heart that has been starving for a very long time.</em></p>
+</blockquote>
+<p><strong>Hintladder:</strong> (1) de naga’s knetteren, de lucht tikt ·
+(2) Arcana DC 13 · (3) een stem in hun hoofd: <em>“You have dreamed this
+road.”</em></p>
+<p><strong>Persoonlijk moment:</strong> Ursula’s “spread out”.</p>
+<p><strong>Schrappen bij uitloop (5 min):</strong> één worp per speler,
+één bliksem, door.</p>
+<hr />
+<h3
+id="scène-3.-k-het-ossuarium-en-de-twee-hoofdmannen-055-20-min">Scène 3.
+K: het Ossuarium en de twee hoofdmannen (0:55, 20 min)</h3>
+<p><strong>Lees voor:</strong></p>
+<blockquote>
+<p><em>The stair ends in a round room, and its floor is a second skull,
+smaller than the hill, teeth picked out in inlaid bone. Around it,
+bones. Not scattered. Sorted: skulls with skulls, hands with hands, by
+size and by age, with a care that took someone years. In the far wall,
+three niches, each cut with one rune. And between you and the niches
+stand two suits of good Germanic mail with nobody inside them. They turn
+together.</em></p>
+<p><em>“We asked,” says one, in a voice like wind in an empty longhouse.
+“It heard us. Why did it hear us?”</em></p>
+</blockquote>
+<p><strong>MapTool:</strong> BloodOmenss. Paneel <strong>Show players
+room</strong>: <code>K</code>. Fog: alleen K is open. Hartslag
+<code>0 slow</code> (A5). Tokens: de twee hoofdmannen (Wraith, Chieftain
+Spirit), de drie nissen. Op elk object: knop
+<code>Lore: link to players</code>.</p>
+<p><strong>DC’s:</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Wat</th>
+<th>Worp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biecht van de hoofdmannen</td>
+<td>Religion of Persuasion DC 14 · Lucius’ houten paardje laten zien =
+automatisch · Tanit belooft “ik vertel het zoals het was” =
+voordeel</td>
+</tr>
+<tr>
+<td>Raadsel zonder biecht</td>
+<td>OTHALAN in de muur zetten (geen worp)</td>
+</tr>
+<tr>
+<td>Botgordijn naar J (O5)</td>
+<td>DC 12 Wis of +1 corruptie, tenzij OTHALAN gezet of de biecht
+gehoord</td>
+</tr>
+</tbody>
+</table>
+<p><strong>De biecht (gelukt):</strong> een Romein met de brede purperen
+streep betaalde het zilver. Brutus’ naam pas als Tanit het belooft. Mars
+gaf precies wat ze vroegen; de prijs was de hele strijdschaar, man voor
+man de veenput in. Daarna zeggen ze zelf: <em>“Home. Put the home-rune
+in the wall.”</em> Wie de biecht hoorde: voordeel op de Bloedstap in
+F.</p>
+<p><strong>Verkeerde nis (geen skeletten, geen gevecht):</strong></p>
+<blockquote>
+<p><em>The bones shift all at once, with a sound like rain on a roof. In
+Rivia’s arms the box hums, loud and pleased. Somewhere below, something
+has heard you knock.</em></p>
+</blockquote>
+<p>Na twee verkeerde pogingen zeggen de hoofdmannen het zelf.</p>
+<p><strong>Juiste nis (OTHALAN):</strong></p>
+<blockquote>
+<p><em>The rune takes the bone like a lock takes a key. The skull’s jaw
+grinds open in the east wall, and cold air comes through it smelling of
+iron and old ash. The two chieftains step aside. “Tell it true,” one
+says. “That is all we have left to ask.”</em></p>
+</blockquote>
+<p><strong>Hintladder (OTHALAN):</strong> (1) de box gloeit bij de
+OTHALAN-nis · (2) Tanit, of History DC 13 (runen) · (3) de hoofdmannen
+zeggen het.</p>
+<p><strong>Persoonlijk moment:</strong></p>
+<ul>
+<li><strong>Tanit ●:</strong> haar belofte. De hoofdman: <em>“The stripe
+on his sleeve was dyed in your mother’s city.”</em> Fragment
+<strong>T-2</strong> als de streep genoemd wordt (strookje).</li>
+<li><strong>Iris ○:</strong> ze telt de beenfiguurtjes. Fragment
+<strong>I-2</strong> (strookje).</li>
+<li><strong>Rivia ○:</strong> OTHALAN in de nis zetten.</li>
+<li><strong>Ursula ○:</strong> TIWAZ, de god van haar volk.</li>
+</ul>
+<p><strong>Lore-extra’s (één zin per object, knop
+<code>Lore: link to players</code>, tier 2 met state
+Lore2):</strong></p>
+<ul>
+<li>K1 De tanden (Griekse letters): clip helvetii_01, na History DC
+13.</li>
+<li>K2 Lakonische regel bij de trap: clip sparta_01, alleen Iris.</li>
+<li>K3 De drie nissen: clip tiwaz_01, na History DC 13 of via
+Thusnelda.</li>
+<li>K5 De tiendhaken: clip carthage_01 (de hanger van de godin Tanit),
+alleen Iris.</li>
+</ul>
+<p><strong>Na K:</strong> hartslag <code>1 fast</code>.</p>
+<p><strong>Schrappen bij uitloop:</strong> geen raadsel; de hoofdmannen
+zeggen het meteen. Lore-extra’s weg.</p>
+<hr />
+<h3 id="scène-4.-i-bloedgroei-optioneel-115-10-min-beslis-om-105">Scène
+4. I: Bloedgroei (optioneel, 1:15, 10 min; beslis om 1:05)</h3>
+<p><strong>Standaard: overslaan als je achterloopt.</strong> Wordt I
+overgeslagen omdat de tijd op is, dan gebeurt er <strong>niets</strong>
+(geen yochlol in F).</p>
+<p><strong>Lees voor (als ze gaan):</strong> een pilaar van zwart vlees,
+iets met te veel ledematen erin, gloeiende aders naar het zuiden. (Vrij
+voorlezen; er is geen vaste tekst.)</p>
+<p><strong>MapTool:</strong> paneel <strong>Show players room</strong>:
+<code>I</code>. Token Yochlol (GM-laag), Aderloper (GM-laag).</p>
+<p><strong>Regels:</strong> pilaar AC 10, 30 HP, kwetsbaar voor vuur en
+radiant. Wie binnen 10 ft gaat staan: één Slam +6, 1d6+2 + 3d6 gif.
+Verbrand = weg (sabotage I).</p>
+<p><strong>Alleen als de groep er bewust langs liep</strong> (wist dat
+hij er was en liet hem staan): in het ritueel komt de yochlol erbij met
+<strong>40 HP en 1 Slam</strong> (+6, 1d6+2 + 3d6 gif), en Mars verliest
+1 legendary action. Geen Dretch.</p>
+<p><strong>Aderloper (vein-crawler, voorstel):</strong> DC 12 Dex of
+gegrepen, 1d6 necrotic; sterft aan vuur, radiant of 5 schade. (check met
+GM)</p>
+<p><strong>Lore-extra’s:</strong> I2 de bronzen schaal (patera_01, open)
+· I3 de aderknoop (pump_01, alleen Iris; sabotage I3).</p>
+<p><strong>Schrappen bij uitloop:</strong> de hele kamer (stap 1 van
+A2).</p>
+<hr />
+<h3 id="pauze-125-15-min-korte-rust-in-k">Pauze (1:25, 15 min): korte
+rust in K</h3>
+<p>Iedereen houdt een <strong>short rest</strong> in K. Hit dice, kort
+spelregel-overleg, eten. Na de pauze staan ze in J (checkpoint
+1:40).</p>
+<hr />
+<h3
+id="scène-5.-j-vercingetorix-en-het-zonnepad-140-35-min-uit-om-220">Scène
+5. J: Vercingetorix en het Zonnepad (1:40, 35 min, uit om 2:20)</h3>
+<p><strong>Lees voor:</strong></p>
+<blockquote>
+<p><em>A long hall, its roof low enough to touch. At its centre, a slab
+of grey stone like a bier, and at each of the four walls an iron
+fire-bowl, cold, packed with old pitch. He stands at the head of the
+bier. His armour is Gallic work two centuries out of fashion, rusted
+through where a living man would have died ten times over. He is not
+breathing. He raises his sword, not in threat, but the way a man raises
+a hand to greet someone he has waited for.</em></p>
+<p><em>“Again,” he says, in Latin thick with an accent older than the
+Empire. “Always again. Tell me this time is the one that ends
+it.”</em></p>
+</blockquote>
+<p><strong>MapTool:</strong> paneel <strong>Show players room</strong>:
+<code>J</code>. Token <strong>Vercingetorix</strong>
+(S7_Vercingetorix_Bound): knoppen <code>Champion's Duel</code>,
+<code>Dread Spatha</code>, <code>Parry (reaction)</code>. De vier
+vuurschalen (**S7_Obj_J4_Firebowl_E/_S/_W/_N**, midden op elke wand):
+knop <code>Light the bowl</code>. Opnieuw beginnen:
+<code>Sun-Path reset</code> (token S7 Tension of het paneel).</p>
+<p><strong>Het zonnewapen (nodig om hem te laten sterven), drie
+wegen:</strong> 1. De Belatucadrus/Grannus-zegen uit sessie 6 (als die
+er is). 2. <strong>Het Zonnepad:</strong> de vier koude vuurschalen
+aansteken in de loop van de zon, <strong>oost, zuid, west,
+noord</strong>. Eén actie per schaal. Verkeerde volgorde = alles dooft,
+opnieuw. Bij het vierde vuur is een wapen in de vlam zon-geraakt tot het
+einde van de sessie. Daylight op een schaal telt als aansteken. 3.
+Radiant schade (Julia Jana).</p>
+<p><strong>Zonnepad gelukt:</strong></p>
+<blockquote>
+<p><em>The north bowl catches last, and the fire in it is not red. It is
+gold. The light runs along the walls like water finding its level, and
+for the first time in two hundred years there is noon under the hill.
+Vercingetorix lowers his sword and closes his eyes, and turns his face
+toward it.</em></p>
+</blockquote>
+<p><strong>Verkeerde volgorde:</strong></p>
+<blockquote>
+<p><em>The flames gutter, all four at once, and the dark comes back
+thicker than before. Somewhere a sun has been asked to rise in the wrong
+place, and has refused.</em></p>
+</blockquote>
+<p><strong>Hintladder (Zonnepad):</strong> (1) elke schaal heeft een
+zonnetje op de rand, op een andere hoogte (opkomend, hoog, ondergaand,
+weg); neurie het slaapliedje · (2) Investigation DC 13 (roet laat de
+oude volgorde zien) · (3) <em>“Born, tallest, bleeding,
+asleep.”</em></p>
+<p><strong>Het kampioensduel (standaard; Ursula ligt voor de
+hand).</strong> Hij houdt zijn skeletten terug. Hij vecht om gedood te
+worden: <strong>één Dread Spatha per ronde</strong> (+9, 1d8+5 slash +
+2d8 necrotic), geen Fear Aura.</p>
+<ul>
+<li><strong>Het duel stopt na 3 treffers, of na 3 rondes, of als hij
+onder de helft zakt (75 HP)</strong>, wat het eerst komt.</li>
+<li>Ursula’s grote bijl zit in de box. Standaard vecht ze met haar
+<strong>francisca</strong> of een geleende gladius.</li>
+<li>Het Zonnepad loopt parallel: de anderen steken de schalen aan
+terwijl het duel loopt.</li>
+<li>Een vijandige daad van een ander tijdens het duel breekt het
+duel.</li>
+<li>De laatste slag moet zon-geraakt of radiant zijn. Anders: <em>“He
+should be dead. He isn’t.”</em></li>
+</ul>
+<p><strong>Duel klaar:</strong></p>
+<blockquote>
+<p><em>He steps back and lets the point of his sword touch the floor.
+“Enough. You stood. That is all I asked of anyone.” He kneels beside the
+bier and bares his neck. “With the sun, warrior. Not with iron. Iron has
+tried.”</em></p>
+</blockquote>
+<p><strong>Hij knielt ook zonder duel</strong> als iemand een
+zon-geraakt wapen laat zien en belooft de speer te breken. Geen
+worp.</p>
+<p><strong>Volledig gevecht</strong> alleen als de groep weigert te
+praten: CR 11, AC 18, HP 150, 3 aanvallen, Fear Aura (DC 15 Wis),
+<code>Command the Fallen</code> (1d4 skeletten), Relentless. Gebruik
+<strong>niet</strong> het token <em>Vercingetorix the Red</em>.</p>
+<p><strong>De laatste minuut (nooit schrappen):</strong></p>
+<blockquote>
+<p><em>He goes down on one knee, and this time he does not get up. The
+red light in his eyes goes out, and for the first time something looks
+out of them that is only a tired man. “Caesar would not listen either,”
+he says. “Listen to me.”</em></p>
+</blockquote>
+<p>Hij beantwoordt drie vragen eerlijk (Alesia, Caesar, wat Mars wil).
+Dan, uit zichzelf:</p>
+<blockquote>
+<p><em>“At the altar there are four winches. Caesar’s engineers forged
+them, the same men who built the walls at Alesia. They were made to hold
+a god still. Lock all four rings and his armour opens. Then cut him from
+the spear: speak the binding backwards, the way the priests spoke it
+forwards. Then break it on the anvil. But hear me. Something has to hold
+the pieces, or they find each other again. Someone has to stay.”</em> He
+looks at each of you in turn. <em>“I would have. They never let me
+choose.”</em></p>
+</blockquote>
+<p>Als laatste: <strong>“Tell me… does Gaul still stand?”</strong> Laat
+een speler eerlijk antwoorden. Dan as. Wie zijn laatste woorden hoorde:
+voordeel op de Bloedstap.</p>
+<p><strong>Na zijn dood:</strong> hartslag <code>2 double</code> (A5).
+De zachte grendel naar F valt weg (zie scène 6).</p>
+<p><strong>Persoonlijk moment:</strong></p>
+<ul>
+<li><strong>Ursula ● (1:40-2:05):</strong> het duel en de genadeklap; of
+laten knielen zonder slag; of een ander laten afmaken. Gaf ze hem haar
+naam of het verhaal van haar moeder: <em>“They took your mother to Rome
+too…”</em> en <em>“Outlive it.”</em> Fragment <strong>U-2</strong>
+(strookje, alleen in dat geval).</li>
+<li><strong>Tanit ● (≈ 2:10):</strong> de as valt op de steen en drijft
+naar het oosten. Fragment <strong>T-1</strong> (opgenomen clip). Keuze:
+precies zeggen wat ze ziet / het zachter maken (Mars stelt het later
+bloot, het brood wordt koud) / het alleen aan Ursula zeggen.</li>
+<li><strong>Iris ○ (≈ 2:10):</strong> de Carthaagse buit aan de wand.
+Fragment <strong>I-1</strong> (opgenomen clip). Trigger: zie C19.</li>
+<li><strong>Ursula ○:</strong> de verse Marcomannische ever-standaard
+aan de wand. Fragment <strong>U-1</strong> (opgenomen clip).</li>
+<li><strong>Rivia ● (≈ 2:15, einde J):</strong> ze legt haar hand op de
+box. Fragment <strong>R-1</strong> (opgenomen clip). Keuze: A zelf
+openen en speer en bijl scheiden (het koopje vervalt; Ursula gooit nu
+haar DC 14) / B het koopje van de glabrezu (scène 6) / C dicht laten (+1
+Spanning bij het ritueel).</li>
+</ul>
+<p><strong>Lore-extra’s:</strong> J1 de baar (alesia_01, na History DC
+10 voor Romeinen, DC 13 voor anderen) · J2 zes schakels (alesia_02,
+Insight of History DC 12) · J3 de gouden torque (geen clip; 75 gp na
+zijn dood) · J4 de vuurschalen (geen clip) · J5 de warme barst (geen
+clip; voel de hartslag).</p>
+<p><strong>Schrappen bij uitloop:</strong> hij knielt zonder duel. De
+○-momenten aan de wanden weg. Duel op 2 rondes.</p>
+<hr />
+<h3
+id="scène-6.-de-drempel-van-janus-de-box-het-koopje-mars-215-15-min-initiatief-om-230">Scène
+6. De drempel van Janus, de box, het koopje, Mars (2:15, 15 min,
+initiatief om 2:30)</h3>
+<p><strong>De zachte grendel (al de hele avond):</strong> vóór
+Vercingetorix’ dood kan niemand F in. Wie de inham of de kloof in stapt:
+DC 15 Wis of bang en terug. Gelukt: je mag F inkijken, maar elke beurt
+in F kost 2d6 vuur. Vercingetorix: <em>“Not before me.”</em> Na zijn
+dood: geen worp. MapTool: token <strong>S7_Obj_T0_Soft_Lock</strong> (GM
+Notes).</p>
+<p><strong>Janus (lees voor):</strong> hartslag
+<code>3 silence</code>.</p>
+<blockquote>
+<p><em>The south door is not a door anymore. A figure stands in it, too
+tall for the frame, with a face on each side of his head: one, old and
+tired, turned toward you and the gold light; the other, young, turned
+toward the red light beyond. Both faces open their eyes at the same
+moment. The old one looks at Julia Jana and almost smiles.</em></p>
+<p><em>“Child of my house. You came the long way.” Then, to all of you,
+both voices a breath apart: “A door closes from one side. Who will stand
+on the far side?”</em></p>
+</blockquote>
+<p><strong>MapTool:</strong> token <strong>Janus</strong> (staat in de
+inham). Klik <strong>niet</strong>
+<code>Voice: Threshold of Janus</code>: die tekst is oud. Lees de vraag
+hierboven.</p>
+<p><strong>Gevolg:</strong> een eerlijk antwoord (een naam, of “we don’t
+know yet, but someone will”) = de deur gaat open en Julia Jana krijgt
+voordeel op één ritueelworp. Liegen of weglachen: hij laat ze toch door
+(<em>“Then you will answer it inside.”</em>), zonder voordeel. Janus
+houdt niemand tegen. Tegen Julia alleen: <em>“Hold it open for them as
+long as you can. Then let them close it themselves.”</em></p>
+<p><strong>Hintladder (Janus):</strong> (1) hij wacht, beide gezichten
+kijken · (2) <em>“Say who might pay it.”</em> · (3) <em>“Then you will
+answer it inside.”</em></p>
+<p><strong>Persoonlijk moment:</strong></p>
+<ul>
+<li><strong>Julia Jana ● (2:15):</strong> ze legt een
+Janus-<em>as</em>-munt op de drempel: voordeel op haar volgende
+Wis-save. Fragment <strong>J-1</strong> (opgenomen clip).</li>
+</ul>
+<p><strong>Lore-extra:</strong> T1 de kerfstokken (chieftains_01, na
+History DC 13 of via Thusnelda; ook terugvaloptie voor het
+Bloedstap-voordeel) · T2 de kloof (cleft_01, open).</p>
+<p><strong>F, aankomst (lees voor):</strong></p>
+<blockquote>
+<p><em>A square chamber, four round pillars, and at its centre an altar
+that glows red from the inside like iron left in a forge. Chains run
+from rings in the altar to four great winches at the foot of the
+pillars, every link scored and stretched. On the north side of the altar
+stands a chair of black iron with four iron arms, open,
+waiting.</em></p>
+</blockquote>
+<p><strong>MapTool:</strong> paneel <strong>Show players room</strong>:
+<code>F</code>. Hartslag <code>2 double</code>.</p>
+<p><strong>Het koopje (alleen als de box nog dicht is; anders
+overslaan):</strong></p>
+<blockquote>
+<p><em>Something large and polite rises from beside the altar: four
+arms, a dog’s head, pincers folded like a clerk’s hands. It speaks in
+very good Latin. “Soldiers. Let us not be crude. Every one of you wants
+something. I can give it. The price is only a lid.”</em></p>
+</blockquote>
+<p>Hij biedt: Ursula vrij van de bijl, Rivia haar box-fout ongedaan,
+iedereen burgerschap, rang, de stem van een dode vriend. Prijs altijd:
+open de box, laat de speer liggen. <strong>Aannemen:</strong> de box
+gaat open (Ursula’s DC 14 nu), die PC krijgt 2 corruptie, het ritueel
+begint met <strong>+1 Spanning</strong>. <strong>Weigeren of
+aanvallen:</strong> duisternis, en Mars trekt hem het licht in. Nooit
+uitvechten. Token Glabrezu: knoppen <code>Pincer</code>,
+<code>Fist</code> (niet nodig).</p>
+<p><strong>Mars stapt uit het rode licht:</strong></p>
+<blockquote>
+<p><em>The red light in the altar leans toward you, the way a fire leans
+toward a draught. The demon stops talking. A hand comes out of the
+light, larger than a man’s, in bronze that glows like a forge, and
+closes on the demon’s shoulder, and the demon is simply not there
+anymore. Then he steps out after it. Armoured, crested in red, a bundle
+of pilum across his back. He is thin. Even a god can be thin.</em></p>
+<p><em>“You were bought,” says Mars, to the place where the demon stood.
+“I am paid.” Then he looks at the box, and smiles.</em></p>
+</blockquote>
+<p><strong>Zonder koopje</strong> (box al open): lees de eerste zin, dan
+<em>“A hand comes out of the light, larger than a man’s, in bronze that
+glows like a forge. Then he steps out. Armoured, crested in red, a
+bundle of pilum across his back. He is thin. Even a god can be
+thin.”</em> Laat “You were bought” weg.</p>
+<p><strong>Mars’ woorden (vóór initiatief, kosten geen
+rondes):</strong></p>
+<ul>
+<li><em>“Two hundred years of your peace. Do you know what a god eats in
+peace? Nothing.”</em></li>
+<li>(tegen het plan) <em>“You will break it? Then break it. I will still
+be here. War does not need a spear. It needed only you.”</em></li>
+<li>Lees <strong>niet</strong> de oude “MORTALS … now choose”-tekst: er
+is geen keuze meer. De regel tegen “een PC met corruptie 5” vervalt
+(iedereen staat op 0).</li>
+</ul>
+<p><strong>Schrappen bij uitloop:</strong> het koopje weg. Janus in één
+regel.</p>
+<hr />
+<h3
+id="scène-7.-het-ontbindingsritueel-230-45-min-speer-gebroken-om-315">Scène
+7. Het Ontbindingsritueel (2:30, 45 min, speer gebroken om 3:15)</h3>
+<p><strong>Initiatief</strong> zodra iemand de box of een winch
+aanraakt, of Mars aanvalt. MapTool: zet Mars op fase 1
+(<code>Mars phase 1: chains loose</code>). In het paneel:
+<code>Tension</code> op de startwaarde, sabotage <code>apply now</code>,
+<strong>Ritual step</strong> <code>next</code> bij elke klare stap.</p>
+<p><strong>Startwaarde Spanning (+1 per bron):</strong> speer op de
+stenen gelegd · koopje aangenomen · speer en bijl nog samen in de box
+bij initiatief. Daarna sabotage (max −2).</p>
+<p><strong>De drie stappen (één stap per ronde, volgorde
+vast):</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stap</th>
+<th>Actie</th>
+<th>Worp</th>
+<th>MapTool</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Kettingen</strong></td>
+<td>1 actie per winch, bij een pilaar 20 ft van het altaar. Meerdere
+PC’s per ronde mogen.</td>
+<td><strong>DC 13</strong> Athletics, smith’s/thieves’/tinker’s tools of
+Sleight of Hand. Rivia voordeel (spijker). Help = voordeel.</td>
+<td>Winch-token: <code>Lock chain</code>. Bij 4/4 gaat Mars vanzelf naar
+fase 2 (AC 16, geen LR).</td>
+</tr>
+<tr>
+<td><strong>2. Bloed</strong></td>
+<td>1 actie binnen 5 ft van het altaar, de ronde na stap 1.</td>
+<td><strong>DC 14</strong> Religion, Arcana of Performance. Voordeel
+(één, stapelt niet): Vercingetorix’ woorden gehoord, of de biecht, of
+Janus’ voordeel. <strong>+2</strong> met het amberen OTHALAN-teken.</td>
+<td>Mars: <code>Mars phase 3: bloodline severed</code></td>
+</tr>
+<tr>
+<td><strong>3. Lijst</strong></td>
+<td>(a) iemand gaat in de ijzeren zetel zitten (actie, geen worp), (b)
+de ronde daarna slaat een ander de speer op het aambeeld.</td>
+<td>(b) aanval tegen <strong>AC 10</strong> met een magisch, zon-geraakt
+of spreuk-wapen (Rivia’s handschoenen tellen; de ram-oog-kling uit E
+telt), of <strong>DC 15 Str</strong> met iets anders.</td>
+<td>Paneel: Ritual step <code>next</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Stap te vroeg: <em>“Not yet. You have not even held me.”</em> Actie
+weg, geen Spanning.</li>
+<li>Wie in de zetel zit, vecht niet meer en wordt niet aangevallen.</li>
+<li>Ursula mag de speer breken met haar bijl (automatisch raak, de bijl
+breekt mee; daarna DC 14 Wis of 1 ronde razernij), of de bijl
+houden.</li>
+<li>Thusnelda in F (als hij meekwam): hij zingt; <strong>één ritueelworp
+per ronde krijgt voordeel</strong>. Hij mag zich melden voor de zetel:
+<em>“I came to the grove to pay a debt with my death. Let me pay it with
+my life instead.”</em></li>
+</ul>
+<p><strong>Spanning</strong> (paneel <code>+1</code> / <code>-1</code>,
+of token S7 Tension):</p>
+<ul>
+<li><strong>+1</strong> per mislukte ritueelworp (ook een gemiste aanval
+tegen AC 10).</li>
+<li><strong>+1</strong> de <strong>eerste</strong> keer dat een PC door
+Mars naar 0 HP gaat (per PC één keer).</li>
+<li><strong>+1</strong> per volle ronde waarin stap 2 klaar is en
+niemand in de zetel zit.</li>
+<li><strong>0-1 Schoon · 2-3 Duur · 4+ Bijna mislukt.</strong> Bij 6:
+A4, punt 3.</li>
+</ul>
+<p><strong>Kettingen vast (lees voor):</strong></p>
+<blockquote>
+<p><em>The fourth chain snaps taut with a sound like a great bow being
+strung. All four winches groan at once. The bronze on Mars cracks along
+every seam, and for the first time you can see what is under it: not
+flesh. Heat, and hunger.</em></p>
+</blockquote>
+<p><strong>Bloedlijn door:</strong></p>
+<blockquote>
+<p><em>The last word of the binding, spoken backwards, does not echo. It
+is simply gone, and something goes with it: a thread you did not know
+you could feel, running from the spear in the box to every war you have
+ever heard of. Mars staggers. One of his hands goes slack around its
+pilum.</em></p>
+</blockquote>
+<p><strong>Iemand gaat zitten:</strong></p>
+<blockquote>
+<p><em>The iron is warm, the way a chair is warm when someone has only
+just stood up from it. The four arms close, not roughly. Gently. The way
+you would close a door on a sleeping child.</em></p>
+</blockquote>
+<p><strong>Hintladder (ritueel):</strong> (1) Mars spot met wat ze
+vergeten · (2) een gratis herinnering, DC 10 · (3) <em>“Chains. Blood.
+Frame. He told you.”</em></p>
+<h4
+id="mars-vanavond-uitgehongerde-avatar-afgesteld-op-5-pcs-level-7">Mars
+vanavond (Uitgehongerde Avatar, afgesteld op 5 PC’s level 7)</h4>
+<ul>
+<li><strong>AC 22</strong>, <strong>16 zodra alle vier de kettingen vast
+zitten.</strong> HP 300 (doet er niet toe). Speed 40 ft, kan F niet
+uit.</li>
+<li>Saves Str +16, Con +14, Wis +12, Cha +13. Resistent tegen
+niet-magisch B/P/S. Immuun vuur, gif; charmed, exhaustion, frightened,
+paralyzed, poisoned. Truesight 120 ft.</li>
+<li><strong>Legendary Resistance 3/dag</strong>, weg zodra de kettingen
+vast zitten.</li>
+<li><strong>Divine Pilum:</strong> +10, reach 10 ft of 60 ft, 2d6+5
+piercing + 1d6 radiant. Knop: <code>Divine Pilum</code> (rolt het aantal
+van de fase).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Wanneer</th>
+<th>Multiattack</th>
+<th>Legendary</th>
+<th>Extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>kettingen los</td>
+<td>3 Pilum</td>
+<td>2</td>
+<td>AC 22, LR</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4 winches vast</td>
+<td>2 Pilum</td>
+<td>2</td>
+<td>AC 16, geen LR, speed 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>bloedlijn door</td>
+<td>1 Pilum</td>
+<td>1</td>
+<td>geen Divine Smite</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>War Cry (Recharge 5-6):</strong> binnen 30 ft, DC 18 Wis of
+frightened 1 minuut (opnieuw redden eind eigen beurt). Frightened =
+nadeel op aanvallen <strong>en</strong> ability checks zolang hij in
+zicht is. Immuun: Ursula in rage en de drager van Myling’s Rest. Gaven
+mogen herrollen. <strong>Extra opladen na een mislukte ritueelworp:
+hooguit één keer per ronde</strong> (niet als sabotage B gedaan is).
+Knop <code>War Cry</code>.</li>
+<li><strong>Legendary:</strong> <code>Legendary: Pilum Strike (1)</code>
+· <code>Legendary: Divine Presence (1)</code> (DC 18 Wis of frightened
+tot eind volgende beurt) · <code>Legendary: Divine Smite (2)</code>
+(volgende Pilum-treffer +3d8 radiant, alleen fase 1-2).
+<strong><code>Legendary: Summon the Fallen (2)</code> vanavond niet
+gebruiken</strong> (zie C6).</li>
+<li><strong>Doelkeuze:</strong> Multiattack op wie het laatst aan het
+ritueel werkte, legendary op een ander. <strong>Nooit meer dan 2 keer
+per ronde op dezelfde PC.</strong> Nooit op wie neer ligt, nooit op wie
+in de zetel zit.</li>
+<li><strong>Spreuken:</strong> Tiny Hut werkt niet in F. Opgeroepen
+wezens mogen alleen Help doen.</li>
+</ul>
+<p><strong>Persoonlijke momenten in het ritueel (de juiste
+minuut):</strong></p>
+<ul>
+<li><strong>Eerste rondes, ieder één zin van Mars</strong> (voorstel,
+check met GM):
+<ul>
+<li>Iris: <em>“Seventeen days your city burned. I remember every one of
+them. Do you?”</em></li>
+<li>Julia Jana: <em>“Your house kept my doors open for nine hundred
+years, daughter of Janus. Close them, and see who thanks you.”</em></li>
+<li>Tanit: <em>“Write it down, little scribe. Rome wrote Carthage down
+too.”</em></li>
+<li>Rivia: <em>“You built me a fine house, smith. I lived in it very
+well.”</em></li>
+<li>Ursula: <em>“Your mother fed me for twenty years. Rome only finished
+the meal.”</em></li>
+</ul></li>
+<li><strong>Rivia ● (stap 1, begin F):</strong> ze ziet als eerste de
+gebarsten pal op een winch. Fragment <strong>R-2</strong> (strookje).
+Keuze: A repareren (gewone DC 13) / B de banden van de box gebruiken
+(die winch automatisch vast) / C laten (die winch DC 16).</li>
+<li><strong>Iris ● (stap 2, ≈ 2:35):</strong> waarheid in plaats van
+bloed. Keuze: A haar kwelling hardop uitspreken / B het laten voorlezen
+uit haar dagboek / C toch bloed geven. A of B = de Bloedstap met
+voordeel.</li>
+<li><strong>Julia Jana ● (stap 3):</strong> de deur van de zetel.
+Fragment <strong>J-2</strong> (strookje) als iemand gaat zitten. Keuze:
+A de deur openhouden zo lang het kan / B hem zelf dichtdoen / C zelf
+gaan zitten.</li>
+<li><strong>Ursula:</strong> de bijl en de slag (zie boven).</li>
+</ul>
+<p><strong>Lore-extra’s F en G:</strong> F1 de rand met namen (mars_01,
+na Religion of History DC 13) · F2 de winches (caesar_01, open) · F3 de
+ijzeren zetel (keepers_01, open) · G1 de kist (keepers_02, open: kruk =
+voordeel op één winch, olie ×2, zalf 2×(2d4+2)) · G3 de tabletten
+(storeman_01, na History DC 13).</p>
+<p><strong>Schrappen bij uitloop:</strong> niets in het ritueel zelf. Om
+3:15 geldt A4, punt 1.</p>
+<hr />
+<h3 id="scène-8.-de-speer-breekt-en-de-epiloog-315-30-min">Scène 8. De
+speer breekt en de epiloog (3:15, 30 min)</h3>
+<p><strong>De speer breekt (altijd):</strong> het brons barst met een
+geluid als een deur die dichtvalt. Het rode licht trekt het altaar in.
+Mars staat er nog even, kleiner dan ooit. Zijn laatste woorden:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Graad</th>
+<th>Mars zegt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schoon (0-1)</td>
+<td><em>“Well struck. … I will be hungry for a very long time.”</em> Hij
+buigt, bijna, en is weg.</td>
+</tr>
+<tr>
+<td>Duur (2-3)</td>
+<td><em>“You paid more than you meant to. Remember that. I will.”</em>
+Weg.</td>
+</tr>
+<tr>
+<td>Bijna mislukt (4+)</td>
+<td>Hij lacht, zonder vreugde. <em>“You closed it. Badly. I will hear
+every creak.”</em> Weg.</td>
+</tr>
+</tbody>
+</table>
+<p>De Wight-generaal (alleen als hij in sessie 1 gespaard is): rijst één
+keer, <em>“I am glad I do not have to decide”</em>, en is vrij. MapTool:
+hartslag <code>off</code>.</p>
+<p><strong>Prijs per graad:</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Schoon</th>
+<th>Duur</th>
+<th>Bijna mislukt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>De zetel</strong></td>
+<td>Vrij gekozen; de deur sluit zacht. Wakker, in vrede.</td>
+<td>Vrij gekozen, maar de deur sluit hard.</td>
+<td>Bij 6 Spanning nam de zetel wie de speer hield; anders vrijwillig,
+maar hij trekt.</td>
+</tr>
+<tr>
+<td><strong>De anderen</strong></td>
+<td>Iedereen −1 corruptie.</td>
+<td>Eén PC (wie de slag sloeg) krijgt Handout 10: The Mark of Mars.</td>
+<td>Iedere PC DC 14 Wis of +1 corruptie die blijft. Wie de slag sloeg:
+Handout 10.</td>
+</tr>
+<tr>
+<td><strong>Naar boven</strong></td>
+<td>Rustig.</td>
+<td>Groepsworp Athletics/Acrobatics DC 12; mislukt = 2d6.</td>
+<td>Instortend: groepsworp DC 15; mislukt = 4d6, de gaven zijn op.</td>
+</tr>
+<tr>
+<td><strong>De wereld</strong></td>
+<td>Vrede aan de grens, lang.</td>
+<td>Eén laatste seizoen oorlog aan de Donau, dan rust.</td>
+<td>De Marcomannische oorlog laait op; jaren.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>De groepsworp kan niemand doden:</strong> op 0 HP word je
+naar buiten gedragen, met een litteken (de speler beschrijft het).</p>
+<p><strong>Naar boven (lees voor):</strong></p>
+<blockquote>
+<p><em>The stair is longer going up. Nobody counts the steps. Behind
+you, the red light is gone, and in the dark where it was, someone is
+sitting very still in an iron chair, keeping watch. Then there is grey
+light ahead, and rain, the ordinary northern kind, and the skull’s
+mouth, and outside it, the world.</em></p>
+</blockquote>
+<p><strong>Thusnelda</strong> (als hij leeft) bij de schedelmond:
+<em>“The debt is paid. Not the way I thought.”</em> Schoon: hij zingt ze
+terug naar het dorp, en Hild kijkt hen voor het eerst aan. Duur/Bijna:
+hij zingt voor wie in de zetel bleef. Zit hij zelf in de zetel: Gerlind
+zingt.</p>
+<p><strong>Vindolanda:</strong></p>
+<blockquote>
+<p><em>Vindolanda smells of woodsmoke and wet wool and bread. Legate
+Corvinus receives you in the principia with the door shut. He reads his
+own sealed orders in your hands, says nothing for a long time, and then
+reaches for Lucius’s letters and his seal. He reads each name aloud as
+he presses the wax.</em></p>
+</blockquote>
+<p><strong>Burgerschap is een keuze per PC.</strong> Julia is al burger.
+Vraag Iris, Tanit, Rivia en Ursula: aannemen of niet. Lees elke naam
+voor die aanneemt. Augur Cassia zet een klein altaar neer voor wie in de
+zetel bleef. Aan de noordpoort staat een bekertje wijn voor Varro’s
+deur.</p>
+<p><strong>Een jaar later.</strong> Vraag eerst de speler: <em>“Where
+are you a year later?”</em> Verzin geen nieuwe feiten. Haakjes:</p>
+<ul>
+<li><strong>Iris:</strong> Schoon/Duur: haar schaduw loopt naast haar;
+ze brengt de waarheid naar het juiste oor. Bijna: de schaduw wacht
+nog.</li>
+<li><strong>Julia Jana:</strong> ze hield de deur open zo lang ze kon.
+Haar vader (senator in Rome) en Tanit’s bewijs over de purperen streep.
+Gaan de deuren van Janus’ tempel deze winter dicht?</li>
+<li><strong>Rivia:</strong> de box is leeg, het OTHALAN-teken zit er nog
+in. Wat bouwt ze? Duur/Bijna: ze bewaart de box.</li>
+<li><strong>Tanit:</strong> ze vertelt het zoals het was. Aan wie, waar?
+Gaat ze naar huis, naar het brood?</li>
+<li><strong>Ursula:</strong> ze gaf een koning zijn rust. De bijl:
+gebroken, begraven of bij haar? Waar zingt ze, in welke taal?</li>
+</ul>
+<p><strong>Schrappen bij uitloop:</strong> “een jaar later” in één regel
+per speler. De epiloog zelf nooit.</p>
+<hr />
+<h2 id="c.-tegenstrijdigheden-wat-ik-koos-en-waarom">C.
+Tegenstrijdigheden: wat ik koos en waarom</h2>
+<p>Elke regel: <strong>(check met GM)</strong>. Mijn keuze staat al in
+deel B verwerkt.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Wat botst</th>
+<th>Keuze</th>
+<th>Waarom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td><strong>Stone Golem HP:</strong> 178 (cheat card ch4, build-log) of
+120 (<code>creature_stats.json</code>, token). <strong>AC:</strong> 17
+(cheat card) of 26 (oude macro), “open” in de nieuwe macro.</td>
+<td>AC 17, HP 178</td>
+<td>SRD-waarden. Doet er vanavond weinig toe: ze ontsnappen, niemand
+vecht.</td>
+</tr>
+<tr>
+<td>C2</td>
+<td><strong>Golem Slow:</strong> DC 17 <strong>Wis</strong> (cheat card
+ch4) of DC 17 <strong>Con</strong> (macro).</td>
+<td>Wis</td>
+<td>Komt uit het statblok op de cheat card. Met de ontsnapregel speelt
+Slow bijna nooit.</td>
+</tr>
+<tr>
+<td>C3</td>
+<td><strong>Shadow Demon:</strong> +4, 2d6+2 (oude macro) of +5, 2d6+3
+(statblok, nu ook in de macro).</td>
+<td>+5, 2d6+3</td>
+<td>Statblok wint; de rest van de macro’s volgt het statblok. Speelt
+alleen als Summon toch gebruikt wordt (C6).</td>
+</tr>
+<tr>
+<td>C4</td>
+<td><strong>Dretch:</strong> de opdracht noemde “Yochlol + 2 Dretch”;
+plan en MapTool-audit zeggen “niet nodig”.</td>
+<td>Geen Dretch</td>
+<td>Log 11 dec: de kerker is leeg, geen gevechten buiten J en F.</td>
+</tr>
+<tr>
+<td>C5</td>
+<td><strong>Yochlol:</strong> plan = verschijnt altijd in ritueelronde 2
+(68+40 HP, Slam 1d6+2 + <strong>6d6</strong> gif). Audit = alleen als de
+groep er bewust langs liep, 40 HP, 1 Slam 1d6+2 + <strong>3d6</strong>
+gif. De MapTool-knop rolt nog 6d6.</td>
+<td>Audit: alleen bij bewust erlangs, 40 HP, 3d6. Bij schrappen om tijd:
+niets.</td>
+<td>Schrappen om tijd mag de spelers niet straffen. Rol de 3d6 gif met
+de hand.</td>
+</tr>
+<tr>
+<td>C6</td>
+<td><strong>Summon the Fallen:</strong> plan = max 1; macro en build
+hebben een verborgen Shadow Demon in F; knop <code>Mars phase 1</code>
+zegt “Summon max 1”. Audit §2.7 = vanavond niet. Sabotage K = “geen
+Summon”.</td>
+<td>Niet gebruiken. Knop negeren. Sabotage K is alleen sfeer.</td>
+<td>De yochlol-regel vervangt Summon. Minder bijhouden in het drukste
+deel van de avond.</td>
+</tr>
+<tr>
+<td>C7</td>
+<td><strong>Tanit of Tanis.</strong> Het PC-token heet nu “Tanit bint
+Abdmelqart”; in MapTool bestaan nog <code>Lib:Tanis</code>,
+<code>Lib:Tanit</code> en “Tanis” in eigenschappen. Fragment T-1 eindigt
+op <em>“Accurate, Tanis.”</em> De godin heet ook Tanit.</td>
+<td>De PC heet <strong>Tanit</strong>. “Tanis” in T-1 laten staan: het
+is het koosnaampje van haar moeder. Zeg bij de godin altijd “de godin
+Tanit”.</td>
+<td>Spelerbestand <code>players/Tanit.json</code> zegt Tanit. De
+Lib-namen zijn alleen een MapTool-detail; niet aan tafel noemen.</td>
+</tr>
+<tr>
+<td>C8</td>
+<td><strong>Myling:</strong> token AC 12 / HP 22 / CR 1, of eindwaarden
+AC 11 / HP 13 / CR 1/2.</td>
+<td>AC 11, HP 13</td>
+<td>De build zette de eindwaarden. Na de Rite of Rest speelt hij niet
+meer.</td>
+</tr>
+<tr>
+<td>C9</td>
+<td><strong>Thusnelda-klok:</strong> cheat card ch4 = 3 rondes (2 als
+vijandig); plan en macro = 2.</td>
+<td>2 rondes</td>
+<td>Het dorp is vijandig sinds 15 nov. Knop
+<code>Ritual clock: start (2 rounds, village hostile)</code>.</td>
+</tr>
+<tr>
+<td>C10</td>
+<td><strong>Speer op de steen:</strong> cheat card ch4 = klok naar 1 en
+Mars begint met War Cry opgeladen. Plan = klok naar 1 en +1
+Spanning.</td>
+<td>Plan: klok naar 1 en +1 Spanning. War Cry opgeladen alleen als
+Thusnelda sterft.</td>
+<td>Plan is nieuwer (10 dec) en past bij het Spanning-systeem.</td>
+</tr>
+<tr>
+<td>C11</td>
+<td><strong>Duel:</strong> plan = na 3 eerlijke treffers. Audit = 3
+treffers of 3 rondes of onder de helft.</td>
+<td>3 treffers of 3 rondes of onder de helft (75 HP)</td>
+<td>Zonder rondeplafond kan het duel 30 minuten duren.</td>
+</tr>
+<tr>
+<td>C12</td>
+<td><strong>Wanneer gaat de box open?</strong> Bogen: Rivia zelf, einde
+J (≈ 2:15). Audit: bij het altaar in F. Plan: de prijs van de
+glabrezu.</td>
+<td>Eén moment, wanneer het ook is. Standaard: Rivia aan het einde van
+J. Ursula’s DC 14 valt op dat moment, één keer. Is de box al open, dan
+vervalt het koopje.</td>
+<td>Box vooraf open is de grootste knop voor de graad (Duur wordt het
+normale einde). Het koopje schrappen scheelt 5 minuten.</td>
+</tr>
+<tr>
+<td>C13</td>
+<td><strong>Ursula’s vloek:</strong> DC 15 Wis bij elke treffer
+(<code>players/</code> JSON) of één keer DC 14 bij het openen.</td>
+<td>Eén keer DC 14</td>
+<td>Aangenomen fix. Elke treffer een save haalt de spotlight weg van het
+ritueel.</td>
+</tr>
+<tr>
+<td>C14</td>
+<td><strong>Ritueelstappen:</strong> audit §3.2 = stappen mogen in
+dezelfde ronde op elkaar volgen. Spelers-audit = één stap per
+ronde.</td>
+<td>Eén stap per ronde (minstens 3 rondes)</td>
+<td>Aangenomen fix; anders kan een sterke ronde het ritueel in één klap
+beslissen.</td>
+</tr>
+<tr>
+<td>C15</td>
+<td><strong>War Cry extra opladen:</strong> plan = na elke misser. Audit
+= hooguit één keer per ronde. Optie B = alleen na mislukte
+bloedstap.</td>
+<td>Hooguit één keer per ronde (sabotage B zet het uit)</td>
+<td>Voorkomt de lus misser, War Cry, nadeel, misser.</td>
+</tr>
+<tr>
+<td>C16</td>
+<td><strong>Spanning bij PC naar 0:</strong> spelers-audit = elke keer.
+Encounter-audit = de eerste keer per PC.</td>
+<td>Eerste keer per PC</td>
+<td>Geen op-en-neer-teller door genezen.</td>
+</tr>
+<tr>
+<td>C17</td>
+<td><strong>Vuurschalen:</strong> “in each corner” (oude J-read-aloud,
+voorstel) of midden op elke wand (fix, kamers J4).</td>
+<td>Midden op de wand. Read-aloud aangepast (“at each of the four
+walls”).</td>
+<td>De tokens in <code>s7_finale.cmpgn</code> staan midden op de wand
+(build leest kamers J4).</td>
+</tr>
+<tr>
+<td>C18</td>
+<td><strong>Verkeerde nis in K:</strong> oude prep = skeletten. Nu =
+geen gevecht.</td>
+<td>Geen skeletten; botten schuiven, box zoemt</td>
+<td>Log 11 dec: geen gevechten buiten J en F.</td>
+</tr>
+<tr>
+<td>C19</td>
+<td><strong>Iris’ Carthago-spoor:</strong> kamers K5 = hanger van de
+godin Tanit aan de tiendhaken in K (staat in MapTool, met clip
+carthage_01). Bogen = Punische steen aan de wand van J als trigger voor
+fragment I-1 (≈ 2:10).</td>
+<td>Beide laten staan: K5 als lore in K. I-1 afspelen aan de wand van J,
+ook als daar geen token staat (vertel de steen). Bij uitloop: I-1 in K
+bij K5.</td>
+<td>K5 bestaat al in de save; de wand van J is het eerste dat geschrapt
+wordt.</td>
+</tr>
+<tr>
+<td>C20</td>
+<td><strong>Mars’ regel tegen “een PC met corruptie 5”:</strong> vervalt
+(iedereen 0).</td>
+<td>Vijf persoonlijke Mars-zinnen, één per PC</td>
+<td>Voorstel uit de bogen.</td>
+</tr>
+<tr>
+<td>C21</td>
+<td><strong>Janus’ knop <code>Voice: Threshold of Janus</code></strong>
+zegt nog “Mars is neither good nor evil… Choose how you cross”. Er is
+geen keuze meer.</td>
+<td>Knop niet gebruiken; lees de vraag uit scène 6</td>
+<td>De oude tekst botst met het besluit van 10 dec.</td>
+</tr>
+<tr>
+<td>C22</td>
+<td><strong>Iris’ oorlog:</strong> oude prep = “ouder dan Rome”. Log 11
+dec = Rome tegen Carthago.</td>
+<td>Carthago</td>
+<td>GM-besluit. Het verbond met Hades blijft oud; haar oorlog is
+Carthago.</td>
+</tr>
+<tr>
+<td>C23</td>
+<td><strong>Julia’s vader:</strong> sessie 3-4 = aan de Rijn.
+Spelerbestand = senator in Rome.</td>
+<td>Senator in Rome</td>
+<td>Spelerbestand wint. De ring in N is van Brutus, niet van de
+Jana’s.</td>
+</tr>
+<tr>
+<td>C24</td>
+<td><strong>Burgerschap:</strong> plan = iedereen wordt <em>civis
+Romanus</em>. Bogen = keuze per PC.</td>
+<td>Keuze per PC</td>
+<td>Ursula, Tanit en Iris komen uit volken die Rome versloeg.</td>
+</tr>
+<tr>
+<td>C25</td>
+<td><strong>Welke save?</strong> Plan en log noemen
+<code>15nov.cmpgn</code>; cheat card ch5 noemt <code>3nov</code>.</td>
+<td><code>s7_finale.cmpgn</code></td>
+<td>Gebouwd vanaf 3nov (15nov mist 2 plaatjes).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="d.-open-vragen-voor-chris-belangrijkste-eerst">D. Open vragen
+voor Chris (belangrijkste eerst)</h2>
+<p>Zonder antwoord geldt de standaard.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Vraag</th>
+<th>Standaard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Spelen we de regels van <strong>2014 of 2024</strong>?</td>
+<td>2014 (DMG 2014; alle DC’s en Mars’ getallen zijn daarop
+gebouwd).</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Tanit naar level 7:</strong> hoe verdelen?</td>
+<td>Bard 6 / Warlock 1 (alternatief Bard 5 / Warlock 2).</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Wanneer gaat de box open?</strong></td>
+<td>Rivia aan het einde van J; het koopje vervalt; Ursula’s DC 14
+dan.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Summon the Fallen</strong> aan of uit?</td>
+<td>Uit (de yochlol-regel vervangt het).</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Stone Golem AC en HP?</strong></td>
+<td>AC 17, HP 178 (en ze vechten toch niet).</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Yochlol</strong> alleen als de groep er bewust langs liep,
+en geen Dretch?</td>
+<td>Ja.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Speer op de steen:</strong> +1 Spanning (plan) of War Cry
+opgeladen (cheat card)?</td>
+<td>+1 Spanning.</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Nachtmodus</strong> (fakkels, Vision NIGHT) aan?</td>
+<td>Uit. Fog met de hand per kamer.</td>
+</tr>
+</tbody>
+</table>
+<p>De drie vragen aan de spelers (Myling’s Rest, Hild’s lied, de
+raadsels van het boslicht) staan in
+<code>s7_bericht_spelers_CONCEPT.md</code>.</p>
+<hr />
+<h2 id="e.-vóór-zondag-in-maptool-kort">E. Vóór zondag in MapTool
+(kort)</h2>
+<ul>
+<li>Laad <code>s7_finale.cmpgn</code>. Loop K → J → F door met de
+knoppen van het paneel.</li>
+<li>Kijk als speler of de hover op Notes werkt.</li>
+<li>Controleer het plaatje van het Mars-token vóór de onthulling (het is
+nu een vrouw met een witte hoofddoek).</li>
+<li>De PC’s staan niet op BloodOmenss: knip en plak ze, of gebruik het
+portal in het paneel.</li>
+<li>PC-tokens naar level 7 en de juiste HP (volgens de bladen; niet
+raden).</li>
+</ul>
+</body>
+</html>

@@ -67,9 +67,11 @@ Tussenstappen (zacht): 0:45 uit de Zuidelijke Gaard · 1:00 op de brug · 1:05 b
 1. **3:15, "Enough".** Is de speer om 3:15 nog heel: Mars laat zijn pilum zakken. Alle open stappen lukken meteen.
    Zit niemand in de zetel: eerst mag iemand vrijwillig gaan zitten, anders wie de speer het laatst aanraakte, anders
    wie het dichtst bij de zetel staat. De volgende slag op het aambeeld lukt vanzelf. **De graad gaat één stap omlaag.**
+
    > *Mars lowers his pilum. He looks at you the way a teacher looks at a slate full of mistakes, and the right answer
    > scratched in at the bottom. "Enough," he says. "Finish it. I am tired of watching you almost."*
 2. **Iedereen neer.** Mars stopt. Iedereen staat op met 1 HP, Spanning wordt minstens 4, Mars valt niet meer aan.
+
    > *The last of you hits the stone. The red light dims, as if it is holding its breath. Mars stands over you and does
    > not strike. "No," he says. "Not like this. I want witnesses, not corpses." He steps back to the altar. "Get up.
    > Finish it, if you can."*
@@ -290,6 +292,7 @@ Na twee verkeerde pogingen zeggen de hoofdmannen het zelf.
 hoofdmannen zeggen het.
 
 **Persoonlijk moment:**
+
 - **Tanit ●:** haar belofte. De hoofdman: *"The stripe on his sleeve was dyed in your mother's city."* Fragment
   **T-2** als de streep genoemd wordt (strookje).
 - **Iris ○:** ze telt de beenfiguurtjes. Fragment **I-2** (strookje).
@@ -297,6 +300,7 @@ hoofdmannen zeggen het.
 - **Ursula ○:** TIWAZ, de god van haar volk.
 
 **Lore-extra's (één zin per object, knop `Lore: link to players`, tier 2 met state Lore2):**
+
 - K1 De tanden (Griekse letters): clip helvetii_01, na History DC 13.
 - K2 Lakonische regel bij de trap: clip sparta_01, alleen Iris.
 - K3 De drie nissen: clip tiwaz_01, na History DC 13 of via Thusnelda.
@@ -380,6 +384,7 @@ tallest, bleeding, asleep."*
 
 **Het kampioensduel (standaard; Ursula ligt voor de hand).** Hij houdt zijn skeletten terug. Hij vecht om gedood te
 worden: **één Dread Spatha per ronde** (+9, 1d8+5 slash + 2d8 necrotic), geen Fear Aura.
+
 - **Het duel stopt na 3 treffers, of na 3 rondes, of als hij onder de helft zakt (75 HP)**, wat het eerst komt.
 - Ursula's grote bijl zit in de box. Standaard vecht ze met haar **francisca** of een geleende gladius.
 - Het Zonnepad loopt parallel: de anderen steken de schalen aan terwijl het duel loopt.
@@ -415,6 +420,7 @@ Wie zijn laatste woorden hoorde: voordeel op de Bloedstap.
 **Na zijn dood:** hartslag `2 double` (A5). De zachte grendel naar F valt weg (zie scène 6).
 
 **Persoonlijk moment:**
+
 - **Ursula ● (1:40-2:05):** het duel en de genadeklap; of laten knielen zonder slag; of een ander laten afmaken.
   Gaf ze hem haar naam of het verhaal van haar moeder: *"They took your mother to Rome too..."* en *"Outlive it."*
   Fragment **U-2** (strookje, alleen in dat geval).
@@ -462,6 +468,7 @@ them close it themselves."*
 answer it inside."*
 
 **Persoonlijk moment:**
+
 - **Julia Jana ● (2:15):** ze legt een Janus-*as*-munt op de drempel: voordeel op haar volgende Wis-save. Fragment
   **J-1** (opgenomen clip).
 
@@ -501,6 +508,7 @@ that glows like a forge. Then he steps out. Armoured, crested in red, a bundle o
 Even a god can be thin."* Laat "You were bought" weg.
 
 **Mars' woorden (vóór initiatief, kosten geen rondes):**
+
 - *"Two hundred years of your peace. Do you know what a god eats in peace? Nothing."*
 - (tegen het plan) *"You will break it? Then break it. I will still be here. War does not need a spear. It needed only you."*
 - Lees **niet** de oude "MORTALS ... now choose"-tekst: er is geen keuze meer. De regel tegen "een PC met corruptie 5"
@@ -535,6 +543,7 @@ box bij initiatief. Daarna sabotage (max −2).
   de zetel: *"I came to the grove to pay a debt with my death. Let me pay it with my life instead."*
 
 **Spanning** (paneel `+1` / `-1`, of token S7 Tension):
+
 - **+1** per mislukte ritueelworp (ook een gemiste aanval tegen AC 10).
 - **+1** de **eerste** keer dat een PC door Mars naar 0 HP gaat (per PC één keer).
 - **+1** per volle ronde waarin stap 2 klaar is en niemand in de zetel zit.
@@ -586,6 +595,7 @@ Frame. He told you."*
 - **Spreuken:** Tiny Hut werkt niet in F. Opgeroepen wezens mogen alleen Help doen.
 
 **Persoonlijke momenten in het ritueel (de juiste minuut):**
+
 - **Eerste rondes, ieder één zin van Mars** (voorstel, check met GM):
   - Iris: *"Seventeen days your city burned. I remember every one of them. Do you?"*
   - Julia Jana: *"Your house kept my doors open for nine hundred years, daughter of Janus. Close them, and see who thanks you."*
@@ -655,6 +665,7 @@ elke naam voor die aanneemt. Augur Cassia zet een klein altaar neer voor wie in 
 staat een bekertje wijn voor Varro's deur.
 
 **Een jaar later.** Vraag eerst de speler: *"Where are you a year later?"* Verzin geen nieuwe feiten. Haakjes:
+
 - **Iris:** Schoon/Duur: haar schaduw loopt naast haar; ze brengt de waarheid naar het juiste oor. Bijna: de schaduw
   wacht nog.
 - **Julia Jana:** ze hield de deur open zo lang ze kon. Haar vader (senator in Rome) en Tanit's bewijs over de purperen
