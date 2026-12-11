@@ -134,7 +134,7 @@ Vercingetorix, ●-momenten in F, epiloog.
 | je twijfelt over een regel uit een ander document | [deel C](#c) |
 | je een fragment wilt voorlezen | [deel F](#fragmenten) |
 | een speler er niet is (of vroeg weg moet) | [A3, ontbreekt er een speler](#a3) |
-| jij het overzicht kwijt bent | [A3, "Mars waits"](#a3) |
+| jij het overzicht kwijt bent | [A3, "Mars waits"](#a3) · [elke ronde in F](#spanning) |
 | spelers een NPC-token niet zien, of alleen zwart | [Onthullen](#tijdplan) |
 | iemand een slimme spreuk probeert (Banishment, Polymorph, Augury, Speak with Dead, vliegen, Zone of Truth ...) | [A7 snelkaart](#a7) |
 | ze lang willen rusten, of nog een short rest na J | [Pauze](#pauze) |
@@ -805,6 +805,16 @@ box bij initiatief. Daarna sabotage (max −2).
   razernij), of de bijl houden.
 - Thusnelda in F (als hij meekwam): hij zingt; **één ritueelworp per ronde krijgt voordeel**. Hij mag zich melden voor
   de zetel: *"I came to the grove to pay a debt with my death. Let me pay it with my life instead."*
+
+**Elke ronde in F, in deze volgorde** (ronde 14; alleen een geheugensteun, geen nieuwe regels):
+
+1. Begin van de ronde: is het na 3:15 en de vorige ronde klaar? Dan [A4.1](#a4). T1 alleen als je hem wilt (initiatief 20).
+2. Een speler doet een ritueelworp: gelukt = `Lock chain` of Ritual step `next`; mislukt = `Tension +1`, en War Cry
+   mag die ronde één keer extra opladen (niet als sabotage B gedaan is).
+3. Mars' beurt: eerst War Cry (recharge 5-6), dan Pilum op wie het laatst aan het ritueel werkte. Hooguit 2 per PC,
+   nooit op wie neer ligt of in de zetel zit. Gaat een PC voor het eerst naar 0: `Tension +1`.
+4. Legendary (2 / 2 / 1 per fase) na de beurt van een ander, op een ander.
+5. Eind van de ronde: stap 2 is af (niet in deze ronde) en de zetel is leeg = `Tension +1`. Spanning 6 = [A4.3](#a4).
 
 []{#spanning}**Spanning** (paneel `+1` / `-1`, of token S7 Tension):
 
