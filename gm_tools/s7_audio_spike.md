@@ -7,12 +7,12 @@ niets in Chris' profiel). Geen audio, geen `.cmpgn` en geen screenshots in git.
 
 | Wens | Lukt het? | Hoe |
 |---|---|---|
-| Popup alleen voor de speler die klikt | **Ja, getest** (2 clients) | `[dialog5(...)]` draait op de computer van wie klikt |
+| Popup alleen voor de speler die klikt | **Ja, getest** (GM + 1 speler; geen 2e speler getest) | `[dialog5(...)]` draait op de computer van wie klikt |
 | Tekst in de popup | **Ja, getest** | token-**Notes** (ingebouwd veld) |
 | Plaatje uit de save | **Ja, getest** | **Portrait** (of tokenplaatje) via `asset://` |
 | Knop "Listen / Read to me" | **Ja, getest**, alleen de klikker hoort het | ingebouwde `playStream()` |
 | Geluid **in** de save (zonder hosting) | **Nee** | kan niet in 1.18.8, zie hieronder |
-| Kennis-tier 2 pas na vrijgeven | **Ja, getest** | **GM Notes** + een **token state** |
+| Kennis-tier 2 pas na vrijgeven | **Ja, getest** (state uit: verborgen, state aan: zichtbaar) | **GM Notes** + een **token state** |
 | Lore op monsters zonder stats | **Ja, getest** | popup toont alleen naam, Notes, tier-tekst, plaatje |
 
 Het belangrijkste: **het geluidsbestand kan niet in de campagne zitten.** Het moet als bestand op de
@@ -69,8 +69,11 @@ Stappen op de speler-computer (3 keer gedraaid, 2 keer met volledige meting):
    - `MT-PLAYER`: geluidsstroom opgenomen (23 s). Vergelijking met Chris' clip: correlatie **0,97** en **0,96**
      (twee runs); `volumedetect` max -12,3 dB. Het is dus echt de clip.
    - `MT-GM`: **geen enkele geluidsstroom** in 300 s. De GM hoort niets.
-6. Tier 2 stond in de GM Notes. De speler zag die tekst alleen omdat de state aan stond (`unlocked=1`).
-   De GM-only tekst ("HP 99 AC 17 secret plan") stond **niet** in de popup (`stats_in_page=0`).
+6. Tier 2 stond in de GM Notes. Met de state **aan** zag de speler de tier-2-zin (`unlocked=1`).
+   Extra run met de state **uit**: `unlocked=0 tier2_in_page=0`, tekst korter (130 i.p.v. 187 tekens),
+   plaatje en Listen werkten nog (`listen r=1`, geluid bij MT-PLAYER). De GM-only tekst ("HP 99 AC 17 secret plan") stond **niet** in de popup (`stats_in_page=0`).
+
+Controle van de test-save met `scripts/maptool/cmpgn_inspect.py --check`: geen fouten (exit 0).
 
 **Niet gelukt:** een screenshot van de popup. Spectacle gaf vanaf 18:20 een helemaal wit scherm terug.
 Het bewijs is dus het log plus de geluidsopname, geen plaatje.
@@ -182,6 +185,14 @@ Valkuilen die ik tegenkwam:
   Niet getest, want ik zet niets online. Een openbare link naar Chris' stem is een keuze voor Chris.
 - **Formaat**: WAV is getest. MP3 werkt niet op Chris' Fedora (ffmpeg 8).
 - De popup is "temporary": weg na opnieuw laden van de campagne.
+- **Tier 2 geldt per token, niet per speler.** Zet de GM de state aan, dan ziet **elke** speler die
+  klikt tier 2. De DC 13/15/17-tiers in `knowledge.qmd` zijn per personage; dat kan dit sjabloon nog niet.
+  (Kan later: bijvoorbeeld een lijst met spelernamen in een token-eigenschap. Niet gebouwd.)
+- **Macroknop op het object en "spelers mogen bewerken":** als spelers een macroknop mogen bewerken, is die
+  knop niet "trusted". Dat maakt hier weinig uit: de knop roept alleen `lore@lib:...` aan, en die add-on-macro
+  draait trusted (getest: hij las GM Notes bij een speler). Wel kan een speler zo'n knop aanpassen om een
+  ander token-id mee te geven. Advies: zet "Allow players to edit macro" **uit**. Alleen in de broncode
+  bekeken, niet getest.
 
 ## 7. Advies
 
