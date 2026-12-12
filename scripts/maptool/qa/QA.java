@@ -134,7 +134,9 @@ public class QA {
           log("RM done " + q[1]); } catch (Throwable t) { log("RM ERR " + t); } }).start(); break;
       case "watch": new net.rptools.maptool.events.MapToolEventBus().getMainEventBus().register(new Object() {
           @com.google.common.eventbus.Subscribe void a(net.rptools.maptool.model.zones.TokensAdded e) { for (Token t : e.tokens()) log("EV added " + t.getName() + " " + t.getId() + " zone=" + e.zone().getName()); }
-          @com.google.common.eventbus.Subscribe void r(net.rptools.maptool.model.zones.TokensRemoved e) { for (Token t : e.tokens()) log("EV removed " + t.getName() + " " + t.getId() + " zone=" + e.zone().getName()); } });
+          @com.google.common.eventbus.Subscribe void r(net.rptools.maptool.model.zones.TokensRemoved e) { for (Token t : e.tokens()) log("EV removed " + t.getName() + " " + t.getId() + " zone=" + e.zone().getName()); }
+          // round 15: every token update this client receives or makes (setLibProperty, moves, ...). Used to count load-time writes while others connect.
+          @com.google.common.eventbus.Subscribe void c(net.rptools.maptool.model.zones.TokensChanged e) { for (Token t : e.tokens()) log("EV changed " + t.getName() + " zone=" + e.zone().getName()); } });
         log("watching"); break;
       case "zones": ui(() -> { StringBuilder sb = new StringBuilder(); ZoneRenderer cur = MapTool.getFrame().getCurrentZoneRenderer();
           for (ZoneRenderer r : MapTool.getFrame().getZoneRenderers()) sb.append(r.getZone().getName()).append("=").append(r.getZone().isVisible() ? "visible" : "HIDDEN").append("; ");

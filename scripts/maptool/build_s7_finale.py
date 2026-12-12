@@ -4,7 +4,7 @@
   python3 scripts/maptool/build_s7_finale.py                       # all steps
   python3 scripts/maptool/build_s7_finale.py --work /tmp/x --steps 1,2
   python3 scripts/maptool/build_s7_finale.py --fresh --dst /tmp/x/s7.cmpgn --work /tmp/x   # scratch rebuild, real save untouched
-  Steps 11 and 12 are s7_fixes_r8.py and s7_fixes_r13.py (QA rounds 8/10 and 13), so --fresh reproduces the played save.
+  Steps 11, 12 and 13 are s7_fixes_r8.py, s7_fixes_r13.py and s7_fixes_r15.py (QA rounds 8/10, 13 and 15), so --fresh reproduces the played save.
 
 MapTool must be CLOSED for s7_finale.cmpgn (it is rewritten). 3nov.cmpgn / 15nov.cmpgn are only read.
 Every step: back up the current s7_finale.cmpgn to <work>/s7_finale.step<N-1>.cmpgn, write the new file,
@@ -1164,14 +1164,22 @@ def step12_fixes_r13(s, work, log):
     return s7_fixes_r13.patch(s, log, sys.modules[__name__])
 
 
+def step13_fixes_r15(s, work, log):
+    """Round 15 fix (s7_fixes_r15.py): lib onCampaignLoad macros no longer write lib properties on player clients
+    (those writes raced with other players' connects: NullPointerException "zone" is null)."""
+    sys.path.insert(0, str(HERE))
+    import s7_fixes_r15
+    return s7_fixes_r15.patch(s, log)
+
+
 STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner, 8: step8_atmosphere, 9: step9_handouts, 10: step10_fixes,
-         11: step11_fixes_r8, 12: step12_fixes_r13}
+         11: step11_fixes_r8, 12: step12_fixes_r13, 13: step13_fixes_r15}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default=os.environ.get("S7_WORK", "/tmp/s7_build"))
-    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9,10,11,12")
+    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9,10,11,12,13")
     ap.add_argument("--fresh", action="store_true", help="start again from 3nov.cmpgn")
     ap.add_argument("--dst", help="write here instead of Maptool/campaigns/5e/s7_finale.cmpgn (scratch rebuild)")
     a = ap.parse_args()
