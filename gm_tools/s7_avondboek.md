@@ -1357,6 +1357,14 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 
 ## E. Vóór zondag in MapTool (kort) {#e}
 
+- **Save van 12 dec laat (md5 `cda33934`, ronde 17-19 + verwijderd in MapTool zelf):** objecten heten nu leesbaar
+  ("The slab (J1)"), spelersteksten zijn langer (Engels), **alle GM-notes zijn Engels**. **Deuren zijn weg** (alle 11
+  ActionPads verwijderd; de oude zuidpoort van A is een vaste muur). **Verwijderd:** naga's, golems, yochlol, Aderloper,
+  Shadow Demon, glabrezu. **Mars staat midden in F** tussen de vier winches. **Iris** staat verborgen op de GM-laag (4
+  kaarten). Ritueel-paneel: sabotage I = de pomp (−1 Spanning), stap 3 = "Doorkeeper's post, then anvil or plough", geen
+  gave van Iris. Getest: `--check` PASS, 0 kapotte verwijzingen, spelerstest: een speler ziet bij hover géén notes of
+  GM-notes. *View as player* in je GM-scherm toont ze wel (je blijft GM); dat is geen lek.
+
 - **Save van 12 dec avond (md5 `d0a00d3b`, ronde 16):** knoppen van de geschrapte monsters heten nu `(GESCHRAPT) ...`
   (niet klikken); `Onthul: Mars (de oorlogsgod)`; Vercingetorix' `Voice: Final Death` eindigt op Gergovia; de
   oorlogsgod-stemmen (`Voice: Challenge`, `Voice: Chained Roar`) zijn nieuw; `Mars phase 1` noemt de wolven, T2 en DC 16.
