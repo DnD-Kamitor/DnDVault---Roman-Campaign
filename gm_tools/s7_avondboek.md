@@ -1357,6 +1357,10 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 
 ## E. Vóór zondag in MapTool (kort) {#e}
 
+- **Drempelzegel (md5 `f1d41e05`):** een onzichtbaar token *Threshold Seal (J-F)* op de GM-laag blokkeert lopen én zicht
+  door de deur J→F (waar Janus staat). Spelers kunnen F dus niet in vóór Janus' uitdaging. Na de uitdaging: Janus
+  selecteren, knop `Open the threshold (removes seal)` (of het zegel-token wissen). Getest in MapTool: knop haalt het
+  zegel weg. De zuidkamers (A-E) en G liggen achter F en komen pas na F (keuze 12 dec: Mars niet te vroeg).
 - **Save van 12 dec laat (md5 `cda33934`, ronde 17-19 + verwijderd in MapTool zelf):** objecten heten nu leesbaar
   ("The slab (J1)"), spelersteksten zijn langer (Engels), **alle GM-notes zijn Engels**. **Deuren zijn weg** (alle 11
   ActionPads verwijderd; de oude zuidpoort van A is een vaste muur). **Verwijderd:** naga's, golems, yochlol, Aderloper,
