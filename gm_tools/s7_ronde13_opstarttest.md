@@ -15,7 +15,8 @@ lang: nl
 
 Er is één voorwaarde: **laat spelers één voor één verbinden.** Verbonden er twee binnen een paar seconden, dan kreeg
 de laatste een foutvenster (*An unexpected error has occurred*, `NullPointerException ... "zone" is null`). Dat
-gebeurde twee keer van de twee pogingen. Eén speler alleen gaf geen fout (4,0 s). Dit staat nu bovenaan het avondboek.
+gebeurde twee keer van de twee pogingen. **Ronde 13 heeft dit niet veroorzaakt.** Dezelfde test op de save van vóór deze ronde (md5 9b2ed7cb) gaf
+dezelfde fout bij speler 4. Het is een MapTool-race bij gelijktijdig verbinden. Eén speler alleen gaf geen fout (4,0 s). Dit staat nu bovenaan het avondboek.
 
 **Eindsave md5: `8d7b29efdb068a7723958726551feb4f`**. Die staat in `Maptool/campaigns/5e/s7_finale.cmpgn` en in
 `DnDVault-Roman-Private/saves/s7_finale.cmpgn`. Op chris-mainmachine staat hij **nog niet**, want die was de hele
@@ -23,13 +24,15 @@ nacht offline (zie onder).
 
 ## NIET GEVERIFIEERD
 
-- **chris-mainmachine**: offline (Tailscale: "offline, last seen 2h ago"; ssh time-out, 4 pogingen). Save, prefs
+- **chris-mainmachine**: offline (Tailscale: "offline, last seen 2h ago"). Ssh gaf een time-out bij 4 pogingen tussen 02:50 en 03:27. Save, prefs
   en strict-vinkje zijn daar niet gezet en niet getest. De drie stappen staan hieronder.
 - De launcher `/opt/maptool/bin/MapTool` crasht op deze laptop nog steeds met een segfault (bekend sinds 10 dec,
   `MAPTOOL-HANDBOEK.md`). De test liep daarom via Java 21 met dezelfde jars en dezelfde `MapTool.cfg`-opties. Speel je
   zondag op deze laptop, dan is dat de noodroute. Het KDE-menu heb ik niet getest.
-- De verbindfout bij tegelijk verbinden heb ik in de save niet opgelost. Iets in de bibliotheek-tokens wijzigt een token
-  terwijl een andere speler nog laadt. De omweg (één voor één verbinden) is wel getest.
+- De verbindfout bij tegelijk verbinden heb ik niet opgelost. Een client krijgt een tokenbericht voor een kaart die hij
+  nog niet heeft geladen. Die fout zat al in de oude save. De omweg (één voor één verbinden) is wel getest.
+- Dat de GM de toevoeging uit *GM Name* in beeld ziet, heb ik niet met een screenshot gecontroleerd. Wel gezien: spelers
+  zien hem niet in `/me`.
 - Na **Close** op het foutvenster werkte Ursula's venster verder (titel `[s7_finale]-Fort Vindula`). Of alles
   daarna goed ging, heb ik voor die client niet apart nagelopen.
 - Scène 4 en verder zijn in deze ronde niet doorgespeeld (wel de losse knoppen hieronder).
@@ -45,7 +48,7 @@ keer niets meer (getest: twee keer na elkaar geeft dezelfde md5).
 | 2a | Golem Slam: "Multiattack 2. Multiattack 2." | Eén keer (6 golems) | GM-chat: `Multiattack 2. AC 17, HP 178 (SRD).` |
 | 2b | War Cry en Fear Aura vroegen spelers altijd om een save, ook als ze niet opgeladen waren | Recharge-worp (d6, 5-6) alleen in de GM-chat, met READY/not ready. Bij War Cry staan de avondboek-regels erbij, bij Fear Aura "eerste keer altijd opgeladen". Spelers zien één vaste sfeerregel | 6× War Cry + 4× Fear Aura: GM zag worpen 1,1,2,2,3,3,3,3,6,6 (2× READY). Spelers zagen 10× alleen *"Mars draws a breath that makes the chains shiver."* / *"... turns his dead gaze across the hall."* |
 | 3 | Avondboek: "geen lore-token" bij I1, T2 en de winches. Klopt niet, en I1 lekte | I1 (`pump_01`, alleen Iris) had de knop die tier 2 voor iedereen opent, net als K2/K5 in ronde 8. Nu staat er `Lore: Iris-only text (GM)`. Avondboek-regels I1, T2 en winches herschreven, HTML opnieuw gemaakt met de pandoc-regel van ronde 9 (eerst getest: oude .md gaf een byte-gelijke HTML) | GM-chat: "ALLEEN IRIS ..." + de tekst. Spelerchat leeg |
-| 4 | `/me` toonde GM-namen: "Glabrezu (bargain only)", "Yochlol (optional)", "Janus (Threshold Vision)", "Thusnelda (if with the party)" | Naam schoon (Glabrezu, Yochlol, Janus, Thusnelda). De toevoeging staat nu in *GM Name*, alleen voor jou. Alle verwijzingen in de save gezocht: 4 in de Onthul-knoppen, ook de glabrezu-verberging in de Mars-knop. QA-scripts en avondboek bijgewerkt | Alle 8 Onthul-knoppen: "Onthuld op ...", geen "niets". Na `Onthul: Mars` staat de glabrezu weer verborgen. Spelerchat: *"Glabrezu lunges ..."*, *"Janus Janus speaks ..."*, *"Thusnelda: ..."*, *"Yochlol lashes out ..."* |
+| 4 | `/me` toonde GM-namen: "Glabrezu (bargain only)", "Yochlol (optional)", "Janus (Threshold Vision)", "Thusnelda (if with the party)" | Naam schoon (Glabrezu, Yochlol, Janus, Thusnelda). De toevoeging staat nu in het veld *GM Name* van het token. Alle verwijzingen in de save gezocht: 4 in de Onthul-knoppen, ook de glabrezu-verberging in de Mars-knop. QA-scripts en avondboek bijgewerkt | Alle 8 Onthul-knoppen: "Onthuld op ...", geen "niets". Na `Onthul: Mars` staat de glabrezu weer verborgen. Spelerchat: *"Glabrezu lunges ..."*, *"Janus Janus speaks ..."*, *"Thusnelda: ..."*, *"Yochlol lashes out ..."* |
 | 5 | Reparaties ronde 8 en 13 zaten niet in het bouwscript | `build_s7_finale.py` stap 11 (`s7_fixes_r8`) en 12 (`s7_fixes_r13`) zitten nu in de standaardstappen. Nieuw: `--dst` voor een bouw in een kladmap | Bouw vanaf `3nov.cmpgn` via de echte CLI is gelijk aan de eindsave: 805 tokens, 0 verschillen in naam, laag, zichtbaarheid, Notes, GM Notes, eigenschappen, macro's, kaart-zichtbaarheid, bibliotheek en assets. `cmpgn_diff` vindt alleen 107 tokens die bij elke bouw een nieuwe GUID krijgen, op dezelfde plek |
 | 6 | Hover-Notes met GM-info op zichtbare tokens | Eburwin, Folkmar (aanval, holmgang) en 13× Syrian Archer (tactiek) zijn naar GM Notes verplaatst. Scan opnieuw met een gerepareerd filter (in mijn eerste scan telde "zichtbaar" niet mee) | 263 zichtbare tokens met Notes. Over: 3 handouts met het woord "secret", en dat is verhaal dat de groep al kent |
 
@@ -79,17 +82,24 @@ Klik eerst op de titel van het paneel. Dat staat nu in het avondboek.
 
 ## chris-mainmachine (offline): 3 stappen voor Chris
 
-Doe dit op de mainmachine **met MapTool dicht**:
+Doe dit met MapTool **dicht** op de mainmachine.
 
-1. **Save erheen**: `cd ~/dnd/DnDVault---Roman-Campaign && git pull`. Kopieer daarna
-   `DnDVault-Roman-Private/saves/s7_finale.cmpgn` (na `git pull` + `git lfs pull` in die repo) naar
-   `~/dnd/DnDVault---Roman-Campaign/Maptool/campaigns/5e/`. Bewaar de oude eerst als `s7_finale.oud.cmpgn`.
-2. **Controleer**: `md5sum Maptool/campaigns/5e/s7_finale.cmpgn` moet `8d7b29efdb068a7723958726551feb4f` geven.
-3. **MapTool starten, File > Start Server**: vink **Strict token ownership** aan en klik OK. MapTool onthoudt dat vinkje
-   voor de volgende keer. Vraagt MapTool om een update, kies dan "niet nu".
+1. **Save erheen.** Vanaf deze laptop, als de mainmachine aan staat:
+   `ssh chris@100.79.1.98 'cd ~/dnd/DnDVault---Roman-Campaign/Maptool/campaigns/5e && cp -p s7_finale.cmpgn s7_finale.oud.cmpgn'`
+   en daarna
+   `scp ~/Nextcloud/Github/DnDVault---Roman-Campaign/Maptool/campaigns/5e/s7_finale.cmpgn chris@100.79.1.98:dnd/DnDVault---Roman-Campaign/Maptool/campaigns/5e/`.
+   (Of op de mainmachine zelf: `git pull` en `git lfs pull` in `DnDVault-Roman-Private`, en dan `saves/s7_finale.cmpgn`
+   kopiëren.) Controleer met `md5sum`: het moet `8d7b29efdb068a7723958726551feb4f` zijn.
+2. **Geen update-vraag bij het starten.** Op de mainmachine:
+   `cp ~/.java/.userPrefs/MapTool/prefs/prefs.xml ~/.java/.userPrefs/MapTool/prefs/prefs.xml.bak` en dan
+   `grep -q skipAutoUpdate ~/.java/.userPrefs/MapTool/prefs/prefs.xml || sed -i 's|</map>|  <entry key="skipAutoUpdate" value="true"/>\n</map>|' ~/.java/.userPrefs/MapTool/prefs/prefs.xml`.
+   Dit is dezelfde instelling als op deze laptop.
+3. **Strict aan.** Start MapTool, open de save en kies File > Start Server. Vink **Strict token ownership** aan en klik
+   OK. MapTool onthoudt het vinkje voor de volgende keer.
 
-Er draaide een synchronisatie-lus van een eerdere ronde (`scratchpad/qa/sync_remote.sh`). Die zet de save
-automatisch over zodra de mainmachine online komt. Komt hij online, controleer dan toch stap 2.
+Er draait nog een synchronisatie-lus van een eerdere ronde (`scratchpad/qa/sync_remote.sh`, gestart om 02:35). Die
+probeert elke minuut de save over te zetten, met eerst een backup daar. Na 240 pogingen stopt hij, ongeveer om 07:00 op
+12 dec. Hij doet alleen stap 1, niet stap 2 en 3. Controleer de md5 dus altijd zelf.
 
 ## Commits
 

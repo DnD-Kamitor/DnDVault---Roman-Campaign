@@ -19,7 +19,7 @@ buiten J en F. Aan tafel: Iris, Julia Jana, Tanit, Rivia, Ursula (Brian speelt n
 **Server starten:** File > Start Server. Het vinkje **Strict token ownership** moet aan staan (sinds 12 dec standaard aan in je instellingen). Zonder dat vinkje zien spelers bij hover HP/AC van NPC's en kunnen ze NPC's slepen.
 
 **Spelers één voor één laten verbinden** (opstarttest 13 dec): verbinden er twee tegelijk, dan kreeg de laatste een venster
-*An unexpected error has occurred* (`NullPointerException ... "zone" is null`). Wacht tot *"Naam has connected"* in de chat
+*An unexpected error has occurred* (NullPointerException, "zone is null"; zat ook al in de save van vóór 13 dec). Wacht tot *"Naam has connected"* in de chat
 staat voor de volgende verbindt. Komt het venster toch: speler klikt **Close** en verbindt zo nodig opnieuw (alleen verbonden: geen fout).
 Klik in het **S7 Ritual**-paneel eerst één keer op de titel van het paneel; de eerste klik op een link werd in de test soms gemist.
 
@@ -468,7 +468,7 @@ dreamed this road."*
 
 **MapTool:** BloodOmenss. Paneel **Show players room**: `K`. Fog: alleen K is open. Hartslag `0 slow` (A5).
 Tokens: de twee hoofdmannen (**Chieftain Wraith 1** en **2**, GM-laag: zichtbaar maken bij binnenkomst), de drie nissen.
-Kwam Thusnelda mee: token **Thusnelda** (BloodOmenss; GM ziet de toevoeging *if with the party*) staat al in K, ook zichtbaar maken. Op elk object: knop `Lore: link to players`.
+Kwam Thusnelda mee: token **Thusnelda** (BloodOmenss; "if with the party" staat nu in het veld GM Name van het token) staat al in K, ook zichtbaar maken. Op elk object: knop `Lore: link to players`.
 
 **DC's:**
 
