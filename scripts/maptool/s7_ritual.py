@@ -228,7 +228,8 @@ def ract_mts():
              '[h: broadcast("<b>Portal</b> skull hill to K: " + if(moved == "", "<b>no PC tokens found on ' + FORT + '; nothing moved, views unchanged.</b>", moved), "gm")][h: cm = ' + M + ']};{}]')
     # room view
     rooms = ";".join(f"{r}:{x}:{y}" for r, (x, y) in ROOMS.items())
-    L.append('[h, if(a == "look"), code: {[h: rr = "' + rooms + '"][h: x0 = 0][h: y0 = 0]'
+    # R13: BloodOmenss starts hidden from players (no spoiler of K before the portal); showing a room reveals the map
+    L.append('[h, if(a == "look"), code: {[h: setMapVisible(1, ' + M + ')][h: rr = "' + rooms + '"][h: x0 = 0][h: y0 = 0]'
              '[h, foreach(e, rr, "", ";"), code: {[h, if(listGet(e, 0, ":") == v): x0 = number(listGet(e, 1, ":"))][h, if(listGet(e, 0, ":") == v): y0 = number(listGet(e, 2, ":"))]}]'
              '[h: execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", x0, "y", y0)), 0, "all")]'
              '[h: broadcast("<b>View</b>: everyone looks at room " + v + ".", "gm")]};{}]')

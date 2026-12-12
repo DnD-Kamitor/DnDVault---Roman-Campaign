@@ -3,6 +3,8 @@
 
   python3 scripts/maptool/build_s7_finale.py                       # all steps
   python3 scripts/maptool/build_s7_finale.py --work /tmp/x --steps 1,2
+  python3 scripts/maptool/build_s7_finale.py --fresh --dst /tmp/x/s7.cmpgn --work /tmp/x   # scratch rebuild, real save untouched
+  Steps 11 and 12 are s7_fixes_r8.py and s7_fixes_r13.py (QA rounds 8/10 and 13), so --fresh reproduces the played save.
 
 MapTool must be CLOSED for s7_finale.cmpgn (it is rewritten). 3nov.cmpgn / 15nov.cmpgn are only read.
 Every step: back up the current s7_finale.cmpgn to <work>/s7_finale.step<N-1>.cmpgn, write the new file,
@@ -1147,15 +1149,35 @@ def step10_fixes(s, work, log):
     return s7_fixes.step10(s, work, log, sys.modules[__name__])
 
 
-STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner, 8: step8_atmosphere, 9: step9_handouts, 10: step10_fixes}
+def step11_fixes_r8(s, work, log):
+    """Round 8/10 fixes (s7_fixes_r8.py): audio paths out of player chat, Lair /me, Summon line, Iris-only K2/K5."""
+    sys.path.insert(0, str(HERE))
+    import s7_fixes_r8
+    return s7_fixes_r8.patch(s, log)
+
+
+def step12_fixes_r13(s, work, log):
+    """Round 13 fixes (s7_fixes_r13.py): BloodOmenss hidden until portal/room view, recharge rolls, I1 Iris-only,
+    clean token names, GM text out of player Notes. Gets this module so the library lands in *our* extra_files."""
+    sys.path.insert(0, str(HERE))
+    import s7_fixes_r13
+    return s7_fixes_r13.patch(s, log, sys.modules[__name__])
+
+
+STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner, 8: step8_atmosphere, 9: step9_handouts, 10: step10_fixes,
+         11: step11_fixes_r8, 12: step12_fixes_r13}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default=os.environ.get("S7_WORK", "/tmp/s7_build"))
-    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9,10")
+    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9,10,11,12")
     ap.add_argument("--fresh", action="store_true", help="start again from 3nov.cmpgn")
+    ap.add_argument("--dst", help="write here instead of Maptool/campaigns/5e/s7_finale.cmpgn (scratch rebuild)")
     a = ap.parse_args()
+    global DST
+    if a.dst:
+        DST = Path(a.dst).resolve()
     work = Path(a.work)
     work.mkdir(parents=True, exist_ok=True)
     if a.fresh or not DST.exists():

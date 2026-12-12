@@ -463,7 +463,7 @@ dreamed this road."*
 
 **MapTool:** BloodOmenss. Paneel **Show players room**: `K`. Fog: alleen K is open. Hartslag `0 slow` (A5).
 Tokens: de twee hoofdmannen (**Chieftain Wraith 1** en **2**, GM-laag: zichtbaar maken bij binnenkomst), de drie nissen.
-Kwam Thusnelda mee: token **Thusnelda (if with the party)** staat al in K, ook zichtbaar maken. Op elk object: knop `Lore: link to players`.
+Kwam Thusnelda mee: token **Thusnelda** (BloodOmenss; GM ziet de toevoeging *if with the party*) staat al in K, ook zichtbaar maken. Op elk object: knop `Lore: link to players`.
 
 **DC's:**
 
@@ -561,7 +561,7 @@ yochlol in F).
 > it, pressed against its skin, something with too many limbs turns over in its sleep. Every few heartbeats the whole
 > room pulls tight, and the veins in the floor run red towards the west.*
 
-**MapTool:** paneel **Show players room**: `I`. Token *Yochlol (optional)* (GM-laag; staat op 68 HP, zet hem op 40 als hij in het ritueel komt), Aderloper (GM-laag).
+**MapTool:** paneel **Show players room**: `I`. Token *Yochlol* (GM-laag; staat op 68 HP, zet hem op 40 als hij in het ritueel komt), Aderloper (GM-laag).
 
 **Regels:** één actie met vuur (fakkel, lampolie, vuurspreuk) of radiant (Guiding Bolt, Sacred Flame): de pilaar brandt
 weg, geen worp (sabotage I). Alleen gewone wapens: AC 10, 30 HP. Wie het binnen 10 ft doet: één Slam +6, 1d6+2 + 3d6
@@ -573,7 +573,7 @@ erbij met **40 HP en 1 Slam** (+6, 1d6+2 + 3d6 gif), en Mars verliest 1 legendar
 **Aderloper (vein-crawler, voorstel):** DC 12 Dex of gegrepen, 1d6 necrotic; sterft aan vuur, radiant of 5 schade.
 Wordt I niet bezocht, dan geen Aderloper (zelfde reden als C5). (check met GM)
 
-**Lore-extra's:** I1 de pilaar (pump_01, alleen Iris; geen lore-token in de save: lees de tekst uit `s7_kamers.html` zelf voor) · I2 de bronzen schaal (patera_01, open) · I3 de aderknoop (geen clip; sabotage I3).
+**Lore-extra's:** I1 de pilaar (pump_01, alleen Iris; token `S7_Obj_I1_Pillar`, knop `Lore: Iris-only text (GM)`: de tekst komt alleen in jouw chat, lees hem voor aan Iris of stuur hem met /w) · I2 de bronzen schaal (patera_01, open) · I3 de aderknoop (geen clip; sabotage I3).
 
 **Schrappen bij uitloop:** de hele kamer (stap 1 van A2).
 
@@ -651,7 +651,7 @@ daarna as. Het verhaal stopt niet op een weigering; F gaat open.
 **Willen ze hem meenemen:** hij kan J niet uit; de baar houdt hem. *"Two hundred years I have tried that door."*
 (check met GM)
 
-**Volledig gevecht** alleen als de groep weigert te praten: CR 11, AC 18, HP 150, 3 aanvallen, Fear Aura (DC 15 Wis),
+**Volledig gevecht** alleen als de groep weigert te praten: CR 11, AC 18, HP 150, 3 aanvallen, Fear Aura (DC 15 Wis; knop rolt de recharge alleen in jouw chat, jij zegt de save),
 `Command the Fallen (1/day)` (1d4 skeletten), Relentless. Gebruik **niet** het token *Vercingetorix the Red*. Valt het vol
 gevecht te makkelijk uit (Twilight Sanctuary, Spirit Guardians): de knop `Legendary: Spatha (1), full fight only` geeft
 hem één extra Dread Spatha aan het eind van de beurt van een ander (nooit in het duel; check met GM).
@@ -715,7 +715,7 @@ staat: Mars verschijnt nog niet, het altaar gloeit alleen; de zetel en de winche
 > *"Child of my house. You came the long way." Then, to all of you, both voices a breath apart: "A door closes from one
 > side. Who will stand on the far side?"*
 
-**MapTool:** token **Janus (Threshold Vision)** (staat in de inham, GM-laag: zichtbaar maken). De knop `Voice: Threshold of Janus` toont sinds 12 dec precies deze tekst. Lees
+**MapTool:** token **Janus** (op BloodOmenss; staat in de inham, GM-laag: zichtbaar maken). De knop `Voice: Threshold of Janus` toont sinds 12 dec precies deze tekst. Lees
 de vraag hierboven.
 
 **Gevolg:** een eerlijk antwoord (een naam, of "we don't know yet, but someone will") = de deur gaat open en Julia Jana
@@ -733,7 +733,7 @@ answer it inside."*
   **J-1** (opgenomen clip).
 
 **Lore-extra:** T1 de kerfstokken (chieftains_01, na History DC 13 of via Thusnelda; ook terugvaloptie voor het
-Bloedstap-voordeel) · T2 de kloof (cleft_01, open; geen lore-token in de save: lees de tekst uit `s7_kamers.html` zelf voor).
+Bloedstap-voordeel) · T2 de kloof (cleft_01, open; token `S7_Obj_T2_Cleft`, knoppen `Lore: link to players` en `Lore: tier 2 on/off`).
 
 **F, aankomst (lees voor):**
 
@@ -752,7 +752,7 @@ Bloedstap-voordeel) · T2 de kloof (cleft_01, open; geen lore-token in de save: 
 Hij biedt: Ursula vrij van de bijl, Rivia haar box-fout ongedaan, iedereen burgerschap, rang, de stem van een dode
 vriend. Prijs altijd: open de box, laat de speer liggen. **Aannemen:** de box gaat open (Ursula's DC 14 nu), die PC
 krijgt 2 corruptie, het ritueel begint met **+1 Spanning**. **Weigeren of aanvallen:** duisternis, en Mars trekt hem
-het licht in. Nooit uitvechten. Token *Glabrezu (bargain only)*: knoppen `Pincer (part of Multiattack)`, `Fist (part of Multiattack)` (niet nodig).
+het licht in. Nooit uitvechten. Token *Glabrezu*: knoppen `Pincer (part of Multiattack)`, `Fist (part of Multiattack)` (niet nodig).
 
 **Box nog dicht als het ritueel begint:** openen is één actie binnen 5 ft van het altaar, geen worp; de speer gaat op
 het aambeeld. Ursula's DC 14 valt dan (in razernij valt ze Mars aan). Mars' volgende aanval gaat naar wie de speer
@@ -876,7 +876,8 @@ Frame. He told you."*
 - **War Cry (Recharge 5-6):** binnen 30 ft, DC 18 Wis of frightened 1 minuut (opnieuw redden eind eigen beurt).
   Frightened = nadeel op aanvallen **en** ability checks zolang hij in zicht is. Immuun: Ursula in rage en de drager
   van Myling's Rest. Gaven mogen herrollen. **Extra opladen na een mislukte ritueelworp: hooguit één keer per ronde**
-  (niet als sabotage B gedaan is). Knop `War Cry (recharge 5-6)`.
+  (niet als sabotage B gedaan is). Knop `War Cry (recharge 5-6)`: rolt de d6 alleen in jouw chat (READY of not ready, met
+  deze regels erbij); spelers zien alleen een sfeerregel. Is hij opgeladen, dan zeg jij de save (de GM-regel geeft de tekst).
 - **Legendary:** `Legendary: Pilum Strike (1)` · `Legendary: Divine Presence (1)` (DC 18 Wis of frightened tot eind
   volgende beurt) · `Legendary: Divine Smite (2)` (volgende Pilum-treffer +3d8 radiant, alleen fase 1-2).
   **`(NOT TONIGHT) Summon the Fallen` vanavond niet gebruiken** (zie C6).
@@ -903,7 +904,7 @@ Frame. He told you."*
 - **Ursula:** de bijl en de slag (zie boven).
 
 **Lore-extra's F en G:** F1 de rand met namen (mars_01, na Religion of History DC 13) · F2 de winches (caesar_01,
-open; de Chain Winch-tokens hebben geen lore-knop: lees de tekst uit `s7_kamers.html` zelf voor) · F3 de ijzeren zetel (keepers_01, open) · G1 de kist (keepers_02, open: slinger (zwengel) = voordeel op één winch,
+open; op elke Chain Winch-token: knoppen `Lore: link to players` en `Lore: tier 2 on/off`) · F3 de ijzeren zetel (keepers_01, open) · G1 de kist (keepers_02, open: slinger (zwengel) = voordeel op één winch,
 olie ×2, zalf 2×(2d4+2)) · G3 de tabletten (storeman_01, na History DC 13).
 
 **Schrappen bij uitloop:** niets in het ritueel zelf. Om 3:15 geldt A4, punt 1.
@@ -1034,6 +1035,9 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 - Kijk als speler of de hover op Notes werkt.
 - Controleer het plaatje van het Mars-token vóór de onthulling (het is nu een vrouw met een witte hoofddoek).
 - De PC's staan niet op BloodOmenss: knip en plak ze, of gebruik het portal in het paneel.
+- **BloodOmenss is voor spelers verborgen tot het portal** (sinds 13 dec; anders kon een speler K al vooraf openen). Het
+  paneel-portal `skull hill → K` en `Show players room` maken de kaart zelf zichtbaar. Werkt dat niet: menu **Map**,
+  vinkje **Player Visible** aan terwijl BloodOmenss open staat.
 - PC-tokens staan sinds 12 dec op level 7 (bouwscript, waarden uit `s7_audit_spelers.md`). Vergelijk de HP met de
   bladen van de spelers zelf; niet raden.
 - Controleer op Fort Vindula: twee golems (Large, GM-laag) en drie naga's (GM-laag; twee maak je in scène 2 zelf zichtbaar); de oude save had er 6 en 3.

@@ -212,11 +212,11 @@ CREATURES = {  # avondboek name -> (save token, npcs/*.json)
     "Vercingetorix": ("Vercingetorix, Bound", "vercingetorix_bound"),
     "Stone Golem": ("Stone_Golem 3", "stone_golem"),
     "Bone Naga": ("Bone Naga", "bone_naga"),
-    "Yochlol": ("Yochlol (optional)", "yochlol"),
-    "Glabrezu": ("Glabrezu (bargain only)", "glabrezu"),
+    "Yochlol": ("Yochlol", "yochlol"),
+    "Glabrezu": ("Glabrezu", "glabrezu"),
     "Thusnelda": ("Thusnelda 1", "thusnelda"),
     "Chieftain Wraith": ("Chieftain Wraith 1", "wraith"),
-    "Janus": ("Janus (Threshold Vision)", "janus_threshold"),
+    "Janus": ("Janus", "janus_threshold"),
     "Shadow Demon": ("Shadow Demon", "shadow_demon"),
     "Myling": ("Myling", "myling"),
 }
@@ -232,7 +232,7 @@ def statblock_html():
 
 
 def sec_npcs(S):
-    tok = {t["name"]: t for t in S["tokens"]}
+    tok = {t["name"]: t for t in S["tokens"] if t["map"] != "Handouts"}   # Handouts has its own "Janus" portrait
     sb = statblock_html()
     print("\n== npcs: name | save HP/AC (layer) | npcs json HP/AC | final_statblocks HP/AC | avondboek")
     print("| Wezen | Save-token | Save HP/AC | npcs/*.json HP/AC | final_statblocks HP/AC | Avondboek |")
