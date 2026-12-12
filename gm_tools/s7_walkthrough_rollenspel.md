@@ -70,7 +70,7 @@ lang: nl
   hetzelfde (*"He watches you, and says nothing."*).
 - **Zegt:** *"Again. Always again. Tell me this time is the one that ends it."* · *"Enough. You stood."* ·
   *"With the sun, warrior. Not with iron. Iron has tried."* · de laatste minuut (winches, *"Someone has to stay"*) ·
-  *"Tell me... does Gaul still stand?"*
+  *"Tell me... do the Arverni still light their fires on Gergovia?"*
 - **Dreigen:** zinloos. Voorstel: *"Iron has tried."* Hij wacht gewoon.
 - **Overtuigen:** zon-geraakt wapen laten zien en beloven de speer te breken = hij knielt, geen worp. Suggestion werkt
   (audit).
@@ -115,8 +115,7 @@ lang: nl
 - **Wil:** oorlog, welke ook. De speer is zijn laatste directe lijn. Vernietiging is het enige wat hem uithongert,
   dus hij verzet zich, al zegt hij van niet.
 - **Weet:** ieders wond (zijn vijf zinnen). Het ritueel. Dat hij honger heeft.
-- **Zegt:** *"Two hundred years of your peace. Do you know what a god eats in peace? Nothing."* · *"You will break it?
-  Then break it. I will still be here."* · de vijf persoonlijke zinnen · de drie slotzinnen per graad.
+- **Zegt:** *"Two hundred years of your peace. Do you know what a god eats in peace? Nothing."* · *"No. That spear is the first hand that ever rose against a brother. The spear stays whole."* · de vijf persoonlijke zinnen · de drie slotzinnen per graad.
 - **Dreigen:** voorstel: *"Threats are how my prayers begin."*
 - **Overtuigen:** immuun voor charm en angst; hij onderhandelt niet. **Iris** heeft voordeel op Cha tegen hem
   (Ares-bloed), maar het avondboek zegt niet waarvoor. Voorstel: één keer Persuasion of Intimidation DC 18 met

@@ -51,7 +51,7 @@
   "seconds": 40,
   "unlock": "live",
   "unlock_detail": "Chris live",
-  "text": "The stair ends inside a second skull, smaller than the hill, its teeth picked out in inlaid bone and its eyes three dark niches in the far wall. The floor is a carpet of bones, not scattered but sorted: by size, by age, by people, stacked with a care that took someone years. It smells of cold ash and lamp oil, and somewhere below you something beats, once, slowly. Two empty suits of good Germanic armour stand among the bones, and turn their helmets towards you.",
+  "text": "The stair ends in a round room, and its floor is a second skull, smaller than the hill, teeth picked out in inlaid bone. Around it, bones. Not scattered. Sorted: skulls with skulls, hands with hands, by size and by age, with a care that took someone years. In the far wall, three niches, each cut with one rune. And between you and the niches stand two suits of good Germanic mail with nobody inside them. They turn together. \"Pilgrims,\" says one, in a voice like wind in an empty longhouse. \"You carry his spear. Then you know his name. Answer, and pass.\" \"Both sides feed me, and I belong to neither. I end every feast and begin the next. Name me. Put my rune in the wall.\"",
   "reward": ""
  },
  {
@@ -62,7 +62,7 @@
   "seconds": 32,
   "unlock": "live",
   "unlock_detail": "Chris live",
-  "text": "A long hall, cold as a cellar. In the middle lies a great slab of stone, tilted on its bed, and beside it stands a tall man in rusted Gallic armour. He watches you, and says nothing. At each of the four walls stands an iron fire-bowl, cold, packed with old pitch, a small sun cut into its rim. A crack runs across the floor towards the south, and out of it comes warm air that smells of iron.",
+  "text": "A long hall, its roof low enough to touch. At its centre, a slab of grey stone like a bier, and at each of the four walls an iron fire-bowl, cold, packed with old pitch. He stands at the head of the bier. His armour is Arvernian work two centuries out of fashion, rusted through where a living man would have died ten times over. He is not breathing. He raises his sword, not in threat, but the way a man raises a hand to greet someone he has waited for. \"Again,\" he says, in Latin thick with an accent older than the Empire. \"Always again. Tell me this time is the one that ends it.\"",
   "reward": ""
  },
  {
@@ -84,7 +84,7 @@
   "seconds": 32,
   "unlock": "live",
   "unlock_detail": "Chris live",
-  "text": "The chamber opens around a square altar that glows from inside like a forge-bed, red enough to hurt. Four round pillars stand around it, and at the foot of each a great iron winch, its chain running to a ring in the altar. On the north side waits a chair of black iron with four iron arms. Every red vein in the hill ends here, crawling over the floor towards the altar like roots towards water. The heat presses on your face, and the beat is no longer below you. It is in front of you.",
+  "text": "The god's room is a hoard. Every wall is stacked with what he has taken, layer on layer like the cut side of a quarry: flint and bone at the bottom, then bronze shields, then the eagles of lost legions, then gold that still smells of Carthage, then cheap tally sticks. All of it shines, and all of it is a little too pale, like breath on a cold window. The floor is alive: a carpet of dark red growth, warm, pulsing slowly. Four great winches stand at the foot of four pillars, their chains running in to the open centre of the room and lying slack on the growth. And off to one side, in a drift of dead grain, stands an anvil the size of an ox, black and solid and very real. On the far side, a chair of black iron with four iron arms, open, waiting. Somewhere under all of it, red light, coming up through the cracks in the floor.",
   "reward": ""
  },
  {
@@ -106,7 +106,7 @@
   "seconds": 36,
   "unlock": "live",
   "unlock_detail": "Chris live",
-  "text": "The walls stop being stone. Dark red growth, wet-looking and veined, covers them like ivy on a ruin, and swells into clusters of glossy sacs in three corners of the room. In the middle a single pillar rises, smooth and dark, and inside it, pressed against its skin, something with too many limbs turns over in its sleep. Every few heartbeats the whole room pulls tight, and the veins in the floor run red towards the west.",
+  "text": "The walls stop being stone. Dark red growth, wet-looking and veined, covers them like ivy on a ruin, and swells into clusters of glossy sacs in three corners of the room. In the middle a single pillar rises, smooth and dark, and every few heartbeats the whole room pulls tight, and the veins in the floor run red towards the west. It is not attacking you. It is working.",
   "reward": ""
  },
  {
@@ -270,7 +270,7 @@
   "object": "K2",
   "seconds": 30,
   "unlock": "iris_only",
-  "unlock_detail": "alleen Iris (Lakonisch Grieks)",
+  "unlock_detail": "alleen Iris (Lakonisch Grieks); vervallen zondag",
   "text": "Somewhere in the long wars against Rome, a Greek came north to fight for pay. He spoke the clipped speech of Laconia, where boys were raised to be a wall of shields. He stood in this dark and watched the tribes trade blood with a god, and before he left he scratched one line by the stair, for anyone who could still read it.",
   "reward": ""
  },
@@ -292,7 +292,7 @@
   "object": "K5",
   "seconds": 60,
   "unlock": "iris_only",
-  "unlock_detail": "alleen Iris (haar visioen)",
+  "unlock_detail": "alleen Iris (haar visioen); vervallen zondag",
   "text": "Far to the south, across the sea, there was once a city called Carthage. For a hundred years it fought Rome for the sea itself, and in the end Rome came to its walls and did not leave. The legions fought through its streets for days, house by house, then burned what was left and sold its people in the markets. Its goddess was shown as a figure with a disc for a head and arms held wide, a mother who gathers. A clay pendant bearing her sign hangs here on a hook in the dark, a long way from home. The war god collects. He does not forget. Neither, it seems, does she. What is taken comes back, if you do not feed the thing that takes it.",
   "reward": "Inzicht in Iris' visioen (Tanit). Wie het hoort en daarna het amulet pakt: **Inspiration** (1×)."
  },
@@ -402,9 +402,9 @@
   "object": "I1",
   "seconds": 38,
   "unlock": "iris_only",
-  "unlock_detail": "alleen Iris (haar visioen)",
-  "text": "The chieftains did not build this pillar of stone. They grew it. Fed on what was taken from the sons in the rooms to the north, it swells and pulls tight in time with the beat below, pushing blood along the veins towards the altar. Something curls inside it, waiting for the god to call. In a grove under the moon, one of you once saw a torch fall onto a pillar like this one. It burned. The thing inside never woke.",
-  "reward": "Clue: vuur stopt de pilaar (sluit aan op Iris' visioen)."
+  "unlock_detail": "alleen Iris (haar visioen); vervallen zondag",
+  "text": "The chieftains did not build this pillar of stone. They grew it. Fed on what was taken from the sons in the rooms to the north, it swells and pulls tight in time with the beat below, pushing blood along the veins towards the altar. It is a machine made of flesh: a valve, a beat, a return. Find the valve, and the pump stands still.",
+  "reward": "Clue: de pomp heeft een klep (Rivia, Investigation DC 14)."
  },
  {
   "id": "s7_trace_patera_01",
