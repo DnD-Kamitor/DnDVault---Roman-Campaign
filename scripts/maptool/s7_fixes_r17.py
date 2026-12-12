@@ -24,7 +24,9 @@ sys.path.insert(0, str(HERE))
 
 def patch(s, log, B):
     import s7_objects
+    import s7_fixes_r18
     notes = {o["name"]: o["notes"] for o in s7_objects.parse() if o["notes"]}
+    notes.update({s7_fixes_r18.NAMES[k]: v for k, v in list(notes.items()) if k in s7_fixes_r18.NAMES})  # renamed (r18)
     n_notes = n_iris = 0
     for zn in B.zone_names(s):
         z = B.Zone(s, zn)
