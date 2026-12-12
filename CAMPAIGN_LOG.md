@@ -14,6 +14,50 @@ reconstructed from scratch, in conversation, the night before a session.
 
 ## THE REAL STORY (locked 2026-08-22 — supersedes any conflicting chapter text)
 
+### Revised canon (GM Chris, 2026-12-12; supersedes the text below where they conflict)
+
+**The spear is RAGE, unjust violence; the war god is not evil for evil's sake.** Violence solves things in a brutish
+way, and is good only when used very sparingly or as a threat: strong men walking with their weapons sheathed. Without
+that restraint it runs out of control. **Janus is the sheath and the door; the war god is the blade.** Breaking or
+unmaking the spear removes the rage; the war god remains, usable again only with just cause. Ursula's greataxe "drank
+her rage" in Session 4, so the two rage weapons resonated in the box. **The war god does NOT want the spear destroyed;
+he wants the war to continue.** He threatens, tempts and fights to stop it, and never invites or shrugs off its
+destruction. He is genuinely this god (not an impostor); "Mars" is Rome's name for him, Tiwaz the Germanic name,
+Enyalios the Spartan. Narration says "the war god"; only Romans say Mars. Janus is an original Roman god, with no
+Greek counterpart: the war god belongs to everyone and no one, Janus to Rome alone.
+
+**Master timeline (the god and the point stay separate until they meet):**
+- ~30,000 BC: an obsidian point, the first spear turned from hunting onto a person in rage. Violence between people is
+  the war god's birth. Buried and forgotten. (Real support: Shanidar, Iraq, a Neanderthal rib wound, about 50,000 years
+  ago.) No obsidian near the Rhine or Danube: it came from a volcano in Italy or Anatolia.
+- 753 BC: Romulus' asylum of outcasts finds the point and sets it in the bronze ploughshare that cuts Rome's first
+  boundary, the pomerium (Plutarch, Romulus 11). The god is tempered; early Roman Mars also guards fields and crops
+  (Arval hymn; Cato, De Agricultura 141).
+- Archaic Sparta keeps the war god himself (Enyalios) in chains so war never leaves the city (Pausanias 3.15.7).
+- 390 BC: Brennus' Gauls sack Rome and carry the ploughshare north; there the obsidian is hafted into a spear, in rage.
+- 382 BC Sparta breaks its oaths (the Cadmea); 371 BC Leuctra. The broken oaths loosen the chains; the freed god flows
+  north into the new spear: rage and god unite.
+- 255 BC: Iris's parents, Spartan mercenaries, fight for Carthage (Xanthippus beats Regulus; Polybius 1.32-36).
+- 235 BC: the doors of Janus close, the only time in the Republic.
+- 146 BC: Carthage burns (about 17 days); Corinth destroyed the same year. Iris survives.
+- 52 BC: Vercingetorix's pact WAKES the spear (it does not create it). Alesia; the spear passes to Caesar.
+- 49-44 BC: the Rubicon, dictator for life, Caesar's murder. The late Republic's contempt for sacred boundaries (Rubicon,
+  pomerium, dictator for life, Bibulus' ignored omens of 59 BC; Caesar was Pontifex Maximus) is a sin against Janus:
+  Rome fed the war god more and Janus less, Janus could no longer close the door, and the Republic fell into a military
+  machine.
+- 44-42 BC: **Brutus and Cassius send the spear north with a legate, who becomes the Wight of the Session 1 vault**
+  (this replaces "Caesar gave the spear to a legate" below). Both die at Philippi in 42 BC. The Germanic guardians seal
+  the spear for six generations.
+- AD 174: the two chieftains bargain with the war god (paid with Brutus' silver) and restart the pump. AD 175: the campaign.
+- Each age re-forged the spearhead (flint and obsidian, bronze, iron). Unmade or broken, the original obsidian point
+  shows inside the bronze.
+
+**The temple:** the whole temple is the war god's trophy hoard, layered like strata, spectral except what truly matters
+(the anvil, Romulus' ploughshare, the spear). It is built on an older sun shrine (Grannus/Belatucadrus), hence the
+Sun-Path. **Janus is trapped at the threshold,** nailed with legion nails to the spectral Gates of War; he is an ally.
+**The Glabrezu is removed;** the war god makes the bargain himself. The iron seat is **the doorkeeper's post.**
+
+
 ### The origin, 200 years ago
 
 Long before Caesar held it, the spear belonged to Vercingetorix. In 52 BC he did a thing
@@ -62,7 +106,8 @@ hoping to please the victor. His head was sent to Caesar as a gift, and by most
 accounts Caesar wept at the sight of it. He was one more man this war spent, and the
 spear did not care which side he had chosen.
 
-Later, Caesar gave the spear to a legate, hard-pressed against a Germanic host on the
+*(Superseded 2026-12-12: Brutus and Cassius sent the spear north with the legate after Caesar's murder; see Revised
+canon above.)* Later, Caesar gave the spear to a legate, hard-pressed against a Germanic host on the
 frontier while Rome's eyes were turned elsewhere. That legate's slaughter fed the same
 momentum that carried Caesar's faction to power. The legate did not remain a man
 afterward. Bound to the hunger of his own weapon, he became what the party found
@@ -233,7 +278,7 @@ the fighting gets, the more of Mars slips through. Save the design work for the 
 ## Current State (read this first, before prepping any session)
 
 **Party:** Level 7 for Session 7 (per the GM decisions below; whether the players level up themselves is open question A2 in `gm_tools/s7_OPEN_VRAGEN.md`), five core PCs (Artificer, Druid, Bard, Cleric, and a Barbarian
-among the original five). Brian (Half-Orc Barbarian, joined Chapter 2 Scene 3) is **no longer actively playing**; do not plan scenes or tokens around him. Active table: Iris, Julia Jana, Tanit, Rivia, Ursula.
+among the original five). Brian (Half-Orc Barbarian, joined Chapter 2 Scene 3) is **no longer actively playing**; do not plan scenes or tokens around him. *(12 Dec: he might join Session 7; see GM decisions 2026-12-12.)* Active table: Iris, Julia Jana, Tanit, Rivia, Ursula.
 
 **Where they are:** Session 6 played 2026-11-15 (MapTool save: `Maptool/campaigns/5e/15nov.cmpgn`).
 The party is **in the North Grove (Grove of Grannus)**. They slept there, received visions, and the session
@@ -246,6 +291,42 @@ room-by-room walkthrough of the Blood Omens map (Dice Grimorium "Blood Cult Dung
 GM, so every room's contents, purpose and connections are agreed before any scene notes are rewritten. Only
 then fit the Session 6 rest and the Session 7 finale (dungeon rooms, Vercingetorix, Janus, the ritual and the
 Choice) onto those rooms, using the grove visions as the ritual's clues.
+
+**GM DECISIONS (Chris, 2026-12-12), for Session 7** (voice walkthrough of the planned session; applied in
+`gm_tools/s7_avondboek.md`, "Wat is er veranderd" at the top):
+- **Table on Sunday:** Iris's player is **absent**; her moments move to the others (pump → Rivia, Clusivius → Julia Jana,
+  Spartan chains → Tanit, guiding the furrow → Julia Jana). Brian (Half-orc Berserker) **might join**: play him at
+  level 7; Mars back to 4 pilums if he does (3 with four players).
+- **Principles:** every scene labelled in D&D terms with a stated reward and penalty; failure = damage, Tension,
+  corruption, a condition or max HP, **never extra combat**. The temple's own logic first (a working temple; the rite
+  keeps worshippers safe). Every NPC speaks in their own voice (no Roman terms in non-Roman mouths). Every character gets
+  a class/role moment. Real history where it fits.
+- **Monster roster:** skeletons, wraiths (the chieftains, MM Wraith), Vercingetorix, the war god with two shadow wolves
+  in his stat block. **Cut:** Stone Golems, Bone Nagas, Yochlol, Glabrezu (and Dretch, Shadow Demon).
+- **South Grove:** no golems; clock out = Thusnelda's blood reaches the centre stone (he dies or is badly hurt; +1 Tension,
+  War Cry charged).
+- **Entrance:** a pilgrims' rite on the bone bridge (one at a time, spaced, weapon point down, name the god); breaking
+  it = 3d6 acid + DC 12 Wis or +1 corruption. (Default for the open question: a bridge that judges, no guardian.)
+- **Room K:** the chieftains are punishing gatekeepers with a riddle (answer: war). TIWAZ = pass, they stay bound;
+  OTHALAN = honest fail, frees them, they confess; FEHU = wrong. Wrong answer = each wraith Life Drains once; no fight.
+- **Gallery of Champions** (passage K to J, narrated) and **Caesar's ghost** (passage J to the threshold).
+- **Room I** stays in (no longer cut first): the pump can be stilled without fire (−1 Tension).
+- **Vercingetorix** never says Gaul/Gallic; king of the Arverni; last question about the fires on Gergovia. Ursula's
+  cursed axe is **cleansed in the Sun-Path's gold fire** (no more frenzy check; auto-hit on the spear, axe survives).
+- **Janus:** trapped, nailed to the spectral Gates of War, an ally. Freeing him = skill challenge, 3 successes before 2
+  failures (name Clusivius, invoke him first, Roman offering, confess Rome's broken boundaries, pull a nail); each
+  failure 2d6 necrotic and +1 Tension. Freed: holds the door once and can take the doorkeeper's post.
+- **The war god** makes the bargain himself; all his lines rewritten (terse, ancient, certain); he never welcomes the
+  spear's destruction.
+- **Room F:** spectral hoard; the altar is now a giant off-centre anvil in dead grain; living floor over dirt; the
+  chains bind the war god in the centre. **Blood step DC 16** (was 14). After the chains: the **anvil path** (costly) or
+  the hidden **plough path** (clean: Rivia strips the spear to the obsidian point, it goes into Romulus' ploughshare,
+  everyone ploughs a furrow round the chained god and lifts the plough at the door).
+- **Doorkeeper's post** (was the iron seat): Janus if freed, Thusnelda if saved and willing, or a PC by free choice.
+- **Endings:** clean = real alternate history (Marcus Aurelius closes the doors of Janus, the fetial rite restored,
+  Corvinus carries the news, Julia Jana the first female quaestor). Costly and near-failure are proposals (one
+  generation of peace until Commodus; history as we know it). Open questions: avondboek part D.
+- **Private player messages** (WhatsApp, per room per player, the three-part axe hint) live in the private repo, not here.
 
 **GM DECISIONS (Chris, 2026-12-11), for Session 7:**
 - **Corruption: all PCs are at 0** at the start of Session 7 (overrides the old JSON values Julia Jana 2, Ursula 1).
