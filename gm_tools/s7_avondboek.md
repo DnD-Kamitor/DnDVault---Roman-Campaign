@@ -16,6 +16,8 @@ lang: nl
 de oorlogsgod (voor Rome heet hij Mars), Janus staat alleen op de drempel. De kerker is grotendeels leeg: geen gevechten
 buiten J en F. Aan tafel: Iris, Julia Jana, Tanit, Rivia, Ursula (Brian speelt niet). Level 7.
 
+**Server starten:** File > Start Server. Het vinkje **Strict token ownership** moet aan staan (sinds 12 dec standaard aan in je instellingen). Zonder dat vinkje zien spelers bij hover HP/AC van NPC's en kunnen ze NPC's slepen.
+
 **MapTool:** open `s7_finale.cmpgn` (niet `15nov`, niet `3nov`). GM-knop **S7 Ritual panel** opent het paneel met
 hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room". Knopnamen in dit boek staan er letterlijk. Let op: **Show players room** verschuift alleen het beeld van de spelers; fog open je met de hand.
 
@@ -506,9 +508,9 @@ dezelfde rune in haar box. Lukt niets: het botgordijn kost alleen de Wis-worp. N
 **Lore-extra's (één zin per object, knop `Lore: link to players`, tier 2 met state Lore2):**
 
 - K1 De tanden (Griekse letters): clip helvetii_01, na History DC 13.
-- K2 Lakonische regel bij de trap: clip sparta_01, alleen Iris.
+- K2 Lakonische regel bij de trap: clip sparta_01, alleen Iris. **Niet** tier 2 vrijgeven (dan leest elke speler het): knop `Lore: Iris-only text (GM)` zet de tekst in jouw GM-chat; lees voor aan Iris of stuur met `/w`.
 - K3 De drie nissen: clip tiwaz_01, na History DC 13 of via Thusnelda.
-- K5 De tiendhaken: clip carthage_01 (de hanger van de godin Tanit), alleen Iris.
+- K5 De tiendhaken: clip carthage_01 (de hanger van de godin Tanit), alleen Iris. Zelfde knop `Lore: Iris-only text (GM)`.
 
 **Na K:** hartslag `1 fast`.
 
@@ -1037,7 +1039,7 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 - Controleer op Fort Vindula: twee golems (Large, GM-laag) en drie naga's (GM-laag; twee maak je in scène 2 zelf zichtbaar); de oude save had er 6 en 3.
 - **Wat in MapTool gezien is** (controleronde 1, `s7_visuele_qa.md`): laden zonder fout, speler verbindt, beide portals,
   het paneel en de lore-popups, de hartslag, lopen K → J → F. **Niet gezien:** de zuidkamers lopend, geluid, strict
-  ownership, jouw eigen computer, en de knoppen die op 12 dec bijkwamen (Mars-tuning T1/T2, `Legendary: Spatha (1),
+  ownership (ronde 8/10: nu gezien, zie `s7_ronde08_10_hertest.md`), jouw eigen computer, en de knoppen die op 12 dec bijkwamen (Mars-tuning T1/T2, `Legendary: Spatha (1),
   full fight only`). Die komen uit het bouwscript; rondes 7 en 8 testen ze.
 - Spelers zien vanuit K door de opening bij het botgordijn een stukje van J (D17). Geeft niets: Vercingetorix staat stil.
 - **Na wijzigen van de .md:** maak de HTML opnieuw met pandoc. De stijl staat in de `<head>` van `s7_avondboek.html`;
