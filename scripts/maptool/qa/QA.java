@@ -134,6 +134,9 @@ public class QA {
           @com.google.common.eventbus.Subscribe void a(net.rptools.maptool.model.zones.TokensAdded e) { for (Token t : e.tokens()) log("EV added " + t.getName() + " " + t.getId() + " zone=" + e.zone().getName()); }
           @com.google.common.eventbus.Subscribe void r(net.rptools.maptool.model.zones.TokensRemoved e) { for (Token t : e.tokens()) log("EV removed " + t.getName() + " " + t.getId() + " zone=" + e.zone().getName()); } });
         log("watching"); break;
+      case "zones": ui(() -> { StringBuilder sb = new StringBuilder(); ZoneRenderer cur = MapTool.getFrame().getCurrentZoneRenderer();
+          for (ZoneRenderer r : MapTool.getFrame().getZoneRenderers()) sb.append(r.getZone().getName()).append("=").append(r.getZone().isVisible() ? "visible" : "HIDDEN").append("; ");
+          log("zones cur=" + (cur == null ? "none" : cur.getZone().getName()) + " :: " + sb); }); break;
       case "isgm": log("isgm " + MapTool.getPlayer().isGM() + " name=" + MapTool.getPlayer().getName()); break;
       default: log("unknown " + c);
     }

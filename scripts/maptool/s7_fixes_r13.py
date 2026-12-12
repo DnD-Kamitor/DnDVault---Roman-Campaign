@@ -48,7 +48,7 @@ FEAR_OLD = ('<command>/me becomes unbearable to look at. Everyone within 30 ft: 
             '[h: broadcast("&lt;b&gt;" + getName() + ": Fear Aura&lt;/b&gt;&lt;br&gt;DC 15 Wis, every creature within 30 ft that can see him: '
             'frightened 1 minute, repeat save at the end of each turn. Recharge 5-6.", "gm")]</command>')
 FEAR_NEW = ('<command>/me [h: r = 1d6][h: broadcast("&lt;b&gt;" + getName() + ": Fear Aura (recharge 5-6)&lt;/b&gt;&lt;br&gt;Recharge roll " + r + '
-            'if(r &gt;= 5, ": &lt;b&gt;READY&lt;/b&gt;.", ": not ready.") + " Full fight only, never in the duel.&lt;br&gt;If he uses it, say: '
+            'if(r &gt;= 5, ": &lt;b&gt;READY&lt;/b&gt;.", ": not ready.") + " Full fight only, never in the duel; his first Fear Aura of the fight is always charged.&lt;br&gt;If he uses it, say: '
             '&lt;i&gt;He becomes unbearable to look at. Everyone within 30 ft: Wisdom saving throw.&lt;/i&gt; DC 15 Wis, every creature within 30 ft '
             'that can see him: frightened 1 minute, repeat save at the end of each turn.", "gm")]turns his dead gaze across the hall.</command>')
 
