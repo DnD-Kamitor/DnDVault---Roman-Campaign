@@ -88,8 +88,8 @@ def patch(s, log, B, work=None):
                 z.x = z.x[:st] + t2 + z.x[en:]
                 n_name += 1
             elif zn == "BloodOmenss" and nm == "Mars":
-                t2 = re.sub(r"(\n" + ind + r"<x>)-?\d+(</x>)", lambda m: m.group(1) + str(MARS_F[0]) + m.group(2), t, count=1)
-                t2 = re.sub(r"(\n" + ind + r"<y>)-?\d+(</y>)", lambda m: m.group(1) + str(MARS_F[1]) + m.group(2), t2, count=1)
+                t2 = re.sub(r"(<x>)-?\d+(</x>)", lambda m: m.group(1) + str(MARS_F[0]) + m.group(2), t, count=1)
+                t2 = re.sub(r"(<y>)-?\d+(</y>)", lambda m: m.group(1) + str(MARS_F[1]) + m.group(2), t2, count=1)
                 if t2 != t:
                     z.x = z.x[:st] + t2 + z.x[en:]
                     log.append(f"R18-3 Mars moved to the centre of F, px {MARS_F}")
