@@ -1357,6 +1357,10 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 
 ## E. Vóór zondag in MapTool (kort) {#e}
 
+- **Plaatjes en Mars-uiterlijk (md5 `c80e16bb`):** geen monster meer met alleen letters: boogschutters,
+  speerdragers, hobgoblins, goblin en ogers (kaarten *attack* en *Fort Vindula*) hebben echte plaatjes; Janus in S7 toont het
+  Janus-beeld. Mars heeft groep **Looks** met drie knoppen: *the armoured god* (start), *the armoured giant* en *the burning
+  giant* (bv. bij fase 2 en 3). Laat de verborgen tokens *Mars look holder 1-3* staan. Script: `s7_fixes_r22.py`.
 - **Deuren en Mars-beeld (md5 `3c283a12`):** de 11 bruine deuren zitten in de kaartafbeelding zelf. Elk is afgedekt met
   een stukje vloer uit dezelfde kaart (tokens *Door patch 1-11*, Object-laag; niet wissen). Mars in F heeft nu het beeld van
   een geharnaste ridder in donker stekelharnas (keuze GM). Scripts: `s7_fixes_r20.py`, `s7_fixes_r21.py`.
