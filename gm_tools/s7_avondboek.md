@@ -18,6 +18,11 @@ buiten J en F. Aan tafel: Iris, Julia Jana, Tanit, Rivia, Ursula (Brian speelt n
 
 **Server starten:** File > Start Server. Het vinkje **Strict token ownership** moet aan staan (sinds 12 dec standaard aan in je instellingen). Zonder dat vinkje zien spelers bij hover HP/AC van NPC's en kunnen ze NPC's slepen.
 
+**Spelers één voor één laten verbinden** (opstarttest 13 dec): verbinden er twee tegelijk, dan kreeg de laatste een venster
+*An unexpected error has occurred* (`NullPointerException ... "zone" is null`). Wacht tot *"Naam has connected"* in de chat
+staat voor de volgende verbindt. Komt het venster toch: speler klikt **Close** en verbindt zo nodig opnieuw (alleen verbonden: geen fout).
+Klik in het **S7 Ritual**-paneel eerst één keer op de titel van het paneel; de eerste klik op een link werd in de test soms gemist.
+
 **MapTool:** open `s7_finale.cmpgn` (niet `15nov`, niet `3nov`). GM-knop **S7 Ritual panel** opent het paneel met
 hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room". Knopnamen in dit boek staan er letterlijk. Let op: **Show players room** verschuift alleen het beeld van de spelers; fog open je met de hand.
 

@@ -31,7 +31,9 @@ public class QA {
           MapTool.startServer("ChrisGM", cfg, false, pol, cp,
             PlayerDatabaseFactory.getDefaultPlayerDatabase("plpw", "gmpw"), new LocalPlayer("ChrisGM", Player.Role.GM, "gmpw"));
           log("server started"); } catch (Throwable t) { log("ERR " + t); } }); break;
-      case "connect": ui(() -> { try { AppActions.connectToServer(a.isEmpty() ? "Player1" : a, "plpw", new RemoteServerConfig.Socket("localhost", port)); log("connect called"); } catch (Throwable t) { log("ERR " + t); } }); break;
+      case "connect": ui(() -> { try { String[] q = a.split("\\|");  // NAME or NAME|PORT|PASSWORDFILE (a real server's player password, read from a local file, never logged)
+          String cn = q[0].isEmpty() ? "Player1" : q[0]; int cp = q.length > 1 ? Integer.parseInt(q[1]) : port; String pw = q.length > 2 ? Files.readString(Paths.get(q[2])).trim() : "plpw";
+          AppActions.connectToServer(cn, pw, new RemoteServerConfig.Socket("localhost", cp)); log("connect called"); } catch (Throwable t) { log("ERR " + t); } }); break;
       case "map": ui(() -> { ZoneRenderer r = zr(a); if (r == null) log("nomap " + a); else { MapTool.getFrame().setCurrentZoneRenderer(r); log("map " + a); } }); break;
       case "center": ui(() -> { String[] q = a.split(" "); ZoneRenderer r = MapTool.getFrame().getCurrentZoneRenderer();
           r.setScale(Double.parseDouble(q[2])); r.centerOn(new ZonePoint(Integer.parseInt(q[0]), Integer.parseInt(q[1]))); r.repaint(); log("center " + a); }); break;
