@@ -545,8 +545,7 @@ de finale). Geen initiatief, geen gevecht.
 > that took someone years. In the far wall, three niches, each cut with one rune. And between you and the niches stand
 > two suits of good Germanic mail with nobody inside them. They turn together.*
 >
-> *"Pilgrims," says one, in a voice like wind in an empty longhouse. "You carry his spear. Then you know his name.
-> Answer, and pass."*
+> *"Pilgrims," says one, in a voice like wind in an empty longhouse. "Answer, and pass."*
 >
 > *"Both sides feed me, and I belong to neither. I end every feast and begin the next. Name me. Put my rune in the
 > wall."*
@@ -556,7 +555,7 @@ de finale). Geen initiatief, geen gevecht.
 `Onthul: Thusnelda in K (kwam mee)`. Op elk object: knop `Lore: link to players`. Life Drain: knop op de wraith-token
 (rolt +6 en 4d8+3).
 
-**De drie nissen (antwoord = de rune in de nis zetten; uitspreken mag ook):**
+**De drie nissen (antwoord = de rune in de nis zetten; uitspreken mag ook; OTHALAN zonder Life Drain is een voorstel, check met GM):**
 
 | Nis | Wat het betekent | Wat er gebeurt |
 |---|---|---|
@@ -1366,6 +1365,9 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
   **Wat MapTool niet heeft:** geen knoppen voor de pelgrimsrite, het raadsel van K, Janus' uitdaging of het ploeg-pad:
   die vertel je, en tel Spanning met het paneel. Het ritueel-paneel noemt stap 3 nog "Seat + strike" (= de post +
   aambeeld of ploeg). Het altaar-token staat nog in het midden (vertel het als open grond, het aambeeld aan de kant).
+  De lore-teksten F1 en F3 zeggen nog "altar": zeg "anvil". `Voice: Dread Wail` (BANSHEE) hoort niet bij vanavond: niet klikken.
+- **Ronde 15 (de fix voor de fout bij tegelijk verbinden) zit NIET in deze save** (niet getest). Blijf spelers **één voor
+  één** laten verbinden.
 
 - Laad `s7_finale.cmpgn`. Loop K → J → F door met de knoppen van het paneel.
 - Kijk als speler of de hover op Notes werkt.

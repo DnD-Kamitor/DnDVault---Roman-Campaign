@@ -1187,7 +1187,7 @@ STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs,
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default=os.environ.get("S7_WORK", "/tmp/s7_build"))
-    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9,10,11,12,13")
+    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9,10,11,12,13,14")
     ap.add_argument("--fresh", action="store_true", help="start again from 3nov.cmpgn")
     ap.add_argument("--dst", help="write here instead of Maptool/campaigns/5e/s7_finale.cmpgn (scratch rebuild)")
     a = ap.parse_args()
