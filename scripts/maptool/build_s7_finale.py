@@ -1172,8 +1172,16 @@ def step13_fixes_r15(s, work, log):
     return s7_fixes_r15.patch(s, log)
 
 
+def step14_fixes_r16(s, work, log):
+    """Round 16 (GM walkthrough 12 dec, s7_fixes_r16.py): cut-monster buttons relabelled (GESCHRAPT), Vercingetorix
+    Gergovia line, the war god's voice lines, shadow wolves / DC 16 note in Mars phase 1."""
+    sys.path.insert(0, str(HERE))
+    import s7_fixes_r16
+    return s7_fixes_r16.patch(s, log)
+
+
 STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner, 8: step8_atmosphere, 9: step9_handouts, 10: step10_fixes,
-         11: step11_fixes_r8, 12: step12_fixes_r13, 13: step13_fixes_r15}
+         11: step11_fixes_r8, 12: step12_fixes_r13, 13: step13_fixes_r15, 14: step14_fixes_r16}
 
 
 def main():

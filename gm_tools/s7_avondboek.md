@@ -1358,6 +1358,15 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 
 ## E. Vóór zondag in MapTool (kort) {#e}
 
+- **Save van 12 dec avond (md5 `d0a00d3b`, ronde 16):** knoppen van de geschrapte monsters heten nu `(GESCHRAPT) ...`
+  (niet klikken); `Onthul: Mars (de oorlogsgod)`; Vercingetorix' `Voice: Final Death` eindigt op Gergovia; de
+  oorlogsgod-stemmen (`Voice: Challenge`, `Voice: Chained Roar`) zijn nieuw; `Mars phase 1` noemt de wolven, T2 en DC 16.
+  Getest: `cmpgn_inspect --check` PASS, `cmpgn_diff` (alleen deze knoppen), render BloodOmenss gelijk. **Niet** in MapTool
+  zelf aangeklikt (dat doen we samen in de doorloop). Vorige save bewaard als `s7_finale.before_r16_8d7b29ef.cmpgn`.
+  **Wat MapTool niet heeft:** geen knoppen voor de pelgrimsrite, het raadsel van K, Janus' uitdaging of het ploeg-pad:
+  die vertel je, en tel Spanning met het paneel. Het ritueel-paneel noemt stap 3 nog "Seat + strike" (= de post +
+  aambeeld of ploeg). Het altaar-token staat nog in het midden (vertel het als open grond, het aambeeld aan de kant).
+
 - Laad `s7_finale.cmpgn`. Loop K → J → F door met de knoppen van het paneel.
 - Kijk als speler of de hover op Notes werkt.
 - Controleer het plaatje van het Mars-token vóór de onthulling (het is nu een vrouw met een witte hoofddoek).
