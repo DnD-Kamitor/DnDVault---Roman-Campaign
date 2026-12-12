@@ -11,17 +11,17 @@ NS = "net.shadowofmars.lore"
 LIB = "Lib:ShadowOfMars"
 MAP = "BloodOmenss"
 FORT = "Fort Vindula"
-PCS = ["Iris", "Julia Jana", "Tanit bint Abdmelqart", "Rivia Calida Mendera", "Ursula Günther"]
+PCS = ["Julia Jana", "Tanit bint Abdmelqart", "Rivia Calida Mendera", "Ursula Günther"]
 # landing cells (MapTool grid cells), one per PC
 SKULL_HILL = [(240, 103), (241, 103), (242, 103), (240, 104), (241, 104)]   # foot of the bone bridge path
 ROOM_K = [(8, 17), (8, 18), (8, 19), (8, 20), (7, 20)]                      # K, east of the wraiths (7,17)+(7,19) and the objects
 ROOMS = {"K": (6, 18), "J": (13, 17), "F": (16, 24), "I": (27, 18), "H": (24, 23), "M": (14, 12),
          "N": (19, 5), "B": (14, 36)}
-SABOTAGE = [("K", "K bones: no Summon the Fallen"), ("I", "I pillar burned: no yochlol"),
+SABOTAGE = [("K", "K bones: no Summon the Fallen"), ("I", "I pump stilled (Rivia) or pillar burned: -1 Tension"),
             ("Knot", "Vein knot cut: Mars 1 legendary action (phase 1)"), ("H", "H reservoir: -1 Tension"),
             ("M", "M oath chain: -1 Tension"), ("B", "B clock reset: War Cry no recharge on a failed step")]
-STEPS = ["not started", "1 Chains (lock the 4 winches)", "2 Blood (the bloodline)", "3 Seat + strike"]
-GIFTS = [("Feather", "Iris"), ("Key", "Julia Jana"), ("Nail", "Rivia"), ("Crust of bread", "Tanit"), ("Link", "Ursula")]
+STEPS = ["not started", "1 Chains (lock the 4 winches)", "2 Blood (the bloodline)", "3 Doorkeeper's post, then anvil or plough"]
+GIFTS = [("Key", "Julia Jana"), ("Nail", "Rivia"), ("Crust of bread", "Tanit"), ("Link", "Ursula")]
 LIGHTS = [("S7 Red 1", 10.0), ("S7 Red 2", 25.0), ("S7 Red 3", 45.0)]   # aura radius in feet per heartbeat stage
 
 
@@ -120,14 +120,14 @@ def ritual_mts():
     # tension
     L.append('[h: p = p + "<b>Tension " + t + " / 6</b> " + ' + link("+1", "tension", 1) + ' + " " + ' + link("-1", "tension", -1) + ' + " " + ' + link("reset", "tension", 0) + ' + "<br>"]')
     # sabotage
-    L.append('[h: sh = 0][h: sm = 0][h: sn = 0]')
-    L.append('[h: p = p + "<b>Sabotage</b> (max 3 effects; H+M together max -2 Tension):<br>"]')
+    L.append('[h: sh = 0][h: sm = 0][h: si = 0][h: sn = 0]')
+    L.append('[h: p = p + "<b>Sabotage</b> (max 3 effects; I+H+M together max -2 Tension):<br>"]')
     for code, txt in SABOTAGE:
         L.append('[h: v = getLibProperty("Sab' + code + '", L)][h, if(v == ""): v = 0][h: sn = sn + v]')
-        if code in ("H", "M"):
+        if code in ("H", "M", "I"):
             L.append('[h: s' + code.lower() + ' = v]')
         L.append('[h: p = p + if(v == 1, "&#9745; ", "&#9744; ") + ' + link(txt, "sab", code) + ' + "<br>"]')
-    L.append('[h: red = sh + sm][h, if(red > 2): red = 2]')
+    L.append('[h: red = sh + sm + si][h, if(red > 2): red = 2]')
     L.append('[h: p = p + "Done: " + sn + if(sn > 3, " (more than 3: the players choose 3)", "") + ". At ritual start: -" + red + " Tension " + if(getLibProperty("SabApplied", L) == 1, "<i>(applied; Tension reset clears this)</i>", ' + link("apply now", "sabapply", "") + ') + "<hr>"]')
     # ritual steps, winches, Mars
     L.append('[h: p = p + "<b>Ritual step</b>: " + listGet(steps, number(st)) + " " + ' + link("next", "step", 1) + ' + " " + ' + link("back", "step", -1) + ' + "<br>"]')
@@ -140,7 +140,7 @@ def ritual_mts():
         L.append('[h: p = p + if(u == 1, "<s>" + "' + g + '" + "</s>", ' + link(g + " (" + who + ")", "gift", g) + ') + " "]')
     L.append('[h: p = p + " " + ' + link("reset gifts", "giftreset", "") + ' + "<hr>"]')
     # portal and room view
-    L.append('[h: p = p + "<b>Portal</b> (moves the 5 PC tokens, HP stays): " + ' + link("South Grove &rarr; skull hill", "portal", 1)
+    L.append('[h: p = p + "<b>Portal</b> (moves the PC tokens, HP stays): " + ' + link("South Grove &rarr; skull hill", "portal", 1)
              + ' + " | " + ' + link("skull hill &rarr; K", "portal", 2) + ' + "<br>"]')
     rl = " + \" \" + ".join(link(r, "look", r) for r in ROOMS)
     L.append('[h: p = p + "<b>Show players room</b>: " + ' + rl + ' + "<br><i>Fog: reveal rooms by hand (Fog tools). Templates: Draw tools (Line for Lightning Bolt).</i><hr>"]')
@@ -186,8 +186,8 @@ def ract_mts():
              '[h: broadcast("<b>Sabotage " + v + "</b>: " + if(x == 1, "done", "undone") + ".", "gm")]};{}]')
     # QA 11 dec: a second click on "apply now" used to subtract again; now it applies once until Tension reset.
     L.append('[h, if(a == "sabapply" && getLibProperty("SabApplied", L) == 1), code: {[h: a = "none"][h: broadcast("<b>Sabotage</b> was already applied. Use Tension reset first to apply again.", "gm")]};{}]')
-    L.append('[h, if(a == "sabapply"), code: {[h: setLibProperty("SabApplied", 1, L)][h: x = getLibProperty("SabH", L)][h, if(x == ""): x = 0][h: y = getLibProperty("SabM", L)][h, if(y == ""): y = 0]'
-             '[h: r = number(x) + number(y)][h, if(r > 2): r = 2][h: t = t - r][h, if(t < 0): t = 0]'
+    L.append('[h, if(a == "sabapply"), code: {[h: setLibProperty("SabApplied", 1, L)][h: x = getLibProperty("SabH", L)][h, if(x == ""): x = 0][h: y = getLibProperty("SabM", L)][h, if(y == ""): y = 0][h: z = getLibProperty("SabI", L)][h, if(z == ""): z = 0]'
+             '[h: r = number(x) + number(y) + number(z)][h, if(r > 2): r = 2][h: t = t - r][h, if(t < 0): t = 0]'
              '[h: setProperty("Tension", t, tid, ' + M + ')][h: setLabel("Tension " + t + "/6", tid)][h: setLibProperty("HBTension", t, L)]'
              '[h: broadcast("<b>Sabotage applied</b>: -" + r + " Tension, now " + t + "/6.", "gm")][h: broadcast("<i>Tension: " + t + " / 6</i>")]};{}]')
     # ritual step

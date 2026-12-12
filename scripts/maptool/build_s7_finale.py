@@ -1180,14 +1180,23 @@ def step14_fixes_r16(s, work, log):
     return s7_fixes_r16.patch(s, log)
 
 
+def step15_fixes_r17(s, work, log):
+    """Round 17 (s7_fixes_r17.py): object player notes from the design doc, Iris hidden, ritual panel rebuilt."""
+    sys.path.insert(0, str(HERE))
+    import s7_fixes_r17
+    s = s7_fixes_r17.patch(s, log, sys.modules[__name__])
+    s7_fixes_r17.library(sys.modules[__name__], log)
+    return s
+
+
 STEPS = {1: step1_walls_fog, 2: step2_blood_tokens, 3: step3_fort, 4: step4_pcs, 5: step5_objects, 6: step6_macros, 7: step7_lore_owner, 8: step8_atmosphere, 9: step9_handouts, 10: step10_fixes,
-         11: step11_fixes_r8, 12: step12_fixes_r13, 13: step13_fixes_r15, 14: step14_fixes_r16}
+         11: step11_fixes_r8, 12: step12_fixes_r13, 13: step13_fixes_r15, 14: step14_fixes_r16, 15: step15_fixes_r17}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default=os.environ.get("S7_WORK", "/tmp/s7_build"))
-    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9,10,11,12,13,14")
+    ap.add_argument("--steps", default="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15")
     ap.add_argument("--fresh", action="store_true", help="start again from 3nov.cmpgn")
     ap.add_argument("--dst", help="write here instead of Maptool/campaigns/5e/s7_finale.cmpgn (scratch rebuild)")
     a = ap.parse_args()
