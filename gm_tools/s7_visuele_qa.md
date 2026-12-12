@@ -2,7 +2,7 @@
 
 ## STAND NU (12 dec 2026, ronde 5: D2, audit, rondes 9, 11 en 14)
 
-**Save:** `Maptool/campaigns/5e/s7_finale.cmpgn`, md5 `750110b92ceee9110c793ab94ad33c30` (build 9, stap 1-10).
+**Save:** `Maptool/campaigns/5e/s7_finale.cmpgn`, md5 `9194706258c870a7a72cd330235b8895` (build 10, stap 1-10).
 `--check`: 954 assets, 0 missing, 0 broken. Dezelfde md5 staat in de privé-repo. Server (chris-mainmachine): was offline om 12 dec; sync volgt zodra hij online is (backup eerst).
 
 **D2 opgelost (de blokkade).** Oorzaak: de dobbelsteen-bibliotheek (`Lib:DiceOverlay`) maakte bij een nieuwe naam
@@ -27,8 +27,8 @@ Ursula, Iris. Elke keer: 0 foutmeldingen bij GM en speler, het token `Lib:<naam>
 - Audit §6 (28 punten) en walkthrough §7 in builder-stap 10 (`scripts/maptool/s7_fixes.py`), PC's op level 7.
 
 **Nog open, keuze voor Chris:** strict token ownership (D10); Mars-plaatje goedkeuren (A5); stukje J zichtbaar vanuit
-K (D17); stem-macro's tonen spelers "AUDIO: ..." (D16). Let op: portaal 2 zet de PC's op de plek van de twee
-hoofdmannen in K; hun tokens liggen dan onder de PC's.
+K (D17); stem-macro's tonen spelers "AUDIO: ..." (D16). Portaal 2 zet de PC's nu op vrije vakjes in K (8,17-20 en 7,20), naast de hoofdmannen (7,17 en 7,19):
+getest, beide hoofdmannen zichtbaar na `Onthul: hoofdmannen (K)`.
 
 **Niet getest:** zuidkamers lopend (E, D, C, B, A), geluid, strict-modus, Chris' eigen computer.
 

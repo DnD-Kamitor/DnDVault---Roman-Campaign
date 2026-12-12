@@ -14,7 +14,7 @@ FORT = "Fort Vindula"
 PCS = ["Iris", "Julia Jana", "Tanit bint Abdmelqart", "Rivia Calida Mendera", "Ursula Günther"]
 # landing cells (MapTool grid cells), one per PC
 SKULL_HILL = [(240, 103), (241, 103), (242, 103), (240, 104), (241, 104)]   # foot of the bone bridge path
-ROOM_K = [(7, 17), (8, 17), (7, 19), (8, 19), (8, 18)]                       # by the stair in the skull's jaw
+ROOM_K = [(8, 17), (8, 18), (8, 19), (8, 20), (7, 20)]                      # K, east of the wraiths (7,17)+(7,19) and the objects
 ROOMS = {"K": (6, 18), "J": (13, 17), "F": (16, 24), "I": (27, 18), "H": (24, 23), "M": (14, 12),
          "N": (19, 5), "B": (14, 36)}
 SABOTAGE = [("K", "K bones: no Summon the Fallen"), ("I", "I pillar burned: no yochlol"),
