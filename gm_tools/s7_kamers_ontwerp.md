@@ -1,8 +1,10 @@
 # Sessie 7: de kamers van de tempel (ontwerp per kamer)
 
-> **Status:** ontwerp voor Chris, 11 dec 2026. Bouwt voort op `gm_tools/s7_finale_plan.md` en
-> `gm_tools/s7_blood_omens_rooms_PROPOSAL.md`. De scènes en gevechten in **J** (Vercingetorix) en **F** (het ritueel)
-> zijn NIET veranderd; hier staat alleen wat er in de kamers staat, wat je ermee kunt en waarom het er staat.
+> **Status:** ontwerp voor Chris, 11 dec 2026, bijgewerkt op 12 dec 2026 naar het nieuwe canon van
+> `gm_tools/s7_avondboek.md` (GM-wijzigingsbrief van 12 dec). Bouwt voort op `gm_tools/s7_finale_plan.md` en
+> `gm_tools/s7_blood_omens_rooms_PROPOSAL.md`. Per kamer staat er nu een regel **Type / Beloning / Straf** die gelijk
+> loopt met het avondboek (het avondboek wint bij verschil). Iris is zondag afwezig: wat alleen voor haar was, staat als
+> **vervallen zondag** gemarkeerd.
 > Read-alouds en speler-Notes in het Engels, de rest in het Nederlands. Alles wat niet uit `CAMPAIGN_LOG.md`, de
 > hoofdstukken of de bestaande prep komt, staat gemarkeerd als **[voorstel, check met GM]**.
 
@@ -15,8 +17,13 @@
   worp, een gevoel, of een figuur (Janus). Nooit een slot zonder sleutel.
 - **De tempel is een MACHINE** die de oorlogsgod voedt. Elke kamer is een onderdeel. Elk volk dat hier ooit voor
   dezelfde god bloedde, bouwde er een stuk aan. De Romeinen zien hem als Mars; de Germanen kerfden er TIWAZ over
-  (`chapter4.qmd`: "not quite Roman Mars, not quite Germanic Tiwaz"); de Galliërs van Vercingetorix noemden hem met
+  (`chapter4.qmd`: "not quite Roman Mars, not quite Germanic Tiwaz"); de Arverni van Vercingetorix noemden hem met
   hun eigen naam (`CAMPAIGN_LOG.md`, naam niet bekend: niet invullen).
+- **Geschrapt op 12 dec (GM-besluit):** Stone Golems, Bone Nagas, de yochlol, de glabrezu, Dretch en de Shadow Demon
+  komen niet meer voor, nergens in de tempel. Het **rooster** is: skeletten (alleen bij een volledig gevecht in J), twee
+  wraiths (de hoofdmannen, statblok MM Wraith), Vercingetorix, en de oorlogsgod met twee schaduwwolven (die zijn deel van
+  zijn statblok, geen eigen monster). Een **straf** is altijd schade, Spanning, corruptie, een conditie of max HP: nooit
+  een extra gevecht.
 - **Het spoor van het verleden:** wie K → J → F loopt, ziet de lagen van oud naar nieuw. Elk spoor is een object met
   een **Notes**-tekst voor spelers (EN, wat ze zien of lezen) en **GM Notes** (NL, betekenis, DC, link met de finale).
   Die twee velden passen in de MapTool-velden *Notes* en *GM Notes* van een token (allebei HTML).
@@ -25,10 +32,13 @@
 
 | Kamer | Naam (EN) | Rol in de machine | Spelen / vertellen / dicht | Tijd | Laag |
 |---|---|---|---|---|---|
+| (voor K) | Het pelgrimspad: de botbrug | De rite van de pelgrims. | Spelen (vaardigheidsmoment) | 15 min (plan) | 1 |
 | **K** | The Mouth (Ossuary) | Inlaat en sorteerder. | Spelen (plan-beat) | 20 min (plan); objecten 1-2 min per speler | 1 + 4 |
+| (K naar J) | De Galerij van Kampioenen | De schatkamer van de god. | Vertellen, spelers kiezen | 10 min (plan) | alle lagen |
 | **J** | The Hall of the Stone | Regelaar. | Spelen (plan-scène) | 35 min (plan); objecten 1-2 min | 2 |
+| (J naar T) | Caesars alkoof | De laatste bezitter van de speer. | Rollenspel | 5 min (plan) | 3 |
 | **T** | The Threshold (the valve) | Klep. | Spelen (plan-beat) | 10 min (plan); kerfstokken 1-2 min | 4 |
-| **F** | The Altar of Mars (the heart) | Hart en aambeeld. | Spelen (finale, plan) | 45 min (plan) | 3 + 5 |
+| **F** | The Altar of Mars (the heart) | Hart en aambeeld (het altaar is nu een aambeeld).  | Spelen (finale, plan) | 45 min (plan) | 3 + 5 |
 | **G** | The Keepers' Store | Gereedschapskamer van de rem. | Spelen tijdens de finale (pak-en-ren) | 1 actie per greep | 2 (bewakers) + 4 |
 | **I** | The Blood-Growth (the pump) | Pomp. | Optioneel, 1 speler | 1-2 min (één actie) | 4 |
 | **H** | The Brood-Room (the reservoir) | Reservoir. | Optioneel, 1-2 spelers | 1-2 min | 4 |
@@ -42,7 +52,7 @@
 | **E** | The Armoury of the God | Wapenkamer. | Na/tijdens de finale, 1 speler | 1-2 min | 1-3 |
 | gangen | noordgang, oostgang, F→E, zigzag | leidingen | vertellen | 1 zin | - |
 
-**Route:** botbrug → **K** → **J** → **Drempel (T)** → **F**. Zijpaden voor de finale: M, L, N (noord), I, H (oost). Tijdens de finale: G. Erna of dicht: A, B, C, D, E.
+**Route:** botbrug (pelgrimspad) → **K** → Galerij van Kampioenen → **J** → Caesars alkoof → **Drempel (T)** → **F**. Zijpaden voor de finale: M, L, N (noord), I, H (oost). Tijdens de finale: G. Erna of dicht: A, B, C, D, E.
 
 ## Hoe het complex in elkaar zit (kaart: 29×43 vakken, kol 0-28, rij 0-42)
 
@@ -80,7 +90,7 @@
 
 Mars is uitgehongerd (`CAMPAIGN_LOG.md`: twee eeuwen Romeinse vrede, "Only one thing starves him: destruction").
 Deze heuvel is een van de laatste plekken waar hij nog gevoerd wordt. De tempel is gebouwd om bloed, botten en
-geloften op te vangen, te tellen en naar het altaar te sturen. Het altaar in F is het hart en het aambeeld.
+geloften op te vangen, te tellen en naar het altaar te sturen. In F staat het hart: een reusachtig aambeeld (het oude altaar is sinds 12 dec een aambeeld, uit het midden geschoven) en de geketende god zelf.
 **[voorstel, check met GM]** voor het beeld "machine"; de onderdelen zelf staan allemaal al op de kaart (rode aders, rode groei, altaar,
 pilaren, runentegels).
 
@@ -95,7 +105,7 @@ pilaren, runentegels).
                                                                               ▲
   M  bereiding (beproeving) ─► L  wachtkamer (cellen) ─► aders ───────────────┤
   N  kantoor (zilver in, zonen uit)                                           │
-  I  POMP (de pilaar; yochlol groeit erin) ◄─► H  RESERVOIR (broedzakken) ─────┘
+  I  POMP (de pilaar van vlees; Rivia zet de klep dicht) ◄─► H  RESERVOIR (broedzakken) ─┘
   G  gereedschapskamer (van de bewakers: om de rem te bedienen)
   A-E  het OUDE deel: oude inlaat (A), oude klok (B), droge leiding (C), buit (D), wapens (E); stilgelegd
 ```
@@ -110,12 +120,16 @@ pilaren, runentegels).
 | 4 | **De twee hoofdmannen** (vorig jaar) | Het brandstofsysteem: beproeving (M), cellen (L), reservoir (H), pomp (I), de aders, het sorteren in K. Betaald met Romeins zilver (N). | T1, M, L, N, H, I | `CAMPAIGN_LOG.md` (de hoofdmannen, Brutus), ch4-print (tally sticks, biecht) |
 | 5 | **De Mars-cultus** (nieuwste laag: Romeinse letters bovenop alles) | De Latijnse rand van het altaar; de Romeinse naam over de oude namen | F1 | `CAMPAIGN_LOG.md` ("serve Mars directly") |
 
-**Twee persoonlijke sporen, geen bouwers:**
-- **Iris: Carthago.** Rome viel Carthago aan; de god at mee van die oorlog. In K hangt bij de tiendhaken een amulet met
+**Twee persoonlijke sporen, geen bouwers (beide vervallen zondag: Iris is afwezig, haar spoor wordt niet gespeeld; zie het avondboek, A3):**
+- **Iris: Carthago (vervallen zondag).** Rome viel Carthago aan; de god at mee van die oorlog. In K hangt bij de tiendhaken een amulet met
   het teken van Tanit (K5). **[voorstel, check met GM]** Past bij haar visioen (Tanit: "What is taken comes back, if you do not feed the thing
   that takes it"). Iris leest ook Lakonisch Grieks (`peoples.qmd`): zij is de enige die K2 helemaal kan lezen.
-- **Sparta** **[voorstel, check met GM]**: een Lakonische kras in K (K2): een Griekse huurling die hier ooit tegen Rome vocht, jaloers op
+- **Sparta (K2 vervallen zondag; het verhaal van Sparta's geketende god gaat naar de Galerij en naar Tanit)** **[voorstel, check met GM]**: een Lakonische kras in K (K2): een Griekse huurling die hier ooit tegen Rome vocht, jaloers op
   Romes muren. Alleen een taalspoor, niet "de oudste oorlog".
+
+**Alles is een hoard (12 dec):** de hele tempel is de **schatkamer van de oorlogsgod**: wat hij door de eeuwen nam, in lagen als
+aardlagen. Vuursteen en bot, bronzen schilden, Romeinse standaarden, Carthaagse buit, kerfstokken. **Alles is spectraal**
+(je hand gaat erdoorheen), **behalve het aambeeld, de ploeg en de speer** (alle drie in F). Dat is zelf een hint.
 
 **Waarom staat hier Grieks?** (canon, `cheat_card_ch4.html`) De Helvetii en de druïden schreven met Griekse letters;
 Tacitus noemt graven met Griekse opschriften op de grens van Germania en Raetia, "right here". Wie Grieks leest,
@@ -144,12 +158,13 @@ inham boven in F (kol 11-14, rij 17-18). Daar staat de klep.
 
 1. **Vóór Vercingetorix (fase 0-1):** de inham en de kloof zijn gevuld met rode druk, als hitte met een gezicht.
    Wie erin stapt: **DC 15 Wis**. Mislukt: bang tot het einde van je volgende beurt, en je deinst terug naar J (of de
-   oostgang). Gelukt: je kunt in de inham staan en F inkijken (het altaar gloeit, de pilaren, verder niemand), maar
+   oostgang). Gelukt: je kunt in de inham staan en F inkijken (het aambeeld, de pilaren, verder niemand), maar
    elke beurt in F zelf kost **2d6 vuur**, en de box gilt. Er valt in F zelf nog niets te halen (G ligt erachter: wie het waagt, mag). Vercingetorix ziet wie naar
    O7 sluipt: *"Not before me."* (geen worp; hij gaat er niet tussen staan, hij zegt het alleen).
 2. **Na Vercingetorix (fase 2):** de druk zakt tot warme wind. Je kunt erdoor zonder worp.
-3. **Janus (fase 3):** hij staat op **kol 13, rij 18**, precies waar de inham en de kloof samenkomen: één gezicht naar
-   O7, één naar de kloof. Wie via de kloof komt, staat dus ook voor hem. Zijn ene vraag en de gevolgen: zoals in het plan
+3. **Janus (fase 3):** hij hangt, genageld aan de spectrale **Poorten van de Oorlog**, op **kol 13, rij 18**, precies waar de
+   inham en de kloof samenkomen: één gezicht naar O7, één naar de kloof. Hij is een **bondgenoot, gevangen**, geen
+   vijand (scène 6, zie T). Wie via de kloof komt, staat dus ook voor hem. Zijn ene vraag en de gevolgen: zoals in het plan
    (eerlijk antwoord = voordeel voor Julia Jana; liegen = toch door, zonder voordeel). **Janus houdt niemand tegen.**
 
 ## Wat beweegt er (buiten J en F: maximaal drie dingen)
@@ -159,33 +174,56 @@ wachten op de **Hidden (GM)-laag** tot ze zichtbaar worden.
 
 | Wat | Start | Route | Wanneer zichtbaar | Bij contact |
 |---|---|---|---|---|
-| **De twee hoofdmannen** (`S6_Wraith` ×2) | K, bij de nissen (kol 4, rij 14 en kol 4, rij 16) | Na de K-scène drijven ze weg: K → J (langs de baar, ze buigen voor Vercingetorix) → O4 → M → noordgang → N. Daar blijven ze bij hun tafel. | In K bij binnenkomst (plan). Daarna 1× in M of de noordgang als iemand daar is, en in N. | **Geen gevecht.** Biecht gelukt in K: ze zeggen niets meer, ze wachten. Biecht mislukt: in N een tweede kans, één speler, Religion of Persuasion DC 14 (voordeel met het dagboek N3). Aangevallen: ze vervagen na 1 ronde (plan). |
-| **De Aderloper** (een kluwen bloedrank) **[voorstel, check met GM]** | I, aan de voet van de pilaar (kol 24, rij 16) | Kruipt langs de aders naar de box: fase 1 = I → oostgang; fase 2 = O6 → J; fase 3 = de inham van F. | Fase 1 (je hoort het schuren in de oostgang). | **1 worp:** wie hij raakt, DC 12 Dex of vastgegrepen (ontsnappen: Athletics DC 12, één actie) en 1d6 necrotisch. Weg met elk vuur, radiant, of 5 schade (AC 10). **Pilaar in I verbrand: hij verschrompelt meteen.** Bereikt hij F: hij lost op in het altaar, de slag versnelt, verder niets. |
+| **De twee hoofdmannen** (`S6_Wraith` ×2) | K, bij de nissen (kol 4, rij 14 en kol 4, rij 16) | Na de K-scène drijven ze weg: K → J (langs de baar, ze buigen voor Vercingetorix) → O4 → M → noordgang → N. Daar blijven ze bij hun tafel. **TIWAZ in K:** ze blijven gebonden, geen biecht. **OTHALAN:** ze worden vrij en biechten. | In K bij binnenkomst (plan). Daarna 1× in M of de noordgang als iemand daar is, en in N. | **Geen gevecht.** Biecht gelukt in K: ze zeggen niets meer, ze wachten. Biecht mislukt: in N een tweede kans, één speler, Religion of Persuasion DC 14 (voordeel met het dagboek N3). Aangevallen: ze vervagen na 1 ronde (plan). |
+| **De Aderloper** (een kluwen bloedrank) **[voorstel, check met GM]** | I, aan de voet van de pilaar (kol 24, rij 16) | Kruipt langs de aders naar de box: fase 1 = I → oostgang; fase 2 = O6 → J; fase 3 = de inham van F. | Fase 1 (je hoort het schuren in de oostgang). | **1 worp:** wie hij raakt, DC 12 Dex of vastgegrepen (ontsnappen: Athletics DC 12, één actie) en 1d6 necrotisch. Weg met elk vuur, radiant, of 5 schade (AC 10). **Pomp in I stilgezet (of pilaar verbrand): hij verschrompelt meteen.** Bereikt hij F: hij lost op in het altaar, de slag versnelt, verder niets. |
 | **Thusnelda** (`S7_Thusnelda`), alleen als hij mee is (plan) | Bij de schedelmond of bij de groep | Loopt mee met de traagste speler. Gaat niet langs Janus tot iemand het hem vraagt. | Altijd zichtbaar | Geen worp. Leest de runen in K, L, T1 hardop als iemand het vraagt (telt als geslaagde History-worp voor runen). Meldt zich bij de zetel (plan). |
 
-Vercingetorix (J), Janus (O7), Mars, de glabrezu en de winches horen bij J en F en volgen het plan.
+Vercingetorix (J), Janus (O7), de oorlogsgod (met zijn twee schaduwwolven) en de winches horen bij J en F en volgen het avondboek. Geen glabrezu, geen yochlol.
 
 ## Saboteren: wat de spelers de machine kunnen afpakken
 
 Elke sabotage is **één speler (of twee), één worp of één actie, 1-2 minuten**. Het effect telt bij de finale. Alle
 effecten zijn **[voorstel, check met GM]**: ze haken in op de regels van het ritueel in `s7_finale_plan.md` (Spanning, legendary actions,
-Summon, de yochlol) en maken het ritueel lichter, niet makkelijk.
+Summon) en maken het ritueel lichter, niet makkelijk.
 
 | Waar | Sabotage | Wie / worp | Effect in de finale |
 |---|---|---|---|
-| K | De sortering van de botten kapotmaken (de teller van de mond) | 1 speler: Athletics DC 10, of automatisch met 2. **Pas na de biecht**: ervoor worden de hoofdmannen 1 ronde vijandig en vervagen. | Mars kan **Summon the Fallen** niet gebruiken (geen schaduwdemon). Vanavond staat Summon toch uit (avondboek C6): alleen sfeer, telt niet mee voor de 3. |
-| I | De pilaar (de pomp) verbranden | 1 speler, 1 actie, vuurbron (eigen lampolie of fakkel, Sigrun's alchemist's fire, een vuurspreuk) of radiant. Geen worp. De olie uit G ligt achter F. | Geen yochlol in het ritueel (avondboek C5). |
+| K | De sortering van de botten kapotmaken (de teller van de mond) | 1 speler: Athletics DC 10, of automatisch met 2. **Pas na de biecht**: ervoor worden de hoofdmannen 1 ronde vijandig en vervagen. | Alleen sfeer: Summon the Fallen staat vanavond toch uit (avondboek C6). Telt niet mee voor de 3. |
+| I | De pomp stilzetten: Rivia vindt de klep (Investigation DC 14, of tinker's tools); een ander met Nature of Medicine DC 14; Julia's Twilight-licht geeft voordeel. Of: één actie met vuur of radiant op de pilaar (geen worp; rook: DC 13 Con of poisoned binnen 10 ft). | Zie links. De olie uit G ligt achter F. | **−1 Spanning** (telt als sabotage, zelfde plafond). Mislukt: DC 13 Con of poisoned tot de volgende short rest (of +1 corruptie). |
 | Aderknoop (westkant I, kol 19-20, rij 15-17) | De knoop doorhakken of verbranden waar alle aders samenkomen | 1 speler: vuur = automatisch; anders slashing + Athletics DC 13 (mislukt: 1d6 gif, opnieuw mag). | Mars heeft in de eerste fase **1 legendary action** in plaats van 2. |
 | H | Het reservoir (de grote cluster broedzakken) leegsteken of verbranden | 1 speler met vuur (1 actie), of 2 spelers met wapens: één Athletics DC 13 (de ander helpt). Wie het doet: DC 12 Con of vergiftigd 1 minuut. | **−1 Spanning** aan het begin van het ritueel. |
 | M | De eedketting doorknippen (de geloften van de zonen) | 1 speler: Athletics DC 12, of smith's/thieves' tools DC 10. | **−1 Spanning** aan het begin van het ritueel. |
 | B (alleen via F, na of tijdens het ritueel) | De oude klok terugzetten van "bloeden" naar "zaaien" | 1 speler: Religion of Investigation DC 13 (2 beurten rennen vanaf F). | War Cry laadt **niet** meer op door een mislukte ritueelworp (de +1 Spanning telt wel). |
 
-**Plafond:** samen hooguit **−2 Spanning** (H + M), en Spanning gaat nooit onder 0. K en de aderknoop samen laten Mars
+**Plafond:** samen hooguit **−2 Spanning** (H, M en de pomp in I), en Spanning gaat nooit onder 0. K en de aderknoop samen laten Mars
 in de eerste fase 1 legendary action zonder Summon over: hij doet dan nog Multiattack 3 + 1 (≈ 46 schade per ronde in
 plaats van ≈ 57). Het ritueel blijft gevaarlijk.
 
 **Totaal-plafond (voorstel):** hooguit **drie** sabotage-effecten tellen in de finale; heeft de groep er meer gedaan, dan
 kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
+
+## Het pelgrimspad: de botbrug (voor K)
+
+**Rol in de machine:** **De toegangsweg van de pelgrims.** Wie de god komt eren, loopt hier.
+
+**Type / Beloning / Straf:** vaardigheidsmoment met een rite (geen gevecht). **Beloning:** wie de rite volgt (of goed faket)
+loopt er ongedeerd en snel over. **Straf:** wie de rite breekt: **3d6 zuur** en **DC 12 Wis of +1 corruptie**. Geen naga's
+(geschrapt, 12 dec), geen bliksem.
+
+**De rite:** één voor één, met afstand tot de volgende, het wapen **getrokken met de punt omlaag**, en bij de eerste schedel
+de naam van de god noemen (Tiwaz; Romeinen zeggen Mars, dat werkt ook) en je eigen naam.
+
+**De rite leren (één aanwijzing is genoeg):** de gesneden figuurtjes op elke negende rib (Investigation of Perception DC 12) ·
+Thusnelda (*"One at a time. Point down. Say his name at the first skull. He likes to hear it."*) · Religion of History DC 13 ·
+Ursula's visioen *"spread out"*. **Nadoen zonder het te geloven:** Performance of Deception DC 13 per speler.
+
+**Read-aloud** (avondboek scène 2):
+
+> The bone road runs out over a lake of green bile, one skull wide, straight into the mouth of the hill. Along both edges, ribs stand up like the stakes of a fence, and every ninth rib is carved: a small figure, walking, spear held point down. The bones under your feet are worn smooth in the middle, the way a temple step is worn. Many people have walked here. They walked it one at a time.
+
+**Gebroken (met z'n tweeën tegelijk, wapen in de schede, gerend, gevlogen, geen naam):** *"The bones under you do not break. They simply stop holding you. The bile is warm, and it knows your name now."* Uit de gal klimmen kost niets extra.
+
+---
 
 ## K: The Mouth (Ossuary)
 
@@ -197,9 +235,11 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Spelen:** Spelen (plan-beat) · **Tijd:** 20 min (plan); objecten 1-2 min per speler
 
+**Type / Beloning / Straf:** rollenspel en raadsel met straffende poortwachters (**geen barrière**: wie faalt, mag toch verder). **Beloning:** TIWAZ = doorgelaten; OTHALAN = de hoofdmannen worden vrij en biechten (voordeel op de Bloedstap in F). **Straf:** fout antwoord = **elke wraith (MM Wraith) gebruikt één keer Life Drain op één PC** (+6, 4d8+3 necrotic, DC 14 Con of max HP omlaag met de schade tot een long rest). Geen initiatief, geen gevecht.
+
 **Read-aloud** (Chris live; id `s7_room_K`):
 
-> The stair ends inside a second skull, smaller than the hill, its teeth picked out in inlaid bone and its eyes three dark niches in the far wall. The floor is a carpet of bones, not scattered but sorted: by size, by age, by people, stacked with a care that took someone years. It smells of cold ash and lamp oil, and somewhere below you something beats, once, slowly. Two empty suits of good Germanic armour stand among the bones, and turn their helmets towards you.
+> The stair ends in a round room, and its floor is a second skull, smaller than the hill, teeth picked out in inlaid bone. Around it, bones. Not scattered. Sorted: skulls with skulls, hands with hands, by size and by age, with a care that took someone years. In the far wall, three niches, each cut with one rune. And between you and the niches stand two suits of good Germanic mail with nobody inside them. They turn together. "Pilgrims," says one, in a voice like wind in an empty longhouse. "You carry his spear. Then you know his name. Answer, and pass." "Both sides feed me, and I belong to neither. I end every feast and begin the next. Name me. Put my rune in the wall."
 
 **Objecten:**
 
@@ -209,16 +249,16 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
   - *GM Notes:* Laag 1. Canon (`cheat_card_ch4.html`): de Helvetii (Kelten, hier vóór de Suebi) en de druïden schreven met Griekse letters. Dit is hun werk: het oudste deel van de mond. Iris (Grieks) en vermoedelijk Julia Jana (senatorsdochter) lezen de klanken. Wie ΗΛΙΟΣ bij de zuidelijke stenen zag: automatisch het verband. Geen finale-effect; het verklaart waarom er Grieks in een Germaans bos staat.
   - *Wie kan het lezen:* Elke PC die Grieks leest · *Token:* `S7_Obj_K1_Teeth`
   - *Extra (clip `s7_trace_helvetii_01`, ca. 32 s, optioneel; na History DC 13 (wie schreef dit)):* "Long before the Romans came, before even the Suebi, this valley belonged to the Helvetii. Their priests had no letters of their own, so they borrowed the Greeks', traded north along the rivers. They cut their own words in that foreign script, and the teeth of this skull still carry them: a Celtic prayer, spelled the Greek way, worn smooth by centuries of fingers that could not read it."
-- **K2 A clipped line by the stair** (kol 4, rij 15 (muur naast de trap))
-  - *Doen:* Vinden: Perception DC 12 (Iris automatisch: het springt eruit). Lezen: alleen Lakonisch Grieks (Iris).
+- **K2 A clipped line by the stair** (vervallen zondag: Iris is afwezig) (kol 4, rij 15 (muur naast de trap))
+  - *Doen:* **Vervallen zondag** (alleen Iris leest Lakonisch). Vinden: Perception DC 12; lezen: alleen Lakonisch Grieks.
   - *Notes (spelers, EN):* "Scratched small beside the stair, in Greek, in an old short-clipped dialect: a single line and a letter like an upturned V."
   - *GM Notes:* [voorstel, check met GM] Voor Iris (Lakonisch): *"Rome builds walls. We were the wall."* De Λ is het schildteken van Sparta. Een Griekse huurling die hier ooit voor de stammen tegen Rome vocht, en jaloers keek naar Romes muren. Alleen een taalspoor en een moment voor Iris; geen mechaniek. Mag weg als Chris het niet wil.
   - *Wie kan het lezen:* Alleen Iris (Lakonisch Grieks) · *Token:* `S7_Obj_K2_Laconian`
-  - *Extra (clip `s7_trace_sparta_01`, ca. 30 s, optioneel; alleen Iris (Lakonisch Grieks)):* "Somewhere in the long wars against Rome, a Greek came north to fight for pay. He spoke the clipped speech of Laconia, where boys were raised to be a wall of shields. He stood in this dark and watched the tribes trade blood with a god, and before he left he scratched one line by the stair, for anyone who could still read it."
+  - *Extra (clip `s7_trace_sparta_01`, ca. 30 s, optioneel; alleen Iris (Lakonisch Grieks); vervallen zondag):* "Somewhere in the long wars against Rome, a Greek came north to fight for pay. He spoke the clipped speech of Laconia, where boys were raised to be a wall of shields. He stood in this dark and watched the tribes trade blood with a god, and before he left he scratched one line by the stair, for anyone who could still read it."
 - **K3 The three niches (FEHU, OTHALAN, TIWAZ)** (FEHU kol 2, rij 14 (oog); OTHALAN kol 3, rij 15 (neus); TIWAZ kol 2, rij 16 (oog))
-  - *Doen:* Eén speler legt een bot (of het amberen OTHALAN-teken) in één nis. **OTHALAN:** het botgordijn in O5 valt. **TIWAZ:** de box zoemt luid en de hartslag springt een fase vooruit. **FEHU:** munten rinkelen een gat in, verder niets. Investigation DC 12 bij TIWAZ: de rune is over een ouder teken gekrast.
+  - *Doen:* Eén speler zet de rune in één nis (of spreekt hem uit) als antwoord op het raadsel. **TIWAZ** (oorlog; het antwoord van een aanbidder): doorgelaten, onopgemerkt; het botgordijn in O5 gaat open zonder worp; de hoofdmannen blijven gebonden, geen biecht. **OTHALAN** (thuis; het eerlijke antwoord): fout voor de tempel, maar de hoofdmannen worden vrij en biechten; geen Life Drain; botgordijn open zonder worp. **FEHU** (vee, zilver): fout, **elke wraith gebruikt één keer Life Drain** (MM Wraith: +6, 4d8+3 necrotic, DC 14 Con of max HP omlaag tot een long rest); daarna laten ze de groep door, botgordijn DC 12 Wis of +1 corruptie. Een ander antwoord: ook Life Drain, het raadsel één keer opnieuw. Investigation DC 12 bij TIWAZ: de rune is over een ouder teken gekrast.
   - *Notes (spelers, EN):* "Three niches where the eyes and nose should be, each cut with one rune: cattle, the upward arrow, and the house. The arrow is cut deeper and newer than the others, and under it you can still see the ghost of something round."
-  - *GM Notes:* Laag 1 + 4. Plan: OTHALAN is het antwoord (de hoofdmannen zeggen het zelf na de biecht: "Home. Put the home-rune in the wall."). Machine: de drie kleppen van de inlaat (rijkdom, oorlog, thuis). OTHALAN = het zegel van de bewakers: het sluit de mond af en het gordijn valt. **Geen skeletten meer** bij een fout (regel: geen gevechten). TIWAZ over een oud zonneteken = canon (hoofdmannen kerfden TIWAZ over de oude tekens). Runen lezen: History DC 13 (`chapter4.qmd`), Thusnelda automatisch.
+  - *GM Notes:* Laag 1 + 4. Het raadsel: *"Both sides feed me, and I belong to neither. I end every feast and begin the next. Name me. Put my rune in the wall."* De hoofdmannen spreken Tiwaz, nooit Mars. **De biecht (na OTHALAN, of Religion/Persuasion DC 14 na TIWAZ):** een Romein met de brede purperen streep betaalde het zilver; Brutus' naam pas als Tanit belooft het na te vertellen; **wie de biecht hoorde: voordeel op de Bloedstap in F.** Hintladder: de box zoemt bij TIWAZ en wordt koud bij OTHALAN; Tanit of History DC 13; Thusnelda: *"They want the name of the god. They need the name of home."* Na twee foute antwoorden laten ze de groep door (met de straf). Aangevallen (of Turn Undead): elk één Life Drain, dan vervagen ze; geen biecht. Machine: de drie kleppen van de inlaat (rijkdom, oorlog, thuis). **Geen skeletten, geen gevecht.** TIWAZ over een oud zonneteken = canon (hoofdmannen kerfden TIWAZ over de oude tekens). Runen lezen: History DC 13 (`chapter4.qmd`), Thusnelda automatisch.
   - *Wie kan het lezen:* Runen: History DC 13 of Thusnelda · *Token:* `S7_Obj_K3_Niche_FEHU / _OTHALAN / _TIWAZ`
   - *Extra (clip `s7_trace_tiwaz_01`, ca. 30 s, optioneel; na History DC 13 (runen) of Thusnelda):* "The tribes of the forest gave their war god a single sign: an arrow pointing up. They cut it over older marks, over the sun that the people before them had honoured, as if war could simply be written on top of everything else. Three runes guard this skull now: wealth, war, and home. Only one of them was ever meant to close a door."
   - *Beloning voor wie luistert:* Hint: maar één nis sluit een deur (OTHALAN).
@@ -227,15 +267,15 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
   - *Notes (spelers, EN):* "The bones are sorted into heaps that do not care who they were: a skull still wearing a scrap of a bronze neck-ring, Roman hobnails from a rotted sandal, a jaw with filed teeth. The oldest bones are brown and crumble at a touch; the newest are white."
   - *GM Notes:* Laag 4 op laag 1. Canon: de hoofdmannen sorteerden deze botten als devotie (ch4-print). Bij DC 12: doden van veel volken en eeuwen, op één hoop: de god eet van elke tafel. Machine: dit is de teller van de inlaat. **Sabotage K:** omgooien = Mars geen Summon the Fallen. Doe het pas na de biecht, anders worden de hoofdmannen 1 ronde vijandig en vervagen ze (geen gesprek meer).
   - *Wie kan het lezen:* Iedereen (DC 12) · *Token:* `(geen token: kaart)`
-- **K5 The tithe-hooks** (kol 4-5, rij 13 (bij de kaarsjes, noordwand))
-  - *Doen:* Bekijken: geen worp. Iris herkent het amulet meteen. Meenemen: 1 actie.
+- **K5 The tithe-hooks** (Tanit-amulet: vervallen zondag, Iris is afwezig) (kol 4-5, rij 13 (bij de kaarsjes, noordwand))
+  - *Doen:* Bekijken: geen worp. **Het Iris-moment (amulet, Carthago-clip) vervalt zondag.** Meenemen: 1 actie.
   - *Notes (spelers, EN):* "A row of iron hooks in the wall, each holding one small thing: a bent bronze brooch, a Roman belt-plate, a boar's tusk, a child's clay bead. On the last hook hangs a clay pendant with a sign on it: a triangle, a bar across it, and a disc on top."
   - *GM Notes:* [voorstel, check met GM] De tiendhaken: van elke oorlog één ding. Het laatste is het **teken van Tanit** uit Carthago: Rome nam het in 146 v.Chr., de god nam het van Rome. Iris' spoor (Carthago, niet een oudere oorlog). Past bij haar visioen (Tanit: "What is taken comes back, if you do not feed the thing that takes it"). Als Iris het meeneemt en Mars ziet het: *"Carthage. I remember Carthage. Seventeen days."* [voorstel, check met GM] Geen mechaniek.
   - *Wie kan het lezen:* Iris herkent het teken; iedereen ziet het · *Token:* `S7_Obj_K5_Tithe_Hooks`
-  - *Extra (clip `s7_trace_carthage_01`, ca. 60 s, optioneel; alleen Iris (haar visioen)):* "Far to the south, across the sea, there was once a city called Carthage. For a hundred years it fought Rome for the sea itself, and in the end Rome came to its walls and did not leave. The legions fought through its streets for days, house by house, then burned what was left and sold its people in the markets. Its goddess was shown as a figure with a disc for a head and arms held wide, a mother who gathers. A clay pendant bearing her sign hangs here on a hook in the dark, a long way from home. The war god collects. He does not forget. Neither, it seems, does she. What is taken comes back, if you do not feed the thing that takes it."
+  - *Extra (clip `s7_trace_carthage_01`, ca. 60 s, optioneel; alleen Iris (haar visioen); vervallen zondag):* "Far to the south, across the sea, there was once a city called Carthage. For a hundred years it fought Rome for the sea itself, and in the end Rome came to its walls and did not leave. The legions fought through its streets for days, house by house, then burned what was left and sold its people in the markets. Its goddess was shown as a figure with a disc for a head and arms held wide, a mother who gathers. A clay pendant bearing her sign hangs here on a hook in the dark, a long way from home. The war god collects. He does not forget. Neither, it seems, does she. What is taken comes back, if you do not feed the thing that takes it."
   - *Beloning voor wie luistert:* Inzicht in Iris' visioen (Tanit). Wie het hoort en daarna het amulet pakt: **Inspiration** (1×).
 - **O5 The bone curtain (opening to J)** (O5, kol 6.5, rij 15.5)
-  - *Doen:* Erdoor zonder OTHALAN in de nis of zonder biecht: per speler **DC 12 Wis of +1 corruptie** (zoals de gal). Met OTHALAN of na de biecht valt het gordijn: geen worp.
+  - *Doen:* Na TIWAZ of OTHALAN gaat het gordijn open zonder worp. Na FEHU: per speler **DC 12 Wis of +1 corruptie**.
   - *Notes (spelers, EN):* "Strings of finger-bones hang across the doorway like a bead curtain, sorted and knotted. They click softly when the beat comes."
   - *GM Notes:* Zachte grendel van K (er is geen deur). Haalt de rol over van de oude kaakdeur uit de ch4-prep. Token verwijderen (of naar de GM-laag) zodra het valt.
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_O5_Bone_Curtain`
@@ -244,13 +284,37 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Beweegt / reageert:** De twee hoofdmannen (`S6_Wraith` ×2): plan-beat hier, daarna drijven ze naar N (zie "Wat beweegt er").
 
-**Schat:** Het Tanit-amulet (K5, voor Iris, geen geldwaarde). Verder niets: de mond neemt, hij geeft niet.
+**Schat:** Het Tanit-amulet (K5, geen geldwaarde; Iris-moment vervallen zondag). Verder niets: de mond neemt, hij geeft niet.
 
 **Geheimen en de finale:** **Biecht** (plan): voordeel op de Bloedstap voor wie hem hoorde, en Brutus' streep (zonder naam, tenzij Tanit het belooft). **Sabotage K:** Mars geen Summon. OTHALAN-kennis voor het ritueel (+2 met het amberen teken, plan).
 
-**Gevaar:** Botgordijn: DC 12 Wis of +1 corruptie. TIWAZ in de nis: de hartslag springt een fase vooruit (alles sneller, verder geen schade).
+**Gevaar:** Life Drain bij een fout antwoord (zie boven). Botgordijn na FEHU: DC 12 Wis of +1 corruptie.
 
-**MapTool:** Token-laag, eerst Hidden: `S6_Wraith` ×2 op kol 4, rij 14 en kol 4, rij 16. Object-laag (nog te maken): `S7_Obj_K1_Teeth` (kol 3, rij 15), `S7_Obj_K2_Laconian` (kol 4, rij 15), `S7_Obj_K3_Niche_FEHU` (kol 2, rij 14), `S7_Obj_K3_Niche_OTHALAN` (kol 3, rij 15), `S7_Obj_K3_Niche_TIWAZ` (kol 2, rij 16), `S7_Obj_K5_Tithe_Hooks` (kol 5, rij 13), `S7_Obj_O5_Bone_Curtain` (kol 6, rij 15). Licht: dim, de kaarsjes op kol 4, rij 13.
+**MapTool:** Token-laag, eerst Hidden: `S6_Wraith` ×2 (statblok MM Wraith) op kol 4, rij 14 en kol 4, rij 16. Object-laag (nog te maken): `S7_Obj_K1_Teeth` (kol 3, rij 15), `S7_Obj_K2_Laconian` (kol 4, rij 15), `S7_Obj_K3_Niche_FEHU` (kol 2, rij 14), `S7_Obj_K3_Niche_OTHALAN` (kol 3, rij 15), `S7_Obj_K3_Niche_TIWAZ` (kol 2, rij 16), `S7_Obj_K5_Tithe_Hooks` (kol 5, rij 13), `S7_Obj_O5_Bone_Curtain` (kol 6, rij 15). Licht: dim, de kaarsjes op kol 4, rij 13.
+
+---
+
+## De Galerij van Kampioenen (de gang van K naar J)
+
+**Rol in de machine:** **De schatkamer van de god.** Alles wat hij door de eeuwen nam, in lagen.
+
+**Type / Beloning / Straf:** verkenning en lore. **Beloning:** aanwijzingen voor het ritueel, het Zonnepad, de Janus-rite en het verborgen ploeg-pad. **Straf:** wie een relikwie onvoorzichtig aanraakt (pakt, meeneemt): **DC 13 Wis of 2d6 necrotic** (of +1 corruptie, keuze van de speler). Groeten, eren of alleen kijken is veilig.
+
+**Plek:** de lange gang achter het botgordijn (O5), van K naar J. Geen kaartwijziging: vertel het **[voorstel, check met GM]** (alternatief: leg de alkoven in M en L). **Spelen:** vertellen, 10 min (plan); schrappen bij uitloop: alleen alkoof 1, 3 en 7. **Alles is spectraal** (je hand gaat erdoorheen), behalve het aambeeld, de ploeg en de speer in F.
+
+**Read-aloud** (begin; avondboek `#galerij`):
+
+> Behind the bone curtain the passage is lined with alcoves, like the tombs along a road outside a city. In each, a thing that should be rusted or rotted shines as if it was taken yesterday, and when you reach for it your hand closes on cold air. Between the alcoves, now and then, someone walks past you the other way: a man in old armour, then a woman with a torch, then nobody. They do not see you. They have walked this way a very long time.
+
+| Alkoof | Wat er ligt | Hint |
+|---|---|---|
+| 1 Vercingetorix | een gebroken Arverner zwaard en een ketting van zes schakels (Alesia; zes jaar geketend in Rome; gewurgd in 46 v.C.) | *"The chains are older than the man. They were made to hold something that does not die."* |
+| 2 Pompeius | een lauwerkrans, een afgehakt touw (Farsalos; vermoord in Egypte) | hij was een slachtoffer, geen drager: de speer maakt ook wie hem tegenkomt kapot |
+| 3 De legaat (de Wight uit sessie 1) | een zegelring met een lege plek | na de moord op Caesar stuurden Brutus en Cassius de speer met hem naar het noorden |
+| 4 Brutus en Cassius | twee dolken, schoon (Filippi, 42 v.C.) | wie hem draagt zonder hem te gebruiken, blijft zichzelf |
+| 5 De twee hoofdmannen | een zak zilver, nog warm | de laatsten die een koopje sloten |
+| 6 Sparta's geketende god | een bronzen krijger in boeien (Pausanias 3.15.7, Enyalios) | **kettingen houden hem alleen als er een eed in zit.** Tanit (History DC 12) kent het verhaal: **voordeel op de eerste winch in F** (Iris' moment gaat zondag naar Tanit) |
+| 7 Romulus' voor | een lege plek in de vorm van een ploegschaar en een strook aarde die niet rood is (Plutarchus, Romulus 11) | hint voor het **ploeg-pad**: *waar is de ploeg gebleven?* (in F, roestig, tussen de buit) |
 
 ---
 
@@ -264,9 +328,11 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Spelen:** Spelen (plan-scène) · **Tijd:** 35 min (plan); objecten 1-2 min
 
+**Type / Beloning / Straf:** gemengd: een duel (kort, begrensd), een raadsel (het Zonnepad) en rollenspel (de laatste minuut). **Beloning:** Vercingetorix sterft en vertelt hoe het ritueel werkt (voordeel op de Bloedstap); de vuurschalen reinigen Ursula's bijl; F gaat open. **Straf:** een verkeerde volgorde van de schalen = alles dooft en **wie de laatste schaal aanstak, krijgt 2d6 vuur**; elke treffer in het duel kost HP die in F blijven ontbreken.
+
 **Read-aloud** (Chris live; id `s7_room_J`):
 
-> A long hall, cold as a cellar. In the middle lies a great slab of stone, tilted on its bed, and beside it stands a tall man in rusted Gallic armour. He watches you, and says nothing. At each of the four walls stands an iron fire-bowl, cold, packed with old pitch, a small sun cut into its rim. A crack runs across the floor towards the south, and out of it comes warm air that smells of iron.
+> A long hall, its roof low enough to touch. At its centre, a slab of grey stone like a bier, and at each of the four walls an iron fire-bowl, cold, packed with old pitch. He stands at the head of the bier. His armour is Arvernian work two centuries out of fashion, rusted through where a living man would have died ten times over. He is not breathing. He raises his sword, not in threat, but the way a man raises a hand to greet someone he has waited for. "Again," he says, in Latin thick with an accent older than the Empire. "Always again. Tell me this time is the one that ends it."
 
 **Objecten:**
 
@@ -279,18 +345,18 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 - **J2 Six links on the wall** (kol 10, rij 13 (noordwand boven de baar))
   - *Doen:* Bekijken: Insight of History DC 12.
   - *Notes (spelers, EN):* "Six iron links are nailed to the wall in a row, each from a different chain: one thick as a wrist, one fine as a bracelet. Under the last one hangs a knot of old rope."
-  - *GM Notes:* Laag 2. Canon: zes jaar in ketenen, Caesars triomftocht, gewurgd in 46 v.Chr. Het touw is de wurging. Geeft een speler de woorden voor zijn laatste minuut ("Tell me... does Gaul still stand?"). Geen mechaniek.
+  - *GM Notes:* Laag 2. Canon: zes jaar in ketenen, Caesars triomftocht, gewurgd in 46 v.Chr. Het touw is de wurging. Geeft een speler de woorden voor zijn laatste minuut (*"Tell me... do the Arverni still light their fires on Gergovia?"*). Geen mechaniek. **Vercingetorix zegt nooit "Gaul", "Gauls" of "Gallic"** (dat zijn Romeinse woorden): hij was koning van de Arverni en versloeg Caesar bij Gergovia. De vertelling mag die woorden wel gebruiken.
   - *Wie kan het lezen:* Iedereen (DC 12) · *Token:* `S7_Obj_J2_Six_Links`
   - *Extra (clip `s7_trace_alesia_02`, ca. 26 s, optioneel; na Insight of History DC 12):* "Vercingetorix was not killed at Alesia. Rome kept him. For six years he lived in chains, and when Caesar finally celebrated his triumph, the king of the Gauls walked behind the chariot through the streets of Rome. Then they strangled him. Six links on a wall. One knot of rope. Someone here remembered all of it."
 - **J3 The gold torc** (kol 9, rij 14 (aan het hoofdeinde van de baar))
   - *Doen:* Pakken vóór zijn dood: hij legt zijn hand erop, *"Not yet."* (geen worp, hij geeft het niet). Na zijn dood ligt het in de as.
   - *Notes (spelers, EN):* "A heavy neck-ring of twisted gold lies at the head of the slab, open at the front, its ends shaped like two small heads."
-  - *GM Notes:* Laag 2. Zijn halsring. Schat na zijn dood (75 gp), maar vooral een herinnering voor Ursula's epiloog ("does Gaul still stand?"). Geen magie.
+  - *GM Notes:* Laag 2. Zijn halsring. Schat na zijn dood (75 gp), maar vooral een herinnering voor Ursula's epiloog (zijn vraag over Gergovia). Geen magie.
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_J3_Torc`
 - **J4 The four fire-bowls (Sun-Path)** (oost kol 13, rij 14; zuid kol 10, rij 15; west kol 7, rij 14; noord kol 10, rij 13)
-  - *Doen:* Plan: aansteken in de loop van de zon (oost, zuid, west, noord), 1 actie per schaal. Fout = alles dooft, opnieuw.
+  - *Doen:* Plan: aansteken in de loop van de zon (oost, zuid, west, noord), 1 actie per schaal. Fout = alles dooft, opnieuw, en wie de laatste schaal aanstak krijgt 2d6 vuur. Bij het vierde vuur is een wapen in de vlam zon-geraakt tot het einde van de sessie.
   - *Notes (spelers, EN):* "Four iron bowls on short legs stand at the four sides of the hall, packed with old pitch and cold. Each has a small sun cut into its rim: on the east bowl the sun is half risen, on the south bowl it stands high, on the west bowl it is half set, and the north bowl shows only the line where the sun went down."
-  - *GM Notes:* Plan (Zonnepad, ongewijzigd). Het zonnetje op de rand is een vierde aanwijzing naast lied, droom en het heiligdom. In de machine: zon tegen oorlog, het enige dat de regelaar kan stilzetten. Een fakkel, tinderbox of vuurspreuk volstaat (de olie in G ligt achter F en is er pas in het ritueel). De Notes noemen per schaal welke zon erop staat, zodat de volgorde uit het token zelf te halen is.
+  - *GM Notes:* Plan (Zonnepad, ongewijzigd). Het zonnetje op de rand is een vierde aanwijzing naast lied, droom en het heiligdom. **Waarom een zonnepuzzel in een oorlogstempel:** de tempel is gebouwd op een ouder heiligdom van de zon (Grannus, Belatucadrus); de oorlogsrune in K is over een ouder zonneteken gehakt, de vier schalen zijn wat er van dat heiligdom over is (Religion/History DC 13 of Tanit). Vercingetorix is een Arverner: alleen de oude zon kan hem laten gaan. **De bijl reinigen:** zodra de vierde schaal goud brandt mag Ursula's grote bijl uit de box in het gouden vuur (één actie; de box gaat open, Ursula gooit nu haar DC 14): de bijl wordt zon-geraakt, de vloek is eruit, de speer ermee slaan raakt automatisch en de bijl blijft heel. In de machine: zon tegen oorlog, het enige dat de regelaar kan stilzetten. Een fakkel, tinderbox of vuurspreuk volstaat (de olie in G ligt achter F en is er pas in het ritueel). De Notes noemen per schaal welke zon erop staat, zodat de volgorde uit het token zelf te halen is.
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_J4_Firebowl_E / _S / _W / _N`
 - **J5 The warm crack** (kol 12-13, rij 14 (loopt naar het zuiden))
   - *Doen:* Hand erboven: geen worp. Hier hoor en voel je de hartslag het best.
@@ -306,9 +372,23 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Geheimen en de finale:** Plan: zijn laatste woorden = voordeel op de Bloedstap; het zonnewapen. Zijn dood zet de regelaar stil: hartslag fase 2, de druk bij de klep zakt.
 
-**Gevaar:** Geen buiten het plan.
+**Gevaar:** Het duel stopt na 3 treffers, 3 rondes of als hij onder 75 HP zakt; hij gebruikt één Dread Spatha per ronde (+9, 1d8+5 slash + 2d8 necrotic), geen Fear Aura. Zijn laatste vraag: *"Tell me... do the Arverni still light their fires on Gergovia?"* (laat een speler eerlijk antwoorden, dan as; wie het hoorde: voordeel op de Bloedstap).
 
 **MapTool:** Token-laag (Hidden tot binnenkomst): `S7_Vercingetorix_Bound` bij de baar (kol 10, rij 14). Object-laag (nog te maken): `S7_Obj_J1_Slab` (kol 10, rij 14), `S7_Obj_J2_Six_Links` (kol 10, rij 13), `S7_Obj_J3_Torc` (kol 9, rij 14), `S7_Obj_J4_Firebowl_E` (kol 13, rij 14), `_S` (kol 10, rij 15), `_W` (kol 7, rij 14), `_N` (kol 10, rij 13), met lichtbron uit tot aangestoken. `S7_Skeleton` ×1d4 alleen bij volledig gevecht (plan).
+
+---
+
+## Caesars alkoof (de gang van J naar de drempel)
+
+**Rol in de machine:** **De laatste bezitter van de speer.** Zijn trots is besmettelijk.
+
+**Type / Beloning / Straf:** rollenspel. **Beloning:** wie met hem praat en zijn grenzen benoemt, krijgt **voordeel op de biecht bij Janus** (stuk 4 van de uitdaging, T). **Straf:** wie hem gelijk geeft of zijn kroon/lauwer aanraakt: **DC 13 Wis of +1 corruptie**. Geen gevecht.
+
+**Read-aloud** (avondboek `#caesar`):
+
+> The last alcove before the red light is the largest, and it is not empty. A man sits in it on a folding ivory chair, the kind a magistrate carries, in a toga with a purple border, a wreath of gold laurel on thin hair. Twenty-three small wounds in the cloth, none of them bleeding. He looks up as if you are late for an appointment. "You came through my province," says Gaius Julius Caesar. "Everyone does, eventually."
+
+**Wat hij zegt (op zijn verleidelijkst):** over de Rubicon (49 v.C.): *"A stream. A man could step over it. They made it a law so they would never have to."* · over pomerium en dictator voor het leven (44 v.C.): *"Six months, they said. As if Rome could be saved by the calendar."* · over de voortekens (Bibulus, 59 v.C.): *"My colleague watched the sky for a year. I watched the Forum. Guess which of us they remember."* · als hij erop wordt gewezen dat hij Pontifex Maximus was: *"Who better to know which gods can be ignored?"* · de waarschuwing: *"A beaten king warned me once, in chains. I did not listen. Then a soothsayer said the Ides. I did not listen. Listen to the old man at the door. I would not. That is why I am sitting here."* Julia Jana en Tanit kennen de grenzen die hij brak; Cicero's *cedant arma togae* is een goed antwoord. Schrappen bij uitloop: alleen de eerste en de laatste regel.
 
 ---
 
@@ -318,9 +398,23 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Waarom hij bestaat:** Plan: de Drempel van Janus. Janus is niet de eigenaar van de tempel; hij staat alleen in de doorgang. Hier hangen ook de kerfstokken van de strijdschaar: elke verkochte zoon geteld vóór hij het hart in ging (canon ch4-print: OTHALAN over elke naam).
 
+**Janus (avondboek scène 6):** Janus wordt altijd eerst aangeroepen, vóór elke andere god; zijn deuren staan open in oorlog en al tweehonderd jaar open. Hij hangt, met twee gezichten, genageld door beide handpalmen aan de twee spectrale bronzen leden van de **Poorten van de Oorlog**, met kettingen van zwaarden om de polsen. Hij is een **bondgenoot, gevangen**; zijn vraag is raad, geen test (*"A door closes from one side. Who will stand on the far side?"*; een eerlijk antwoord = voordeel voor Julia Jana op één ritueelworp). Komen ze via de kloof, dan zien ze eerst het jonge gezicht, dat de naam fluistert.
+
+| # | Stuk (elk één keer) | Hoe | Worp |
+|---|---|---|---|
+| 1 | De naam | Noem hem **Clusivius**, de Sluiter (de cultus zegt al tweehonderd jaar alleen **Patulcius**, de Opener) | Religion/History DC 15; Julia Jana DC 13 met voordeel; via de kloof: geen worp |
+| 2 | De volgorde | Hij moet eerst worden aangeroepen | DC 15 Wis, anders gaat het eerste woord naar de oorlogsgod (mislukking) |
+| 3 | De offerande | Spelt-en-zoutkoek, wijn of wierook op de drempel; Tanit's korst brood telt | Religion DC 14 |
+| 4 | De biecht | Romes gebroken grenzen benoemen: Rubicon, pomerium, dictator voor het leven, de genegeerde voortekens | History of Persuasion DC 15; **voordeel na Caesars alkoof** |
+| 5 | De spijker | Eén legioenspijker eruit trekken | zon-geraakt of radiant (Ursula's gereinigde bijl, Julia): geen worp; of Str DC 16 met een magisch voorwerp |
+
+Een aanbidder gaat erdoor door een wapen te trekken en een druppel bloed op de drempel te laten vallen (elke PC die zo gaat: +1 Spanning); na Vercingetorix' dood laat Janus ze ook zonder bloed door. **De oorlogsgod doet in F zelf het koopje** (geen demon): zie F.
+
 **Plek:** O7 (kol 11.5, rij 16.5) → inham kol 11-13, rij 17-18 → F. De kloof (kol 14, rij 16-18, geen deur) komt op dezelfde plek uit. Janus staat op kol 13, rij 18.
 
 **Spelen:** Spelen (plan-beat) · **Tijd:** 10 min (plan); kerfstokken 1-2 min
+
+**Type / Beloning / Straf:** vaardigheidsuitdaging (Janus bevrijden: **3 successen vóór 2 mislukkingen**) plus rollenspel. **Beloning (bevrijd):** één arm komt los: één keer in het ritueel houdt hij de deur (één mislukte ritueelworp geeft geen Spanning) en hij kan de post van de deurwachter nemen. **Straf:** elke mislukte poging trekt de binding aan: **2d6 necrotic** voor wie sprak en **+1 Spanning**; bij twee mislukkingen blijft Janus genageld (hij helpt toch, maar kan de post niet nemen).
 
 **Read-aloud** (Chris live; id `s7_room_T`):
 
@@ -348,9 +442,9 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Schat:** Geen (de stokken hebben geen geldwaarde).
 
-**Geheimen en de finale:** Plan: Janus' vraag, voordeel voor Julia Jana. T1: terugval-voordeel op de Bloedstap.
+**Geheimen en de finale:** Janus bevrijd: één keer houdt hij de deur en hij kan de post van de deurwachter nemen. Zijn vraag: voordeel voor Julia Jana. T1: terugval-voordeel op de Bloedstap.
 
-**Gevaar:** De zachte grendel vóór Vercingetorix: DC 15 Wis, en 2d6 vuur per beurt in F (zie "De zachte grendel").
+**Gevaar:** De zachte grendel vóór Vercingetorix: DC 15 Wis, en 2d6 vuur per beurt in F (zie "De zachte grendel"). Mislukte Janus-poging: 2d6 necrotic en +1 Spanning.
 
 **MapTool:** Token-laag, Hidden tot fase 3: `S7_Janus_(Threshold_Vision)` op kol 13, rij 18 (de save heeft al een Janus-token: één is genoeg). Object-laag (nog te maken): `S7_Obj_T1_Tally_Sticks` (kol 11, rij 17), `S7_Obj_T2_Cleft` (kol 14, rij 17). Licht: rood, sterker per fase.
 
@@ -360,33 +454,35 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Rol in de machine:** **Hart en aambeeld.** Hier komt alles samen; hier wordt de god gevoed, en hier kan hij gebonden worden.
 
-**Waarom hij bestaat:** Plan: de finale. Elke laag bouwde hier mee: het altaar (oud), de vier Romeinse winches van Caesars ingenieurs (de rem, canon ch5), de kristalster van de cultus, en de Latijnse letters bovenop. De zetel is van de bewakers: iemand hield hem al eens dicht (canon: "the unmaking ritual takes what the original binding took").
+**Waarom hij bestaat:** Plan: de finale. Elke laag bouwde hier mee: het altaar dat nu een aambeeld is (oud), de vier Romeinse winches van Caesars ingenieurs (de rem, canon ch5), de kristalster van de cultus, en de Latijnse letters bovenop. De zetel is van de bewakers: iemand hield hem al eens dicht (canon: "the unmaking ritual takes what the original binding took").
 
 **Plek:** Kol 11-17, rij 19-25 (+ inham kol 11-13, rij 17-18). Pilaren: kol 12, rij 20 · kol 15, rij 20 · kol 12, rij 23 · kol 15, rij 23. Altaar kol 13-14, rij 21-22. Openingen: inham/kloof (noord), O8 (west, naar G), zuidwesthoek naar gang C (kol 10, rij 25), zuidoosthoek naar E (kol 16-17, rij 24).
 
 **Spelen:** Spelen (finale, plan) · **Tijd:** 45 min (plan)
 
+**Type / Beloning / Straf:** gevecht plus vaardigheidsuitdaging onder vuur (het ritueel). **Beloning:** de speer breekt; de graad hangt af van de Spanning en van het pad (aambeeld of ploeg). **Straf:** elke mislukte ritueelworp **+1 Spanning**, en de oorlogsgod en zijn twee schaduwwolven slaan. Geen extra monsters.
+
 **Read-aloud** (Chris live; id `s7_room_F`):
 
-> The chamber opens around a square altar that glows from inside like a forge-bed, red enough to hurt. Four round pillars stand around it, and at the foot of each a great iron winch, its chain running to a ring in the altar. On the north side waits a chair of black iron with four iron arms. Every red vein in the hill ends here, crawling over the floor towards the altar like roots towards water. The heat presses on your face, and the beat is no longer below you. It is in front of you.
+> The god's room is a hoard. Every wall is stacked with what he has taken, layer on layer like the cut side of a quarry: flint and bone at the bottom, then bronze shields, then the eagles of lost legions, then gold that still smells of Carthage, then cheap tally sticks. All of it shines, and all of it is a little too pale, like breath on a cold window. The floor is alive: a carpet of dark red growth, warm, pulsing slowly. Four great winches stand at the foot of four pillars, their chains running in to the open centre of the room and lying slack on the growth. And off to one side, in a drift of dead grain, stands an anvil the size of an ox, black and solid and very real. On the far side, a chair of black iron with four iron arms, open, waiting. Somewhere under all of it, red light, coming up through the cracks in the floor.
 
 **Objecten:**
 
-- **F1 The rim of names** (altaarrand, kol 13-14, rij 21-22)
+- **F1 The rim of names** (de rand van het aambeeld, uit het midden geschoven; kol 13-14, rij 21-22)
   - *Doen:* Lezen: Latijn zonder worp; de lagen eronder: Religion of History DC 13.
-  - *Notes (spelers, EN):* "Around the rim of the altar, words are cut over words. On top, fresh Latin: TO MARS, A VOW PAID, WILLINGLY AND RIGHTLY. Under it, runes. Under the runes, older letters, Greek in shape. It is one name written four times by people who never met."
+  - *Notes (spelers, EN):* "Around the rim of the anvil, words are cut over words. On top, fresh Latin: TO MARS, A VOW PAID, WILLINGLY AND RIGHTLY. Under it, runes. Under the runes, older letters, Greek in shape. It is one name written four times by people who never met."
   - *GM Notes:* Laag 5 bovenop alles: de samenvatting van het spoor. De Latijnse formule (votum solvit libens merito) is gewoon Romeins. Religion DC 13: het is één god met veel namen (canon). Wie hem bij het ritueel met een oudere naam aanspreekt, krijgt een reactie van Mars, geen mechaniek: *"That name. No one has fed that name in a long time."* {VH}
   - *Wie kan het lezen:* Latijn: iedereen; lagen: DC 13 · *Token:* `S7_Obj_F1_Altar_Rim`
   - *Extra (clip `s7_trace_mars_01`, ca. 30 s, optioneel; na Religion of History DC 13):* "Around the altar the names are cut one over another. At the bottom, letters shaped like Greek. Over them, the runes of the forest tribes. On top, fresh and sharp, the Latin of Rome: to Mars, a vow paid, gladly and deservedly. Different peoples, different alphabets, different names for the same hunger. None of them ever met. All of them fed the same fire."
 - **F2 The four winches** (bij de vier pilaren (zie plek))
-  - *Doen:* Plan: 1 actie per winch, DC 13 Athletics of tools. Bekijken: Rivia of smith's tools, geen worp: één pal zit vast door roest, **olie uit G** = voordeel op die winch.
+  - *Doen:* Stap 1 (kettingen): 1 actie per winch, **DC 13** Athletics of tools; de kettingen lopen naar **de oorlogsgod zelf** in het midden (hij staat geketend op open grond). Sparta-alkoof gezien: voordeel op de eerste winch. Bekijken: Rivia of smith's tools, geen worp: één pal zit vast door roest, **olie uit G** = voordeel op die winch.
   - *Notes (spelers, EN):* "Four iron winches stand by the pillars, older than anything else in the room that is made of iron. Each is stamped with Roman workshop marks too worn to read, and a small charging bull."
   - *GM Notes:* Laag 3. Canon (`chapter05_print.html`): Caesars ingenieurs smeedden ze "to bind a god". De stier is een {VH} (embleem van Caesars legioenen). De rem van de machine. Mechaniek: plan, ongewijzigd; de vastzittende pal is alleen een reden om G te gebruiken. Het is dezelfde winch als Rivia's gebarsten pal (avondboek, fragment R-2).
   - *Wie kan het lezen:* Iedereen; Rivia ziet de pal · *Token:* `S7_Caesar_Chain_Winch ×4 (bestaat)`
   - *Extra (clip `s7_trace_caesar_01`, ca. 29 s, optioneel; open: iedereen kan hem aanklikken):* "When Caesar's engineers came to this hill, they did not come to worship. They came to build a brake. Four iron winches, forged by the same kind of men who walled in Alesia, set beside four pillars, with chains strong enough to hold a god still. The iron is old now, and stiff with rust. But Roman work was made to last."
   - *Beloning voor wie luistert:* Hint voor Rivia: één pal zit vast; olie uit G helpt.
 - **F3 The iron seat** (kol 13-14, rij 20 (noordkant van het altaar, tussen de noordelijke pilaren))
-  - *Doen:* Plan: gaan zitten = actie, geen worp; de armen sluiten. Bekijken: geen worp.
+  - *Doen:* **De post van de deurwachter** (de ijzeren zetel): wie hem neemt kiest zelf (Janus als hij bevrijd is, Thusnelda, of een PC naar vrije keuze); actie, geen worp; de armen sluiten. Gecharmd, Suggestion, een dier of een Polymorph-gedaante: *"The arms do not close."* Bekijken: geen worp.
   - *Notes (spelers, EN):* "An iron seat with four arms stands at the north side of the altar, facing it. The arms are worn smooth. Under one of them, someone has scratched short marks into the iron, hundreds of them, in rows, the way a prisoner counts days."
   - *GM Notes:* Plan (Julia Jana's visioen). De streepjes: iemand hield de deur al eens dicht (canon: de oorspronkelijke binding kostte iemands rust). Wie zat er? Niet invullen. Laat de spelers het zien vóór ze kiezen wie gaat zitten.
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_F3_Iron_Seat (nog te maken)`
@@ -400,15 +496,19 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Statisch:** Altaar met rand (F1), winches (F2), zetel (F3), ring (F4), de pilaren, de rode groei zuid (kol 13-15, rij 25), een kapotte kruk (kol 12, rij 25).
 
-**Beweegt / reageert:** Plan: Mars, de glabrezu (alleen het koopje), Thusnelda als hij mee is, de Wight-generaal alleen als gespaard. De yochlol alleen als I niet verbrand is.
+**Beweegt / reageert:** De oorlogsgod (token Mars) met **twee schaduwwolven** (deel van zijn statblok: ze doen zijn legendary actions, Bite met DC 15 Str of prone), Thusnelda als hij mee is, de Wight-generaal alleen als gespaard. Geen glabrezu, geen yochlol: de oorlogsgod doet het koopje zelf.
 
 **Schat:** Geen. (De speer breekt hier.)
 
-**Geheimen en de finale:** Hier landen alle sabotage-effecten en voordelen (zie tabellen). Plan ongewijzigd.
+**Het hoard (spectraal, behalve aambeeld, ploeg en speer):** dode graankorrels rond het aambeeld (hij was ooit een god van akkers; ploeg-pad) · een smidse (de speerpunt werd elk tijdperk opnieuw gesmeed; de speer kan gestript worden) · halve muren (oorlog bouwt alleen om te breken) · de **ancilia** (twaalf heilige schilden, elf kopieën: alleen aambeeld, ploeg en speer zijn echt) · de wolvin · de specht · **termini**, grensstenen (een grens trekken = ploeg-pad) · een reliëf van het **suovetaurilia** (een kring om de akkers) · **de roestige ploegschaar** tussen de buit (Romulus' bronzen ploegschaar, door Brennus in 390 v.C. meegenomen; Investigation/Perception DC 13, of automatisch na galerij-alkoof 7) · de levende vloer (een jaar bloed uit de pomp; eronder gewone aarde).
+
+**De stappen (één stap per ronde; kettingen altijd eerst):** (1) **Kettingen:** DC 13, bij 4/4 gaat de oorlogsgod naar fase 2. (2) **Bloed:** 1 actie binnen 5 ft van **het aambeeld**, het bindwoord achterstevoren, **DC 16** Religion, Arcana of Performance (was 14); voordeel (stapelt niet) voor wie Vercingetorix' woorden of de biecht hoorde of Janus' voordeel heeft; **+2** met het amberen OTHALAN-teken. (3) **De deur:** iemand neemt de post, en daarna **het aambeeld-pad** (de speer op het aambeeld slaan: AC 10 met een magisch, zon-geraakt of spreuk-wapen, of DC 15 Str; Ursula's gereinigde bijl raakt automatisch en blijft heel) **of het verborgen ploeg-pad** (Rivia strippen tot de obsidiaanpunt, smith's/tinker's DC 14; de punt in Romulus' ploegschaar zetten; iedereen trekt, groepsworp Athletics DC 13; leidt naar het schone einde; niet aansturen). De kettingen houden omdat elke winch-ketting uit een gebroken eed of verdrag is gesmeed.
+
+**Geheimen en de finale:** Hier landen alle sabotage-effecten en voordelen (zie tabellen).
 
 **Gevaar:** Vóór Vercingetorix: 2d6 vuur per beurt (zachte grendel). Daarna: het plan.
 
-**MapTool:** Plan: `S7_Mars`, `S7_Caesar_Chain_Winch` ×4 (kol 12, rij 20 · kol 15, rij 20 · kol 12, rij 23 · kol 15, rij 23), `S6_Glabrezu`, `S7_Thusnelda`, `S7_Wight_General_(Centurion_Cameo)`, `Spear_of_Mars`. Object-laag (nog te maken): `S7_Obj_F1_Altar_Rim` (kol 13, rij 21), `S7_Obj_F3_Iron_Seat` (kol 13, rij 20). Licht: rood op het altaar.
+**MapTool:** Plan: `S7_Mars` (in de vertelling: de oorlogsgod; de schaduwwolven zijn geen tokens), `S7_Caesar_Chain_Winch` ×4 (kol 12, rij 20 · kol 15, rij 20 · kol 12, rij 23 · kol 15, rij 23), `S7_Thusnelda`, `S7_Wight_General_(Centurion_Cameo)`, `Spear_of_Mars`. Object-laag (nog te maken): `S7_Obj_F1_Altar_Rim` (kol 13, rij 21), `S7_Obj_F3_Iron_Seat` (kol 13, rij 20). Licht: rood op het altaar.
 
 ---
 
@@ -424,6 +524,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Spelen:** Spelen tijdens de finale (pak-en-ren) · **Tijd:** 1 actie per greep
 
+**Type / Beloning / Straf:** pak-en-ren tijdens de finale. **Beloning:** slinger (voordeel op één winch), olie, zalf. **Straf:** de kist is van de god: wie neemt zonder te groeten, **DC 12 Wis of +1 corruptie**.
+
 **Read-aloud** (Chris live; id `s7_room_G`):
 
 > A long low storeroom, cooler than the hall beside it. Crates have been broken open and left, a table is spread with wax tablets and candle-ends, and against the north wall stands one strong iron-bound chest that nobody broke. It smells of lamp oil, old linen and rust.
@@ -433,7 +535,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 - **G1 The iron-bound chest** (kol 7, rij 19)
   - *Doen:* Openen: niet op slot (de bewakers wilden dat het gebruikt werd). 1 actie per greep: **slinger** (voordeel op één winch-worp, 1×), **olie** (2 kruiken: de pilaar in I of de aderknoop verbranden, of voordeel op de winch met de vastzittende pal), **linnen en zalf** (2 doses, elk als potion of healing, 2d4+2).
   - *Notes (spelers, EN):* "An old chest bound in iron, its lid cut with the house-rune. Inside, packed in straw: a spare iron crank handle, two sealed jars of oil, rolls of clean linen and a pot of salve that smells of honey and wine."
-  - *GM Notes:* [voorstel, check met GM] Het gereedschap van de bewakers. Alles haakt in op het plan: winches (DC 13), de yochlol (I), genezing. Geen nieuwe regels, alleen middelen. In de finale: één speler rent erheen (O8), pakt één ding (1 actie), rent terug.
+  - *GM Notes:* [voorstel, check met GM] Het gereedschap van de bewakers. Alles haakt in op het plan: winches (DC 13), de pomp (I), genezing. Geen nieuwe regels, alleen middelen. In de finale: één speler rent erheen (O8), pakt één ding (1 actie), rent terug.
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_G1_Keepers_Chest`
   - *Extra (clip `s7_trace_keepers_02`, ca. 34 s, optioneel; open: iedereen kan hem aanklikken):* "The keepers who sealed this place knew that one day someone would have to bind the god again. So they left tools, not treasure: a spare iron crank shaped for the winches next door, sealed jars of oil against the rust, clean linen, honey salve for torn hands. The chest is not locked. It was never meant to be. It was meant to be found by the people who came to finish the work."
   - *Beloning voor wie luistert:* Clue: de slinger past op de winches; olie helpt tegen de vastzittende pal.
@@ -458,7 +560,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Geheimen en de finale:** Slinger = voordeel op één winch. Olie = brandstof voor sabotage (I, aderknoop) of voordeel op de vastzittende winch. Zalf = 2 genezingen.
 
-**Gevaar:** Geen.
+**Gevaar:** Wie uit de kist neemt zonder te groeten: DC 12 Wis of +1 corruptie.
 
 **MapTool:** Object-laag (nog te maken): `S7_Obj_G1_Keepers_Chest` (kol 7, rij 19), `S7_Obj_G3_Tablets` (kol 6, rij 21). Fog: dicht tot de finale (bereikbaar alleen via F).
 
@@ -466,27 +568,29 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 ## I: The Blood-Growth (the pump)
 
-**Rol in de machine:** **Pomp.** De pilaar van vlees duwt het bloed uit het reservoir door de aders naar het hart. In de pilaar groeit de yochlol.
+**Rol in de machine:** **Pomp.** De pilaar van vlees duwt het bloed uit het reservoir door de aders naar het hart. Al een jaar pompt de groei het bloed van de geofferde strijdschaar uit de veenput naar F. Een levend ding met één taak: geen yochlol (geschrapt, 12 dec).
 
-**Waarom hij bestaat:** Plan: de Bloedgroei, Iris' visioen ("a torch falls from your hand onto the pillar, and it burns, and the thing inside never wakes"). Gebouwd door de hoofdmannen (laag 4). Regel Chris: geen gevecht, alleen "verbrand je hem?".
+**Waarom hij bestaat:** Plan: de Bloedgroei. Gebouwd door de hoofdmannen (laag 4). Iris' visioen (de fakkel op de pilaar) vervalt zondag; haar pomp-moment gaat naar **Rivia**. Regel Chris: geen gevecht.
 
 **Plek:** Kol 19-27, rij 15-17 en kol 21-27, rij 13-14. Pilaar kol 24, rij 15. Aderknoop aan de westkant, kol 19-20, rij 15-17. Bereikbaar via de oostgang (O6).
 
 **Spelen:** Optioneel, 1 speler · **Tijd:** 1-2 min (één actie)
 
+**Type / Beloning / Straf:** vaardigheidsmoment (verkenning en natuur). **Beloning:** de pomp staat stil zonder vuur: **−1 Spanning** (telt als sabotage, zelfde plafond). **Straf (mislukt):** de groei slaat uit: **DC 13 Con of poisoned tot de volgende short rest** (of, naar keuze van de speler, +1 corruptie). Geen gevecht, geen yochlol.
+
 **Read-aloud** (Chris live; id `s7_room_I`):
 
-> The walls stop being stone. Dark red growth, wet-looking and veined, covers them like ivy on a ruin, and swells into clusters of glossy sacs in three corners of the room. In the middle a single pillar rises, smooth and dark, and inside it, pressed against its skin, something with too many limbs turns over in its sleep. Every few heartbeats the whole room pulls tight, and the veins in the floor run red towards the west.
+> The walls stop being stone. Dark red growth, wet-looking and veined, covers them like ivy on a ruin, and swells into clusters of glossy sacs in three corners of the room. In the middle a single pillar rises, smooth and dark, and every few heartbeats the whole room pulls tight, and the veins in the floor run red towards the west. It is not attacking you. It is working.
 
 **Objecten:**
 
 - **I1 The pillar** (kol 24, rij 15)
-  - *Doen:* **Verbranden:** 1 speler, 1 actie, een vuurbron (eigen lampolie of fakkel, Sigrun's alchemist's fire, een vuurspreuk; de olie uit G ligt achter F) of radiant. Geen worp. Wie dat binnen 10 ft doet: de yochlol slaat één keer uit (+6, 1d6+2 bludgeoning + 3d6 gif {VH}, halve gifschade van het plan omdat het geen gevecht is). Gooien van verder dan 10 ft: geen risico.
-  - *Notes (spelers, EN):* "A pillar of dark, smooth flesh as thick as a tree, warm to stand near. Something inside it is curled up, and it is almost ready."
-  - *GM Notes:* Plan, versimpeld (regel Chris): **één keuze, één actie.** Verbrand = de yochlol komt niet in ritueelronde 2, en de Aderloper verschrompelt. Niet verbrand: avondboek C5 geldt (alleen als de groep er bewust langs liep: 40 HP, 1 Slam met 3d6 gif, Mars 1 legendary action minder; overgeslagen om tijd = niets).
-  - *Wie kan het lezen:* Iedereen · *Token:* `S6_Yochlol (in de pilaar, Hidden)`
-  - *Extra (clip `s7_trace_pump_01`, ca. 38 s, optioneel; alleen Iris (haar visioen)):* "The chieftains did not build this pillar of stone. They grew it. Fed on what was taken from the sons in the rooms to the north, it swells and pulls tight in time with the beat below, pushing blood along the veins towards the altar. Something curls inside it, waiting for the god to call. In a grove under the moon, one of you once saw a torch fall onto a pillar like this one. It burned. The thing inside never woke."
-  - *Beloning voor wie luistert:* Clue: vuur stopt de pilaar (sluit aan op Iris' visioen).
+  - *Doen:* **De pomp stilzetten:** Rivia ziet dat het een machine van vlees is (kleppen, een slag, een terugloop): **Investigation DC 14** (of tinker's tools) vindt de klep en zet hem dicht. Een ander: **Nature of Medicine DC 14** (de groei kalmeren, zoals je een dier kalmeert); Julia's Twilight-licht geeft voordeel. Gelukt: **−1 Spanning**. Mislukt: DC 13 Con of poisoned tot de volgende short rest (of +1 corruptie). **Of met vuur:** één actie met vuur of radiant op de pilaar: hij brandt weg, geen worp, ook −1 Spanning; wie binnen 10 ft staat: DC 13 Con of poisoned (de rook).
+  - *Notes (spelers, EN):* "A pillar of dark, smooth flesh as thick as a tree, warm to stand near. It pulses in time with the beat below, and the veins in the floor all run away from it, west."
+  - *GM Notes:* Plan, versimpeld (regel Chris): **één keuze, één actie.** Het is **Rivia's moment** (Iris' moment, zondag naar Rivia). Stilgezet of verbrand: de Aderloper verschrompelt en de pomp voedt F niet meer; geen gevecht en geen yochlol. Gelukt voorlezen: *"The next beat comes, and the room tries to pull tight, and can't. The veins in the floor go slack and pale. Somewhere to the west, far off, something that was being fed is not being fed anymore."*
+  - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_I1_Pillar`
+  - *Extra (clip `s7_trace_pump_01`, ca. 38 s, optioneel; alleen Iris (haar visioen); vervallen zondag):* "The chieftains did not build this pillar of stone. They grew it. Fed on what was taken from the sons in the rooms to the north, it swells and pulls tight in time with the beat below, pushing blood along the veins towards the altar. It is a machine made of flesh: a valve, a beat, a return. Find the valve, and the pump stands still."
+  - *Beloning voor wie luistert:* Clue: de pomp heeft een klep (Rivia, Investigation DC 14); het Iris-moment vervalt zondag.
 - **I2 The bronze dish** (kol 25, rij 14 (tussen de zakken, noordoost))
   - *Doen:* Pakken: 1 actie, DC 12 Con of 1 minuut vergiftigd (de zakken spuiten).
   - *Notes (spelers, EN):* "A shallow bronze dish with a handle lies among the sacs, the kind Romans pour offerings from. It is crusted black, and stamped underneath with a maker's name in Latin."
@@ -501,15 +605,15 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Statisch:** Pilaar (I1), schaal (I2), aderknoop (I3), de drie clusters zakken (kol 21-22, rij 13-14 · kol 26-27, rij 13-14 · kol 25-27, rij 16-17).
 
-**Beweegt / reageert:** De Aderloper start hier (kol 24, rij 16) in fase 1. De yochlol beweegt niet (geworteld) tot het ritueel.
+**Beweegt / reageert:** De Aderloper start hier (kol 24, rij 16) in fase 1. De pomp zelf beweegt niet.
 
 **Schat:** Bronzen offerschaal (10 gp).
 
-**Geheimen en de finale:** Pilaar verbrand: geen yochlol in ronde 2, geen Aderloper. Aderknoop: Mars 1 legendary action in fase 1.
+**Geheimen en de finale:** Pomp stilgezet of pilaar verbrand: −1 Spanning, geen Aderloper. Aderknoop: Mars 1 legendary action in fase 1.
 
-**Gevaar:** Uithaal van de yochlol binnen 10 ft (zie I1). De zakken: DC 12 Con (DC 14 met de box in de kamer) of vergiftigd 1 minuut bij aanraken.
+**Gevaar:** De pomp mislukt (DC 13 Con of poisoned tot short rest) of de rook (DC 13 Con). De zakken: DC 12 Con (DC 14 met de box in de kamer) of vergiftigd 1 minuut bij aanraken.
 
-**MapTool:** Token-laag, Hidden: `S6_Yochlol` (kol 24, rij 15), Aderloper (nog te maken; tijdelijk elk klein token, kol 24, rij 16). Object-laag (nog te maken): `S7_Obj_I1_Pillar` (kol 24, rij 15), `S7_Obj_I2_Patera` (kol 25, rij 14), `S7_Obj_I3_Vein_Knot` (kol 19, rij 16). Licht: rood, pulserend.
+**MapTool:** Token-laag, Hidden: geen yochlol-token meer; Aderloper (nog te maken; tijdelijk elk klein token, kol 24, rij 16). Object-laag (nog te maken): `S7_Obj_I1_Pillar` (kol 24, rij 15), `S7_Obj_I2_Patera` (kol 25, rij 14), `S7_Obj_I3_Vein_Knot` (kol 19, rij 16). Licht: rood, pulserend.
 
 ---
 
@@ -522,6 +626,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 **Plek:** Kol 18-23, rij 19-22. Geen opening naar F (muur kol 18 dicht, controleren). Ingang: kleine gang kol 19, rij 16-18, vanuit de oostgang.
 
 **Spelen:** Optioneel, 1-2 spelers · **Tijd:** 1-2 min
+
+**Type / Beloning / Straf:** verkenning met een kleine val. **Beloning:** sabotage H: **−1 Spanning** (vuur, of 2 spelers Athletics DC 13). **Straf:** daarna **DC 12 Con of poisoned tot een short rest**.
 
 **Read-aloud** (Chris live; id `s7_room_H`):
 
@@ -566,6 +672,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 **Plek:** Kol 9-13, rij 5-11. Openingen: O4 (kol 13.5, rij 12.5, naar J), O3 (kol 14.5, rij 11.4, naar L), en een open boog in de oostmuur op kol 14, rij 7 naar de noordgang (op de kaart geen muurstenen tussen twee pilaren; controleren).
 
 **Spelen:** Vertellen + 1 object · **Tijd:** 1-2 min
+
+**Type / Beloning / Straf:** verkenning met een kleine val. **Beloning:** M2 eedketting kapot: **−1 Spanning** (Athletics DC 12 / tools DC 10). **Straf:** de ketting slaat terug: **DC 12 Dex of 2d6**.
 
 **Read-aloud** (Chris live; id `s7_room_M`):
 
@@ -616,6 +724,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Spelen:** Vertellen (1 zin) of 1 object · **Tijd:** 1 min
 
+**Type / Beloning / Straf:** verkenning. **Beloning:** de namen onder de kooien (clip `s7_trace_chieftains_04`, Perception DC 10): voordeel op de biecht in N. **Straf:** een naam hardop lezen: **DC 12 Wis of +1 corruptie**.
+
 **Read-aloud** (Chris live; id `s7_room_L`):
 
 > A small room of iron cages, two of them knocked over. Under the cages the stone floor is covered in scratches.
@@ -652,6 +762,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 **Plek:** Kol 15-17, rij 1-3. Enige opening: O1 (kol 18.5, rij 1.5) naar de noordgang.
 
 **Spelen:** Optioneel, 1 speler · **Tijd:** 1-2 min
+
+**Type / Beloning / Straf:** verkenning met een kleine val. **Beloning:** N1 brieftablet, N3 dagboek (tweede biecht DC 14, voordeel). **Straf:** N2 de naald in de beurs: **DC 12 Con of 2d6 gif**.
 
 **Read-aloud** (Chris live; id `s7_room_N`):
 
@@ -704,6 +816,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Spelen:** Na de finale of 1 zin vertellen · **Tijd:** 1-2 min
 
+**Type / Beloning / Straf:** verkenning (na de finale). **Beloning:** lore en de Griekse uilenmunt. **Straf:** geen.
+
 **Read-aloud** (Chris live; id `s7_room_A`):
 
 > A long hall of six fat pillars, colder than the rest of the hill, the candles long dead. At the far end the great outer door is choked with fallen earth and roots. Near the north end stands a stone table, and on it, side by side, two old skulls with holes drilled in their crowns.
@@ -747,6 +861,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Spelen:** Na/tijdens de finale, 1 speler · **Tijd:** 1-2 min
 
+**Type / Beloning / Straf:** verkenning met een kleine val. **Beloning:** sabotage B: War Cry laadt niet extra op door mislukte worpen (Religion/Investigation DC 13). **Straf:** mislukt: **+1 Spanning**.
+
 **Read-aloud** (Chris live; id `s7_room_B`):
 
 > A square room with four stone tiles set into the floor, each cut with a rune that glows faintly in its own colour: blue, green, yellow, and a red gone almost purple. The red one glows brightest. The floor around it is worn down by many feet.
@@ -754,7 +870,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 **Objecten:**
 
 - **B1 The four tiles** (zie plek)
-  - *Doen:* Eén speler, één worp: **Religion of Investigation DC 13** (of automatisch met het lijstje "sow, grow, reap, bleed"). Gelukt: de klok staat terug op blauw. **Sabotage** (zie tabel): War Cry laadt niet meer op door mislukte ritueelworpen. Mislukt: DC 12 Dex of 2d6 force, opnieuw mag.
+  - *Doen:* Eén speler, één worp: **Religion of Investigation DC 13** (of automatisch met het lijstje "sow, grow, reap, bleed"). Gelukt: de klok staat terug op blauw. **Sabotage** (zie tabel): War Cry laadt niet meer op door mislukte ritueelworpen. Mislukt: +1 Spanning (avondboek), opnieuw mag.
   - *Notes (spelers, EN):* "Four tiles: blue, green, yellow, red. The wear of feet is deepest on blue and fades tile by tile to red. The red tile is warm, and it pulses in time with the beat."
   - *GM Notes:* Oude prep (Runenslot), versimpeld. Machine: de klok die het jaar van de god telt (zaaien, groeien, oogsten, bloeden). Hij staat al jaren op rood. Terugzetten op blauw is de sabotage. Bereikbaar alleen via F en gang C: ca. 2 beurten rennen vanaf het altaar. Nog steeds de moeite voor één speler die in het ritueel niets te doen heeft.
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_B1_Tiles`
@@ -775,7 +891,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Geheimen en de finale:** Klok teruggezet: War Cry laadt niet op door mislukte ritueelworpen.
 
-**Gevaar:** Mislukte worp: DC 12 Dex of 2d6 force.
+**Gevaar:** Mislukte worp: +1 Spanning.
 
 **MapTool:** Object-laag (nog te maken): `S7_Obj_B1_Tiles` (kol 11, rij 33), `S7_Obj_B2_Scratched_Year` (kol 11, rij 36). Fog: dicht tot iemand erheen rent.
 
@@ -791,6 +907,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Spelen:** Doorgang · **Tijd:** 1 min
 
+**Type / Beloning / Straf:** doorgang met een val. **Beloning:** veilig door (de rune hardop noemen schakelt de plaat uit). **Straf:** C1 pijlplaat: **DC 15 Dex of 3d6**.
+
 **Read-aloud** (Chris live; id `s7_room_C`):
 
 > A narrow passage that doubles back on itself, its floor scored with a shallow channel, dry and stained dark. Halfway along, one flagstone is cut with an arrow pointing up.
@@ -798,7 +916,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 **Objecten:**
 
 - **C1 The arrow-plate** (kol 9, rij 27)
-  - *Doen:* Zien: Perception DC 14 (of automatisch voor wie naar runen kijkt). Uitschakelen: de rune hardop noemen, Arcana of Religion DC 14. Getriggerd: wie binnen 10 ft staat, DC 15 Dex of 3d6 necrotisch (half bij succes).
+  - *Doen:* Zien: Perception DC 14 (of automatisch voor wie naar runen kijkt). Uitschakelen: de rune hardop noemen, Arcana of Religion DC 14. Getriggerd: wie binnen 10 ft staat, DC 15 Dex of 3d6 (half bij succes).
   - *Notes (spelers, EN):* "One flagstone is cut with a single rune, an arrow pointing upward, and the channel in the floor runs straight into it."
   - *GM Notes:* Oude prep (ch5, linkergang), kleiner gemaakt: 10 ft in plaats van 30 ft, want het is één speler die rent. TIWAZ was in K de val, hier is de naam de sleutel (ch5).
   - *Wie kan het lezen:* Iedereen · *Token:* `S7_Obj_C1_Arrow_Plate`
@@ -813,7 +931,7 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 
 **Geheimen en de finale:** Alleen de weg naar B.
 
-**Gevaar:** De pijlplaat (C1).
+**Gevaar:** De pijlplaat (C1): DC 15 Dex of 3d6.
 
 **MapTool:** Object-laag, maar **verborgen tot gezien** (GM-laag): `S7_Obj_C1_Arrow_Plate` (kol 9, rij 27).
 
@@ -828,6 +946,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 **Plek:** Kol 13-15, rij 27-29. Enige opening: O9 (kol 16.5, rij 29.7) naar E.
 
 **Spelen:** Na de finale of 1 zin vertellen · **Tijd:** 1-2 min
+
+**Type / Beloning / Straf:** verkenning (na de finale). **Beloning:** lore en kleine buit (D2). **Straf:** geen.
 
 **Read-aloud** (Chris live; id `s7_room_D`):
 
@@ -870,6 +990,8 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 **Plek:** Kol 17-19, rij 25-31. Twee ronde pilaren (kol 18, rij 26 en kol 18, rij 30). Openingen: gang naar F (kol 16-17, rij 24), O9 naar D, zigzaggang naar O11/A (kol 15-17, rij 32-33).
 
 **Spelen:** Na/tijdens de finale, 1 speler · **Tijd:** 1-2 min
+
+**Type / Beloning / Straf:** verkenning. **Beloning:** E2 de heldere klingen met het ram-oog: een magisch wapen voor de slag. **Straf:** geen.
 
 **Read-aloud** (Chris live; id `s7_room_E`):
 
@@ -955,15 +1077,19 @@ kiezen de spelers welke drie. Zo blijft Mars altijd een echte tegenstander.
 | E2 ramsoog-zwaard | Telt als gewijde treffer in stap 3 | Lijst (stap 3) |
 | Sabotage K | Geen Summon the Fallen | Mars' legendary actions |
 | Sabotage aderknoop | 1 legendary action in fase 1 | Mars' afstelling (plan) |
-| Sabotage I (pilaar) | Geen yochlol in ronde 2 | plan |
-| Sabotage H en M | Elk −1 Spanning (samen max −2, nooit onder 0) | Spanning |
+| Sabotage I (pomp stilzetten door Rivia, of vuur) | −1 Spanning | Spanning |
+| Galerij alkoof 6 (Sparta) | Voordeel op de eerste winch (Tanit) | Kettingen (stap 1) |
+| Caesars alkoof | Voordeel op de biecht bij Janus | Janus (stuk 4) |
+| Janus bevrijd | Eén keer geen Spanning; kan de post nemen | Ritueel, stap 3 |
+| Sabotage H, M en I | Elk −1 Spanning (samen max −2, nooit onder 0) | Spanning |
 | Sabotage B | War Cry laadt niet op door mislukte ritueelworpen | War Cry |
 
 ## Schat in één lijst (geen dubbelingen, niets boven level 7)
 
 | Waar | Wat | Waarde / effect |
 |---|---|---|
-| K5 | Klei-amulet met het teken van Tanit | Verhaal (Iris) |
+| K5 | Klei-amulet met het teken van Tanit | Verhaal (Iris; vervallen zondag) |
+| F | Romulus' roestige ploegschaar (tussen de buit) | Werktuig voor het ploeg-pad (blijft in de tempel) |
 | J3 | Gouden torc van Vercingetorix | 75 gp, na zijn dood |
 | G1 | Slinger, 2× olie, linnen + zalf (2 doses) | Voordeel op 1 winch; brandstof; 2× 2d4+2 HP |
 | G2 | 32 denarii, zilveren torques | 25 gp (de oude buit van de schedelmond) |
@@ -999,9 +1125,9 @@ dat wil), `heartbeat` (`s7_heartbeat_0` t/m `_3`, ook live) en `extra` (de clips
 | Kamer | Clip | Object | Duur | Ontgrendelen | Beloning |
 |---|---|---|---|---|---|
 | K | `s7_trace_helvetii_01` | K1 The teeth (Greek letters) | 32 s | na History DC 13 (wie schreef dit) | - |
-| K | `s7_trace_sparta_01` | K2 A clipped line by the stair | 30 s | alleen Iris (Lakonisch Grieks) | - |
+| K | `s7_trace_sparta_01` | K2 A clipped line by the stair | 30 s | alleen Iris (Lakonisch Grieks); vervallen zondag | - |
 | K | `s7_trace_tiwaz_01` | K3 The three niches (FEHU, OTHALAN, TIWAZ) | 30 s | na History DC 13 (runen) of Thusnelda | Hint: maar één nis sluit een deur (OTHALAN). |
-| K | `s7_trace_carthage_01` | K5 The tithe-hooks | 60 s | alleen Iris (haar visioen) | Inzicht in Iris' visioen (Tanit). Wie het hoort en daarna het amulet pakt: **Inspiration** (1×). |
+| K | `s7_trace_carthage_01` | K5 The tithe-hooks | 60 s | alleen Iris (haar visioen); vervallen zondag | Inzicht in Iris' visioen (Tanit). Wie het hoort en daarna het amulet pakt: **Inspiration** (1×). |
 | J | `s7_trace_alesia_01` | J1 The slab (his bier) | 52 s | na History DC 10 (Romeinen) of DC 13 (anderen) | - |
 | J | `s7_trace_alesia_02` | J2 Six links on the wall | 26 s | na Insight of History DC 12 | - |
 | T | `s7_trace_chieftains_01` | T1 The tally sticks | 30 s | na History DC 13 (runen) of Thusnelda | Clue: de namen hardop lezen bij het altaar werkt als terugval voor de biecht. |
@@ -1011,7 +1137,7 @@ dat wil), `heartbeat` (`s7_heartbeat_0` t/m `_3`, ook live) en `extra` (de clips
 | F | `s7_trace_keepers_01` | F3 The iron seat | 49 s | open: iedereen kan hem aanklikken | Clue: de zetel houdt zolang iemand blijft zitten, en kost tijd (past bij het plan). |
 | G | `s7_trace_keepers_02` | G1 The iron-bound chest | 34 s | open: iedereen kan hem aanklikken | Clue: de slinger past op de winches; olie helpt tegen de vastzittende pal. |
 | G | `s7_trace_storeman_01` | G3 The tablets on the table | 21 s | na History DC 13 (runen) | Vertaalt de runenregel zonder worp. |
-| I | `s7_trace_pump_01` | I1 The pillar | 38 s | alleen Iris (haar visioen) | Clue: vuur stopt de pilaar (sluit aan op Iris' visioen). |
+| I | `s7_trace_pump_01` | I1 The pillar | 38 s | alleen Iris (haar visioen); vervallen zondag | Clue: de pomp heeft een klep (Rivia, Investigation DC 14). |
 | I | `s7_trace_patera_01` | I2 The bronze dish | 20 s | open: iedereen kan hem aanklikken | - |
 | H | `s7_trace_reservoir_01` | H1 The great cluster | 27 s | open: iedereen kan hem aanklikken | Hint op de sabotage (reservoir leeg = minder Spanning). |
 | H | `s7_trace_auxiliary_01` | H2 The man in the sac | 32 s | open: iedereen kan hem aanklikken | - |
@@ -1031,17 +1157,23 @@ dat wil), `heartbeat` (`s7_heartbeat_0` t/m `_3`, ook live) en `extra` (de clips
 ## Open punten voor Chris
 
 1. **Machine-beeld en sabotage-effecten** (**[voorstel, check met GM]**): akkoord met de effecten en het plafond (−2 Spanning)?
-2. **Hoofdmannen:** blijven ze in K (plan), en mag hun tweede kans in N?
-3. **Iris' spoor:** het Tanit-amulet in K (K5) en Mars' regel over Carthago. Goed zo?
-4. **Lakonische kras (K2):** houden of schrappen?
+2. **Hoofdmannen:** TIWAZ laat ze gebonden, OTHALAN bevrijdt ze (biecht); blijft hun tweede kans in N?
+3. **Iris' spoor:** vervallen zondag (K5, Carthago-clip, pomp-clip). Blijft het in de documenten voor een latere sessie?
+4. **Lakonische kras (K2):** vervallen zondag; houden of schrappen?
 5. **Zuidhelft:** alleen bereikbaar via F. Dicht laten tot na de finale, of laten rennen tijdens het ritueel (B, E)?
 6. **Namen invullen:** de hulptroeper in H2 en de soldaat in het wangstuk (D1).
 7. **Kaart controleren in MapTool:** de open boog M ↔ noordgang (kol 14, rij 7), geen opening F ↔ H, de schuine balk B ↔ A.
 8. **Object-tokens:** gebouwd (12 dec). Alle 36 `S7_Obj_*`-tokens uit dit document staan in `s7_finale.cmpgn` met
    deze Notes, GM Notes en clip, plus `S7_Obj_T0_Soft_Lock` (controleronde 11, `scripts/maptool/qa/s7_crosscheck.py`).
    De tokennamen in de **MapTool:**-regels hierboven zijn plan-namen; in de save heten ze: `S7_Vercingetorix_Bound` =
-   `Vercingetorix, Bound`, `S6_Wraith` ×2 = `Chieftain Wraith 1` / `Chieftain Wraith 2`, `S6_Yochlol` =
-   `Yochlol (optional)`, `S7_Janus_(Threshold_Vision)` = `Janus (Threshold Vision)`, `S7_Mars` = `Mars`,
-   `S7_Caesar_Chain_Winch` ×4 = `Chain Winch NW` / `NE` / `SW` / `SE`, `S6_Glabrezu` = `Glabrezu (bargain only)`,
+   `Vercingetorix, Bound`, `S6_Wraith` ×2 = `Chieftain Wraith 1` / `Chieftain Wraith 2`, `S6_Yochlol`
+   (geschrapt, 12 dec), `S7_Janus_(Threshold_Vision)` = `Janus (Threshold Vision)`, `S7_Mars` = `Mars`,
+   `S7_Caesar_Chain_Winch` ×4 = `Chain Winch NW` / `NE` / `SW` / `SE`, `S6_Glabrezu` (geschrapt),
    `S7_Thusnelda` = `Thusnelda (if with the party)`. `S7_Wight_General_(Centurion_Cameo)` en `Spear_of_Mars` staan
    niet op de kaart BloodOmenss.
+9. **Wijziging 12 dec (avondboek):** de Notes en GM Notes van K3, O5, I1 en de read-alouds van K, J, I en F in dit document
+   volgen het nieuwe canon en wijken daardoor af van de huidige tekst in `s7_finale.cmpgn`; de save moet worden herbouwd
+   (`scripts/maptool/`, niet door deze wijziging aangeraakt). `S7_Obj_I1_Pillar` is nu Rivia's pomp; `S6_Yochlol` en
+   `S6_Glabrezu` vervallen.
+10. **Galerij en Caesars alkoof:** geen kaartwijziging en geen tokens (alleen vertellen). Akkoord, of de alkoven in M en L
+    leggen?
