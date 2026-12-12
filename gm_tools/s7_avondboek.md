@@ -1357,6 +1357,9 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 
 ## E. Vóór zondag in MapTool (kort) {#e}
 
+- **Deuren en Mars-beeld (md5 `3c283a12`):** de 11 bruine deuren zitten in de kaartafbeelding zelf. Elk is afgedekt met
+  een stukje vloer uit dezelfde kaart (tokens *Door patch 1-11*, Object-laag; niet wissen). Mars in F heeft nu het beeld van
+  een geharnaste ridder in donker stekelharnas (keuze GM). Scripts: `s7_fixes_r20.py`, `s7_fixes_r21.py`.
 - **Drempelzegel (md5 `f1d41e05`):** een onzichtbaar token *Threshold Seal (J-F)* op de GM-laag blokkeert lopen én zicht
   door de deur J→F (waar Janus staat). Spelers kunnen F dus niet in vóór Janus' uitdaging. Na de uitdaging: Janus
   selecteren, knop `Open the threshold (removes seal)` (of het zegel-token wissen). Getest in MapTool: knop haalt het
