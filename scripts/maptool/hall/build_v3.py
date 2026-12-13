@@ -144,5 +144,76 @@ for lab, cmd in (("S7 Tonight", f'[h, macro("tonight@lib:{NS}"): ""][h: abort(0)
                   + T('"a", "pic", "v", im, "cap", " "'))):
     ops.append({"op": "gmmacro", "label": lab, "group": "S7", "command": cmd})
 
+# ---- 10. test round 1 (13 Dec, findings of three testers)
+def swap(tok, label, put):
+    """macrosub entry that replaces the whole command of one button."""
+    m = [m for m in tok["macros"] if m["label"] == label]
+    assert len(m) == 1, (tok["name"], label, len(m))
+    return {"label": label, "find": m[0]["command"], "put": put}
+
+
+GMONLY = '[h: assert(isGM(), "GM only.", 0)]'
+for m in DUMP["campaign_macros"]["gmMacroButtonProperties"]:   # a player who types the name of the button must not be able to reveal anything
+    if m["label"].startswith("Onthul:"):
+        ops.append({"op": "gmmacro", "label": m["label"], "group": m["group"], "command": GMONLY + m["command"]})
+HIDE = {"layer": "GM", "visible": False}
+setop("Banshee", FORT, **HIDE)                                  # stood beside the bone road, not part of tonight
+setop("A clipped line by the stair (K2)", HALL, **HIDE)         # these two were for Iris, who is absent [proposal, check with GM]
+setop("The tithe-hooks (K5)", HALL, **HIDE)
+setop("Tanit bint Abdmelqart", FORT, x=25400, y=500)            # out of the water
+setop("Ursula Günther", FORT, x=25400, y=400)
+setop("Thusnelda 1", FORT, x=23500, y=6600, props={"KlokRonde": "0"}, macrorename={"Voice: Blood Prophecy": "(NOT TONIGHT) Voice: Blood Prophecy"})
+setop("Thusnelda", HALL, macrorename={"Voice: Blood Prophecy": "(NOT TONIGHT) Voice: Blood Prophecy"})
+setop("Skadi the Healer", FORT, shape="SQUARE")                 # no longer a tilted square with black corners
+for i in range(6):
+    setop(f"Village spear {i + 1}", FORT, x=100 * (244 + i), y=4300)   # one row across the lane
+for n in ("Niche, cattle rune (K3)", "Niche, house rune (K3)", "Niche, arrow rune (K3)"):   # [proposal, check with GM] the old title gave the three answers away
+    setop(n, HALL, props={"LoreTitle": "The three niches"})
+CLOCK0 = ("<b>0: his blood reaches the stone.</b> Read 'The blood finds the last groove'. He dies, or lives at 0 HP if someone catches him. "
+          "The ritual starts with +1 Tension and War Cry charged. No golems.")
+ops[:] = [o for o in ops if not (o.get("name") == "Thusnelda 1" and "macrosub" in o)]       # section 6 patched parts of this button; it is replaced as a whole
+setop("Thusnelda 1", FORT, macrosub=[swap(th, "Ritual clock: next round",
+    '[h: k = getProperty("KlokRonde")][h, if(k == ""): k = 0][h: k = number(k) - 1]'
+    '[h, if(k < 0): broadcast("<b>Thusnelda ritual clock</b>: not running. Click a start button first.", "gm")]'
+    '[h, if(k >= 0): setProperty("KlokRonde", k)]'
+    f'[h, if(k >= 0): broadcast("<b>Thusnelda ritual clock</b>: " + if(k > 0, k + " round(s) left.", "{CLOCK0}"), "gm")]'
+    '[h, if(k >= 0): broadcast(if(k > 0, "<i>Thusnelda sings louder; the blood runs into the stones.</i>", "<i>Thusnelda falls silent. The blood runs into the stone.</i>"))]')])
+for i in (1, 2):
+    w = one(f"Chieftain Wraith {i}", HALL)
+    v = [m for m in w["macros"] if m["label"] == "Voice: Confession"][0]["command"]
+    assert v.startswith("/me [r: ") and v.endswith("]")
+    setop(w["name"], HALL, macrosub=[msub(w, "Life Drain", "/me surges through the air, reaching for the soul!", '[h: broadcast("<i>A chieftain surges through the air, reaching for the soul!</i>")]'),
+                                     swap(w, "Voice: Confession", "[h: broadcast(" + v[len("/me [r: "):-1] + ")]")])
+ver = one("Vercingetorix, Bound", HALL)
+setop(ver["name"], HALL, macrosub=[msub(ver, "Fear Aura", "/me [h: r = 1d6]", "[h: r = 1d6]"),
+                                  msub(ver, "Fear Aura", "turns his dead gaze across the hall.", '[h, if(r >= 5): broadcast("<i>Vercingetorix turns his dead gaze across the hall.</i>")]')])
+for c in "ESWN":
+    n = {"E": "east", "S": "south", "W": "west", "N": "north"}[c]
+    t = one(f"Fire-bowl, {n} (J4)", HALL)
+    ops[:] = [o for o in ops if not (o.get("name") == t["name"] and "macrosub" in o)]
+    setop(t["name"], HALL, macrosub=[swap(t, "Light the bowl", f'[h, macro("bowl@lib:{NS}"): "{c}"]' + REFRESH)])
+old = [o for o in ops if o.get("name") == "S7 Tension" and "macrosub" in o]
+assert len(old) == 1
+old[0]["macrosub"] = [e for e in old[0]["macrosub"] if e["label"] != "Sun-Path reset"]
+setop("S7 Tension", HALL, macrosub=[swap(ten, "Sun-Path reset", f'[h, macro("bowl@lib:{NS}"): "R"]' + REFRESH),
+                                    msub(ten, "Tension reset (0)", "[h: t = 0]", f'[h: t = 0][h: setLibProperty("SabApplied", 0, "{R.LIB}")]')])
+W4 = '[h: w4 = 0][h, foreach(w, "Chain Winch NW,Chain Winch NE,Chain Winch SW,Chain Winch SE"): w4 = w4 + getState("Restrained", findToken(w))]'
+setop("Mars", HALL, props={"MarsT2": "0"}, macrosub=[msub(mars, "Mars phase 3", '[h: setProperty("MarsFase", 3)]', '[h: setProperty("MarsFase", 3)]' + W4 +
+      f'[h: rs = getLibProperty("RitStep", "{R.LIB}")][h, if(rs == ""): rs = 0][h, if(w4 < 4 || number(rs) < 2): broadcast("<b>Check</b>: phase 3 is on, but " + w4 + "/4 winches are locked and the ritual step is " + rs + ". Too early? Click Mars phase 1 or 2.", "gm")]')])
+for c in ("NW", "NE", "SW", "SE"):
+    t = one("Chain Winch " + c, HALL)
+    setop(t["name"], HALL, macrosub=[msub(t, "Lock chain", 'if(n == 4, " | Mars set to phase 2', 'if(go, " | Mars set to phase 2'),
+          msub(t, "Unlock chain", '(Mars phase is NOT changed back automatically).", "gm")',
+          '(Mars phase is NOT changed back automatically). " + if(number(getProperty("MarsFase", findToken("Mars"))) == 2, "Click: " + macroLink("Mars phase 1: chains loose", "tact@lib:' + NS
+          + '", "none", json.set("{}", "a", "tm", "v", "BloodOmenss|Mars|Mars phase 1: chains loose")), ""), "gm")')])
+# the threshold seal is moved aside, not deleted, so it can be closed again (its wall moves along with the token)
+jan = one("Janus", HALL)
+SEAL = '[h: s = findToken("Threshold Seal (J-F)")]'
+setop("Janus", HALL, macrosub=[swap(jan, "Open the threshold (removes seal)", SEAL + '[h, if(s != ""): moveToken(30, 46, 0, s)][h: broadcast(if(s == "", "Threshold already open.", "<b>Janus steps aside.</b> The way into F is open."), "gm")]')],
+      macros=[{"label": "Close the threshold (seal back)", "trusted": True, "group": [m for m in jan["macros"] if m["label"].startswith("Open the threshold")][0]["group"],
+               "command": SEAL + '[h, if(s != ""): moveToken(14, 19, 0, s)][h: broadcast(if(s == "", "There is no seal token.", "<b>The threshold is closed</b> again."), "gm")]'}])
+setop("Threshold Seal (J-F)", HALL, gmNotes="Invisible wall across the opening J to the threshold. Players can look through (they must see Janus), not walk through. "
+      "Buttons on Janus: 'Open the threshold (removes seal)' moves this token aside (to 30,46), 'Close the threshold (seal back)' puts it back.")
+
 OUT.write_text(json.dumps(ops, indent=1, ensure_ascii=False), encoding="utf-8")
 print(len(ops), "ops")

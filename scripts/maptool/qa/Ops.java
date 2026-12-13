@@ -36,6 +36,7 @@ public class Ops {
     if (o.has("rename")) t.setName(s(o, "rename", "")); if (o.has("gmName")) t.setGMName(s(o, "gmName", "")); if (o.has("label")) t.setLabel(s(o, "label", ""));
     if (o.has("notes")) t.setNotes(s(o, "notes", "")); if (o.has("gmNotes")) t.setGMNotes(s(o, "gmNotes", "")); if (o.has("gmAppend") && (t.getGMNotes() == null || !t.getGMNotes().contains(s(o, "gmAppend", "")))) t.setGMNotes((t.getGMNotes() == null ? "" : t.getGMNotes() + "\n\n") + s(o, "gmAppend", ""));
     if (o.has("footprint")) for (TokenFootprint f : z.getGrid().getFootprints()) if (f.getName().equalsIgnoreCase(s(o, "footprint", ""))) t.setFootprint(z.getGrid(), f);
+    if (o.has("shape")) t.setShape(Token.TokenShape.valueOf(s(o, "shape", "SQUARE")));
     if (o.has("opacity")) t.setTokenOpacity(o.get("opacity").getAsFloat());
     if (o.has("clearlights")) t.clearLightSources(); if (o.has("light")) light(t, s(o, "light", ""));
     if (o.has("gmaura")) gmAura(t, o.get("gmaura").getAsDouble(), s(o, "auracolor", "40FF2010"));
@@ -49,10 +50,11 @@ public class Ops {
       for (Zone.TopologyType tt : Zone.TopologyType.values()) t.setMaskTopology(tt, null); for (String tt : s(o, "walltypes", "WALL_VBL,MBL").split(",")) t.setMaskTopology(Zone.TopologyType.valueOf(tt), new Area(a)); }
     if (b(o, "nomacros", false)) t.deleteAllMacros(true);
     if (o.has("macrodelete")) for (MacroButtonProperties q : new ArrayList<>(t.getMacroList(true))) if (q.getLabel() != null && q.getLabel().matches(s(o, "macrodelete", "$^"))) t.deleteMacro(q.getIndex());
+    if (o.has("macrorename")) for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("macrorename").entrySet()) { int n = 0; for (MacroButtonProperties q : t.getMacroList(true)) if (e.getKey().equals(q.getLabel()) || e.getValue().getAsString().equals(q.getLabel())) { q.setLabel(e.getValue().getAsString()); t.saveMacro(q); n++; } if (n == 0) throw new RuntimeException("macrorename: no " + e.getKey()); }
     if (o.has("macros")) for (JsonElement e : o.getAsJsonArray("macros")) { JsonObject m = e.getAsJsonObject(); MacroButtonProperties p = null;
         for (MacroButtonProperties q : t.getMacroList(true)) if (s(m, "label", "").equals(q.getLabel())) p = q;
         if (p == null) p = new MacroButtonProperties(t.getMacroNextIndex());
-        p.setLabel(s(m, "label", "")); p.setCommand(s(m, "command", "")); p.setGroup(s(m, "group", "")); p.setColorKey(s(m, "color", "maroon")); p.setFontColorKey("white"); p.setAutoExecute(true); p.setApplyToTokens(false); p.setSaveLocation("Token"); t.saveMacro(p); }
+        p.setLabel(s(m, "label", "")); p.setCommand(s(m, "command", "")); p.setGroup(s(m, "group", "")); p.setColorKey(s(m, "color", "maroon")); p.setFontColorKey("white"); p.setAutoExecute(true); p.setApplyToTokens(false); p.setSaveLocation("Token"); if (b(m, "trusted", false)) p.setAllowPlayerEdits(false); t.saveMacro(p); }
     if (o.has("macrosub")) for (JsonElement e : o.getAsJsonArray("macrosub")) { JsonObject m = e.getAsJsonObject(); int n = 0;
         for (MacroButtonProperties q : t.getMacroList(true)) if (q.getLabel() != null && q.getLabel().startsWith(s(m, "label", "")) && (q.getCommand().contains(s(m, "put", "")) || q.getCommand().contains(s(m, "find", "")))) { if (!q.getCommand().contains(s(m, "put", ""))) { q.setCommand(q.getCommand().replace(s(m, "find", ""), s(m, "put", ""))); t.saveMacro(q); } n++; }
         if (n == 0 && !b(m, "optional", false)) throw new RuntimeException("macrosub: nothing found in " + t.getName() + " / " + s(m, "label", "")); }

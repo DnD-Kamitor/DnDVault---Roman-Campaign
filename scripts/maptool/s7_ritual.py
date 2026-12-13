@@ -37,9 +37,16 @@ def _q(s):
 
 
 # cells for "move the party + show" (v3): the floor next to the room's own centre in ROOMS, walls checked on the map. T = in J, in front of the threshold.
-GOROOM = {"I": [(26, 18), (26, 19), (27, 19), (25, 18), (25, 19)], "H": [(23, 23), (23, 24), (24, 24), (22, 23), (22, 24)],
+# K = the portal's own landing cells; J = the west side of the hall, clear of the slab and of Vercingetorix.
+GOROOM = {"K": ROOM_K, "J": [(11, 17), (11, 18), (12, 18), (10, 18), (12, 17)], "I": [(26, 18), (26, 19), (27, 19), (25, 18), (25, 19)], "H": [(23, 23), (23, 24), (24, 24), (22, 23), (22, 24)],
           "M": [(14, 12), (15, 12), (14, 13), (15, 13), (16, 12)], "N": [(19, 5), (20, 5), (19, 6), (20, 6), (19, 4)],
           "B": [(14, 36), (15, 36), (15, 37), (14, 37), (16, 36)], "T": [(14, 18), (15, 18), (14, 17), (15, 17), (16, 18)]}
+ROOM_LABEL = {"T": "J, at the threshold", "B": "B (only after F)"}
+# where the party must be for each portal (map|x0|y0|x1|y1): one wrong click must not pull everybody out of another scene.
+# "village -> South Grove" also takes them from the North Grove, because scene 0b is optional.
+SOURCE = {("vportal", "V"): (FORT, 236, -5, 264, 32, "in the North Grove"), ("vportal", "S"): (FORT, 236, -5, 264, 52, "in the North Grove or the village"),
+          ("portal", "1"): (FORT, 222, 52, 264, 82, "in the South Grove"), ("portal", "2"): (FORT, 222, 82, 264, 130, "on the bone road"),
+          ("vportal", "H"): (MAP, 0, 0, 39, 60, "in the temple, outside the Red Hall")}
 
 
 def link(label, action, value=""):
@@ -155,6 +162,7 @@ def ritual_mts():
         L.append('[h: p = p + if(u == 1, "<s>" + "' + g + '" + "</s>", ' + link(g + " (" + who + ")", "gift", g) + ') + " "]')
     L.append('[h: p = p + " " + ' + link("reset gifts", "giftreset", "") + ' + "<hr>"]')
     # portal and room view
+    L.append('[h: p = p + "<b>Players see black?</b> " + ' + link("players to the party", "toparty", "") + ' + "<br>"]')
     L.append('[h: p = p + "<b>Portal</b> (moves the PC tokens, HP stays): " + ' + link("South Grove &rarr; skull hill", "portal", 1)
              + ' + " | " + ' + link("skull hill &rarr; K", "portal", 2) + ' + "<br>"]')
     L.append('[h: p = p + ' + link("North Grove &rarr; village", "vportal", "V") + ' + " | " + ' + link("village &rarr; South Grove", "vportal", "S")
@@ -162,10 +170,10 @@ def ritual_mts():
     L.append('[h: fv = getLibProperty("FurrowOn", L)][h: sv = getLibProperty("SpearsOn", L)]')   # set by ract; getVisible only works on the current map
     L.append('[h: p = p + "<b>Village</b>: " + ' + link("spears block the lane", "spears", 1) + ' + " " + ' + link("spears step aside", "spears", 0) + ' + " <i>(now " + if(sv == 1, "blocking", "away") + ")</i><br>"]')
     L.append('[h: p = p + "<b>Red Hall</b>: " + ' + link("show furrow", "furrow", 1) + ' + " " + ' + link("hide furrow", "furrow", 0) + ' + " <i>(now " + if(fv == 1, "VISIBLE", "hidden") + ")</i>"'
-             + ' + " | bring " + ' + link("Thusnelda", "bring", "Thusnelda") + ' + " " + ' + link("Janus (freed)", "bring", "Janus") + ' + " | " + ' + link("reset winches + wolves", "winchreset", "") + ' + "<br>"]')
+             + ' + " | bring " + ' + link("Thusnelda", "bring", "Thusnelda") + ' + " " + ' + link("Janus (freed)", "bring", "Janus") + ' + " | " + ' + link("reset winches + Mars phase", "winchreset", "") + ' + "<br>"]')
     rl = " + \" \" + ".join(link(r, "look", r) for r in ROOMS)
-    gl = " + \" \" + ".join(link({"T": "J, at the threshold"}.get(r, r), "goroom", r) for r in GOROOM)
-    L.append('[h: p = p + "<b>Show players room</b> (view only): " + ' + rl + ' + "<br><b>Move the party there + show</b>: " + ' + gl + ' + "<br><i>Fog: reveal rooms by hand (Fog tools). Templates: Draw tools (Line for Lightning Bolt).</i><hr>"]')
+    gl = " + \" \" + ".join(link(ROOM_LABEL.get(r, r), "goroom", r) for r in GOROOM)
+    L.append('[h: p = p + "<b>Show players room</b> (view only; black if no PC is there): " + ' + rl + ' + "<br><b>Move the party there + show</b>: " + ' + gl + ' + "<br><i>Fog: reveal rooms by hand (Fog tools). Templates: Draw tools (Line for Lightning Bolt).</i><hr>"]')
     # optional night switch (OFF by default)
     L.append('[h: p = p + "<b>Optional, OFF by default: night mode</b> (Chris decides): now " + if(ngt == 1, "ON", "OFF") + " " + '
              + link("on", "night", 1) + ' + " " + ' + link("off", "night", 0)
@@ -182,6 +190,27 @@ def ract_mts():
     L = ['[h: assert(isGM(), "GM only.", 0)]', '[h: a = json.get(macro.args, "a")]', '[h: v = json.get(macro.args, "v")]',
          '[h: cm = getCurrentMapName()]', '[h, if(cm != ' + M + '): setCurrentMap(' + M + ')]'] + _state_lines()
     L.append('[h: rid = findToken("S7 Red Glow", ' + M + ')]')
+    # source check of the portals. f=1 = the GM clicked "move them anyway".
+    L.append('[h: box = ""]')
+    for (act, val), (mp, x0, y0, x1, y1, txt) in SOURCE.items():
+        L.append(f'[h, if(a == "{act}" && v == "{val}"): box = "{mp}|{x0}|{y0}|{x1}|{y1}|{txt}"]')
+    L.append('[h: force = json.get(macro.args, "f")][h: inbox = 1]')
+    L.append('[h, if(box != "" && force != 1), code: {[h, macro("pcin@lib:' + NS + '"): box][h: inbox = macro.return]};{}]')
+    L.append('[h, if(inbox == 0): broadcast("<b>Portal</b>: nobody stands " + listGet(box, 5, "|") + ", so nothing was moved. If you are sure: " + macroLink("move the party anyway", "ract@lib:' + NS + '", "none", json.set(macro.args, "f", 1)) + ".", "gm")]')
+    L.append('[h, if(inbox == 0): a = "none"]')
+    # a picture that is still open would cover the new scene
+    L.append('[h: tp = getLibProperty("TonPic", L)][h: mv = if(a == "portal" || a == "vportal" || a == "goroom", 1, 0)]')
+    L.append('[h, if(mv && tp != ""): execLink(macroLinkText("pic@lib:' + NS + '", "none", json.set("{}", "img", "", "cap", "")), 0, "all")][h, if(mv): setLibProperty("TonPic", "", L)]')
+    # players with a black screen (start of the evening, after a reconnect): show them the first PC token on the map where the party is
+    L.append('[h: pm = ""][h: px = 0][h: py = 0]')
+    L.append('[h, if(a == "toparty"), code: {[h, foreach(n, "' + ",".join(PCS) + '"), code: {[h: i1 = findToken(n, ' + M + ')][h: i2 = findToken(n, "' + FORT + '")]'
+             '[h: hm = if(i1 != "", ' + M + ', "' + FORT + '")][h: hid = if(i1 != "", i1, i2)]'
+             '[h, if(pm == "" && hid != ""): px = getTokenX(0, hid, hm)][h, if(pm == "" && hid != ""): py = getTokenY(0, hid, hm)][h, if(hid != "" && pm == ""): pm = hm]}]};{}]')
+    L.append('[h: pz = 0.45][h, if(pm == ' + M + ' && px >= 40): pz = 0.3][h, if(pz == 0.3): py = 20][h, if(pz == 0.3): px = 54]')
+    L.append('[h, if(pm != ""), code: {[h: setMapVisible(1, pm)][h: setCurrentMap(pm)][h: exposePCOnlyArea(pm)]'
+             '[h: execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", pm, "x", px, "y", py, "z", pz)), 0, "all")][h: cm = pm]'
+             '[h: broadcast("<b>View</b>: everyone looks at the party on " + pm + ".", "gm")]};{}]')
+    L.append('[h, if(a == "toparty" && pm == ""): broadcast("<b>View</b>: no PC tokens found.", "gm")]')
     # heartbeat + red light
     L.append('[h: rid2 = findToken("S7 Red Glow hall", ' + M + ')][h: rids = if(rid2 == "", rid, rid + "," + rid2)]')
     L.append('[h, if(a == "hb"), code: {'
@@ -209,14 +238,15 @@ def ract_mts():
              '[h: broadcast("<b>Sabotage " + v + "</b>: " + if(x == 1, "done", "undone") + ".", "gm")]};{}]')
     # QA 11 dec: a second click on "apply now" used to subtract again; now it applies once until Tension reset.
     L.append('[h, if(a == "sabapply" && getLibProperty("SabApplied", L) == 1), code: {[h: a = "none"][h: broadcast("<b>Sabotage</b> was already applied. Use Tension reset first to apply again.", "gm")]};{}]')
+    L.append('[h, if(a == "sabapply" && t == 0): broadcast("<b>Sabotage</b>: Tension is 0, there is nothing to take off. Set the start Tension first, then click again. Nothing was spent.", "gm")][h, if(t == 0 && a == "sabapply"): a = "none"]')
     L.append('[h, if(a == "sabapply"), code: {[h: setLibProperty("SabApplied", 1, L)][h: x = getLibProperty("SabH", L)][h, if(x == ""): x = 0][h: y = getLibProperty("SabM", L)][h, if(y == ""): y = 0][h: z = getLibProperty("SabI", L)][h, if(z == ""): z = 0]'
-             '[h: r = number(x) + number(y) + number(z)][h, if(r > 2): r = 2][h: t = t - r][h, if(t < 0): t = 0]'
+             '[h: r = number(x) + number(y) + number(z)][h, if(r > 2): r = 2][h, if(r > t): r = t][h: t = t - r]'
              '[h: setProperty("Tension", t, tid, ' + M + ')][h: setLabel("Tension " + t + "/6", tid)][h: setLibProperty("HBTension", t, L)]'
              '[h: broadcast("<b>Sabotage applied</b>: -" + r + " Tension, now " + t + "/6.", "gm")][h: broadcast("<i>Tension: " + t + " / 6</i>")]};{}]')
     # ritual step
     L.append('[h, if(a == "step"), code: {[h: st = number(st) + number(v)][h, if(st < 0): st = 0][h, if(st > 3): st = 3][h: setLibProperty("RitStep", st, L)]'
-             '[h: broadcast("<b>Ritual step</b>: " + listGet("' + ",".join(STEPS) + '", st), "gm")]};{}]')
-    L.append('[h, if(a == "sunreset"), code: {[h: setProperty("SunPath", "", tid, ' + M + ')][h: broadcast("<b>Sun-Path</b> reset.", "gm")]};{}]')
+             '[h: broadcast("<b>Ritual step</b>: " + listGet("' + ",".join(STEPS) + '", st) + if(st >= 2 && wn < 4, " <b>Note: only " + wn + "/4 winches are locked.</b>", ""), "gm")]};{}]')
+    L.append('[h, if(a == "sunreset"), code: {[h, macro("bowl@lib:' + NS + '"): "R"]};{}]')
     # gifts
     L.append('[h, if(a == "gift"), code: {[h: k = "Gift" + replace(v, " ", "")][h: u = getProperty(k, tid, ' + M + ')]'
              '[h, if(u == 1): msg = " is already spent."; msg = " spent: one reroll."]'
@@ -251,7 +281,7 @@ def ract_mts():
              '[h: broadcast("<b>Portal</b> skull hill to K: " + if(moved == "", "<b>no PC tokens found on ' + FORT + '; nothing moved, views unchanged.</b>", moved), "gm")][h: cm = ' + M + ']};{}]')
     # v2 portals: village, South Grove, Red Hall. PCs are taken from whichever of the two maps they are on.
     for code, target, cells, zoom, name in (("V", FORT, VILLAGE_IN, 0.4, "North Grove to the village"), ("S", FORT, SOUTH_GROVE_IN, 0.45, "the village to the South Grove"),
-                                            ("H", MAP, HALL_IN, 0.36, "through the doors of Janus, into the Red Hall")):
+                                            ("H", MAP, HALL_IN, 0.3, "through the doors of Janus, into the Red Hall")):
         other = MAP if target == FORT else FORT
         cs = ";".join(f"{x}:{y}" for x, y in cells)
         T, O = '"' + target + '"', '"' + other + '"'
@@ -264,13 +294,15 @@ def ract_mts():
                  '[h, if(id2 != ""): moveTokenToMap(id2, ' + T + ', number(listGet(c, 0, ":")), number(listGet(c, 1, ":")))]'
                  '[h, if(id2 != ""): setCurrentMap(' + T + ')]'
                  '[h, if(id != "" || id2 != ""): moved = listAppend(moved, n)]}]'
-                 '[h: x0 = number(listGet(listGet(cells, 0, ";"), 0, ":"))][h: y0 = number(listGet(listGet(cells, 0, ";"), 1, ":"))' + (' + 7' if code == "H" else ' + 7') + ']'
+                 '[h: x0 = number(listGet(listGet(cells, 0, ";"), 0, ":"))][h: y0 = number(listGet(listGet(cells, 0, ";"), 1, ":"))' + (' + 8' if code == "H" else ' + 7') + ']'
                  '[h, if(moved != ""): exposePCOnlyArea(' + T + ')]'
                  '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + T + ', "x", x0, "y", y0, "z", ' + str(zoom) + ')), 0, "all")]'
                  '[h: broadcast("<b>Portal</b> ' + name + ': " + if(moved == "", "<b>no PC tokens found; nothing moved.</b>", moved), "gm")]};{}]')
     L.append('[h, if(a == "spears"), code: {[h: setLibProperty("SpearsOn", v, L)][h: setCurrentMap("' + FORT + '")][h: cm = "' + FORT + '"]'
              '[h, foreach(n, "' + ",".join(SPEARS) + '"), code: {[h: id = findToken(n)][h, if(id != ""): setLayer(if(v == "1", "TOKEN", "GM"), id)][h, if(id != ""): setVisible(number(v), id)]}]'
              '[h: broadcast("<b>Village</b>: the spears " + if(v == "1", "block the lane.", "step aside."), "gm")]};{}]')
+    L.append('[h, if(a == "verc"), code: {[h: id = findToken("Vercingetorix, Bound")][h, if(id != ""): setLayer(if(v == "1", "TOKEN", "GM"), id)][h, if(id != ""): setVisible(number(v), id)]'
+             '[h: broadcast("<b>Vercingetorix</b> " + if(v == "1", "stands in J, visible.", "is hidden. Reveal him in row 5."), "gm")]};{}]')
     L.append('[h, if(a == "furrow"), code: {[h: setLibProperty("FurrowOn", v, L)][h: id = findToken("The furrow")][h, if(id != ""): setVisible(number(v), id)]'
              '[h: broadcast("<b>The furrow</b> " + if(v == "1", "is visible: a ring of clean earth round the god, open at the doors.", "is hidden."), "gm")]};{}]')
     L.append('[h, if(a == "bring"), code: {[h: id = findToken(v, ' + M + ')][h, if(id != ""): setLayer("TOKEN", id)][h, if(id != ""): setVisible(1, id)]'
@@ -280,14 +312,16 @@ def ract_mts():
              '[h, foreach(n, "' + ",".join(CHAINS) + '"), code: {[h: id = findToken(n)][h, if(id != ""): setVisible(0, id)]}]'
              '[h, foreach(n, "Shadow wolf 1,Shadow wolf 2"), code: {[h: id = findToken(n)][h, if(id != ""): setTokenOpacity(0.9, id)]}]'
              '[h: setProperty("MarsFase", 1, mid)][h: setProperty("AC", 22, mid)][h: setHalo("None", mid)]'
-             '[h: broadcast("<b>Winches</b> unlocked, chains slack, Mars back to phase 1 (AC 22).", "gm")]};{}]')
+             '[h: broadcast("<b>Winches</b> unlocked, chains slack, Mars back to phase 1 (AC 22). Nothing else is reset: after a rehearsal, close without saving and open the save again.", "gm")]};{}]')
     # room view
     rooms = ";".join(f"{r}:{x}:{y}" for r, (x, y) in ROOMS.items())
     # R13: BloodOmenss starts hidden from players (no spoiler of K before the portal); showing a room reveals the map
     L.append('[h, if(a == "look"), code: {[h: setMapVisible(1, ' + M + ')][h: rr = "' + rooms + '"][h: x0 = 0][h: y0 = 0]'
              '[h, foreach(e, rr, "", ";"), code: {[h, if(listGet(e, 0, ":") == v): x0 = number(listGet(e, 1, ":"))][h, if(listGet(e, 0, ":") == v): y0 = number(listGet(e, 2, ":"))]}]'
-             '[h: execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", x0, "y", y0)), 0, "all")]'
-             '[h: broadcast("<b>View</b>: everyone looks at room " + v + ".", "gm")]};{}]')
+             '[h: rd = if(v == "F", 15, 4)][h, macro("pcin@lib:' + NS + '"): ' + M + ' + "|" + (x0 - rd) + "|" + (y0 - rd) + "|" + (x0 + rd) + "|" + (y0 + rd)][h: near = macro.return]'
+             '[h: args = json.set("{}", "map", ' + M + ', "x", x0, "y", y0)][h, if(v == "F"): args = json.set(args, "z", 0.3, "x", 54, "y", 20)]'
+             '[h: execLink(macroLinkText("look@lib:' + NS + '", "none", args), 0, "all")]'
+             '[h: broadcast("<b>View</b>: everyone looks at room " + v + "." + if(near == 0, " <b>No PC is near it: players may see black. Use Move the party there.</b>", ""), "gm")]};{}]')
     # v3: a view alone shows black when no PC stands in that room, so these links bring the party along (only tokens that are on this map)
     for code, cells in GOROOM.items():
         cs = ";".join(f"{x}:{y}" for x, y in cells)
@@ -393,7 +427,8 @@ def _scenes():
     """(code, start, end, title, opener, [button lines], hint). Openers are the first words of the book's read-aloud text."""
     H = lambda n, lab: (lambda s: _r(lab, s, "hb", n))
     return [
-        ("0", 0, 10, "0 Waking", "You eat the bread standing up. Nobody says much.", [], "Hand out 4 gift cards."),
+        ("0", 0, 10, "0 Waking", "You eat the bread standing up. Nobody says much.",
+         [lambda s: _r("players to the North Grove", s, "toparty", "", "go")], "Hand out 4 gift cards. Click this when all players are in: they start on a black screen."),
         ("0b", 10, 15, "0b The village <i>(optional)</i>", "The path runs through the village. Two fires burn where ten should be.",
          [lambda s: _r("North Grove &rarr; village", s, "vportal", "V", "go"), lambda s: _r("spears block", s, "spears", 1), lambda s: _r("spears step aside", s, "spears", 0)], ""),
         ("1", 15, 40, "1 South Grove", "South of the village the oaks give way to birch and then to nothing.",
@@ -405,13 +440,14 @@ def _scenes():
          [lambda s: _r("South Grove &rarr; skull hill", s, "portal", 1, "go")], ""),
         ("3", 55, 80, "3 K, the gatekeepers", "The stair ends in a round room, and its floor is a second skull, smaller than the hill.",
          [lambda s: _r("skull hill &rarr; K", s, "portal", 2, "go"), H(0, "heartbeat 0 slow"), lambda s: _rev("reveal chieftains", s, "Onthul: hoofdmannen (K)"),
-          lambda s: _rev("reveal Thusnelda (if he came)", s, "Onthul: Thusnelda in K (kwam mee)"), lambda s: _r("look at K", s, "look", "K")], ""),
-        ("S", None, None, "Side rooms <i>(only if they go)</i>", "", [(lambda c: (lambda s: _r("party to " + c, s, "goroom", c)))(c) for c in ("N", "M", "H", "B")], "Fog: open by hand."),
+          lambda s: _rev("reveal Thusnelda (if he came)", s, "Onthul: Thusnelda in K (kwam mee)"),
+          lambda s: _r("hide Vercingetorix until J (optional)", s, "verc", 0)], "From K the players see a strip of J, with Vercingetorix in it."),
+        ("S", None, None, "Side rooms <i>(only if they go)</i>", "", [(lambda c: (lambda s: _r("party to " + c, s, "goroom", c)))(c) for c in ("N", "M", "H")], "B, G, C and E come only after the Red Hall (book); party to B is in the full ritual panel."),
         ("4", 80, 90, "4 I, the pump", "The walls stop being stone.", [lambda s: _r("party to I", s, "goroom", "I", "go"), lambda s: _r("pump stilled: sabotage I", s, "sab", "I", "t-SabI")], ""),
-        ("P", 90, 100, "Break", "", [lambda s: _L("stop sound", s, a="ambstop")], "Short rest in K."),
+        ("P", 90, 100, "Break", "", [lambda s: _r("party to K", s, "goroom", "K", "go"), lambda s: _L("stop sound", s, a="ambstop")], "Short rest in K."),
         ("G", 100, 110, "Gallery of Champions", "Behind the bone curtain the passage is lined with alcoves, like the tombs along a road outside a city.", [], "Told, no map. 3 alcoves if late."),
         ("5", 110, 145, "5 J, Vercingetorix", "A long hall, its roof low enough to touch.",
-         [lambda s: _r("look at J", s, "look", "J", "go"), H(1, "heartbeat 1 fast"), lambda s: _L("go to Vercingetorix", s, a="sel", v="BloodOmenss|Vercingetorix, Bound"),
+         [lambda s: _r("party to J", s, "goroom", "J", "go"), lambda s: _r("reveal Vercingetorix (if hidden)", s, "verc", 1), H(1, "heartbeat 1 fast"), lambda s: _L("go to Vercingetorix", s, a="sel", v="BloodOmenss|Vercingetorix, Bound"),
           lambda s: _r("reset Sun-Path", s, "sunreset"), H(2, "he is dead: heartbeat 2")], "Duel buttons are on his token; bowls: Light the bowl."),
         ("C", 145, 150, "Caesar's alcove", "The last alcove before the red light is the largest, and it is not empty.", [], "Never cut."),
         ("6", 150, 165, "6 Janus, then the hall", "The south door is not a door anymore. || Hall: The god's room is a hoard. || War god: Everyone who comes here brings me something.",
@@ -419,12 +455,14 @@ def _scenes():
           lambda s: _r("doors &rarr; the RED HALL", s, "vportal", "H", "go"), H(2, "heartbeat 2 double"), lambda s: _rev("reveal the war god", s, "Onthul: Mars (de oorlogsgod)")], ""),
         ("7", 165, 205, "7 The ritual", "4th winch locked: The fourth chain snaps taut with a sound like a great bow being strung.",
          [lambda s: _L("initiative: PCs + Mars", s, "go", a="init"), lambda s: _L("next turn", s, a="initnext"), lambda s: _L("clear list", s, a="initclear"), "<br>",
-          lambda s: _L("Mars phase 1", s, a="tm", v="BloodOmenss|Mars|Mars phase 1: chains loose"), lambda s: _L("T2 off (3 pilums)", s, a="tm", v="BloodOmenss|Mars|Tuning T2 off (3 pilums)"),
+          lambda s: _L("Mars phase 1", s, a="tm", v="BloodOmenss|Mars|Mars phase 1: chains loose"), lambda s: _L("T2 on (4 pilums: only with Brian)", s, a="tm", v="BloodOmenss|Mars|Tuning T2 on (4 pilums)"),
           lambda s: _L("go to Mars", s, a="sel", v="BloodOmenss|Mars"), lambda s: _r("sabotage: apply", s, "sabapply"), "<br>",
           "Tension <b id=\"ten\">?</b>/6 ", lambda s: _r("+1", s, "tension", 1), lambda s: _r("-1", s, "tension", -1), " Step <b id=\"stp\">?</b> ", lambda s: _r("next", s, "step", 1),
-          lambda s: _r("back", s, "step", -1), " Winches <b id=\"win\">?</b>/4<br>",
+          lambda s: _r("back", s, "step", -1), " Winches <b id=\"win\">?</b>/4 Mars phase <b id=\"mph\">?</b><br>",
+          *[(lambda c: (lambda s: _L("lock " + c, s, a="tm", v="BloodOmenss|Chain Winch " + c + "|Lock chain")))(c) for c in ("NW", "NE", "SW", "SE")],
+          lambda s: _L("Mars phase 3: bloodline severed", s, a="tm", v="BloodOmenss|Mars|Mars phase 3: bloodline severed"), "<br>",
           lambda s: _r("bring Thusnelda", s, "bring", "Thusnelda"), lambda s: _r("bring Janus (freed)", s, "bring", "Janus"),
-          "<br><span class=\"hi\">Only after they found it themselves:</span> ", lambda s: _L("share found (F9)", s, "rv", a="share"), lambda s: _r("show furrow", s, "furrow", 1), lambda s: _r("hide furrow", s, "furrow", 0)],
+          "<br><span class=\"hi\">Only after they found it themselves:</span> ", lambda s: _L("share found (F9)", s, "rv", a="share"), lambda s: _r("show furrow", s, "furrow", 1), lambda s: _r("hide furrow", s, "furrow", 0), " Players see the furrow: <b id=\"fur\">?</b>"],
          "Plough path stays hidden until they find it."),
         ("8", 205, 230, "8 The spear breaks, epilogue", "The stair is longer going up. Nobody counts the steps.", [H(-1, "heartbeat off")], "Grade, price, a year later."),
     ]
@@ -440,9 +478,9 @@ def tonight_html():
     for code, t0, t1, title, opener, btns, hint in _scenes():
         c = cfg.get(code, {})
         line = " ".join(b if isinstance(b, str) else b(code) for b in btns)
-        media = [_L("&#9673; " + _htm.escape(cap), code, "pic", a="pic", v=tok, cap=cap) for tok, cap, _key in c.get("pic", [])]
-        media += [_L("&#9834; " + _htm.escape(lab), code, "snd", a="amb", v=f) for f, lab in c.get("amb", [])]
-        media += [_L("&#9654; " + _htm.escape(lab), code, "snd", a="voice", v=f) for f, lab in c.get("voice", [])]
+        media = [_L("&#9673; " + _htm.escape(cap), "", "pic", a="pic", v=tok, cap=cap) for tok, cap, _key in c.get("pic", [])]
+        media += [_L("&#9834; " + _htm.escape(lab), "", "snd", a="amb", v=f) for f, lab in c.get("amb", [])]
+        media += [_L("&#9654; " + _htm.escape(lab), "", "snd", a="voice", v=f) for f, lab in c.get("voice", [])]
         slot = f"{_hm(t0)}-{_hm(t1)}" if t0 is not None else "&nbsp;"
         rows.append(f'<div class="row" id="r{code}"><div class="hd"><span class="t">{slot}</span>{_L(title, code, "ti", a="cur")}</div>'
                     + (f'<div class="op">{_htm.escape(opener).replace(" || ", "<br>")}</div>' if opener else "") + (f'<div class="bt">{line}</div>' if line else "")
@@ -454,7 +492,7 @@ def tonight_html():
             .replace("@@CPM@@", _json.dumps([[c, m] for c, m, _, _ in CHECKPOINTS]))
             .replace("@@START@@", _L("start the session clock", "", "go", a="clk", v="start")).replace("@@M5@@", _L("-5", "", "", a="clk", v="-5")).replace("@@P5@@", _L("+5", "", "", a="clk", v="5"))
             .replace("@@ASK@@", _L("reset", "", "", a="clk", v="ask")).replace("@@YES@@", _L("yes, reset clock", "", "warn", a="clk", v="reset")).replace("@@NO@@", _L("no", "", "", a="clk", v="no"))
-            .replace("@@HIDE@@", _L("HIDE PICTURE", "", "warn", a="pichide")).replace("@@STOP@@", _L("stop sound", "", "", a="ambstop")).replace("@@SND@@", _L("sound panel", "", "", a="sndpanel")).replace("@@REF@@", _L("refresh", "", "", a="none"))
+            .replace("@@HIDE@@", _L("HIDE PICTURE", "", "warn", a="pichide")).replace("@@STOP@@", _L("stop sound", "", "", a="ambstop")).replace("@@SND@@", _L("sound panel", "", "", a="sndpanel")).replace("@@SEE@@", _r("players see black? players to the party", "", "toparty")).replace("@@REF@@", _L("refresh", "", "", a="none"))
             .replace("@@OLD@@", _L("full ritual panel", "", "", a="old")))
 
 
@@ -475,7 +513,7 @@ html,body{margin:0;padding:0;background:#1d1512;color:#eadbc0;font-family:sans-s
 <div id="top"><div><span id="now">-</span> <span id="word"></span></div>
 <div id="clk0">@@START@@ <span class="hi">Click at the first read-aloud text.</span></div><div id="clk1">started late or early? @@M5@@ @@P5@@ min &nbsp; @@ASK@@</div><div id="clk2">Sure? @@YES@@ @@NO@@</div>
 @@CPS@@
-<div style="margin-top:3px;border-top:1px solid #5a3a2c;padding-top:2px"><span id="pst"></span> @@HIDE@@</div><div><span id="ast"></span> @@STOP@@ &nbsp; <span id="hst"></span></div><div>@@REF@@ @@OLD@@ @@SND@@</div></div>
+<div style="margin-top:3px;border-top:1px solid #5a3a2c;padding-top:2px"><span id="pst"></span> @@HIDE@@</div><div><span id="ast"></span> @@STOP@@ &nbsp; <span id="hst"></span></div><div>@@SEE@@</div><div>@@REF@@ @@OLD@@ @@SND@@ <span class="hi">No reaction? Click again.</span></div></div>
 <div id="list">
 @@ROWS@@
 </div>
@@ -514,7 +552,7 @@ function upd(s){
   el('pst').textContent=s.pic?'Players see: '+s.pic:'No picture shown';
   el('ast').textContent=(s.amb?'Sound: '+s.amb.replace('s7_amb_',''):'No sound')+(s.to=='all'?' (everyone)':' (only this computer)');
   el('hst').textContent='Heartbeat: '+(Number(s.hb)>=0?'phase '+s.hb:'off');
-  el('ten').textContent=s.t;el('stp').textContent=s.st+'/3';el('win').textContent=s.wn;
+  el('ten').textContent=s.t;el('stp').textContent=s.st+'/3';el('win').textContent=s.wn;el('mph').textContent=s.mf;el('fur').textContent=Number(s.fv)==1?'YES':'no';
   e=document.getElementsByClassName('t-SabI');for(i=0;i!=e.length;i++)e.item(i).className='b t-SabI'+(Number(s.sabI)==1?' on':'');
   tick();
 }
@@ -530,10 +568,10 @@ _ARGS = ['[h: ar = macro.args]', '[h, if(json.type(ar) == "ARRAY"): ar = json.ge
 def tstate_mts():
     """Returns the state of the evening as json (macro.return). GM only."""
     L = ['[h: assert(isGM(), "S7 Tonight: GM only.", 0)]'] + _state_lines()
-    for k in ("TonStart", "TonCur", "TonCP", "TonAsk", "TonPic", "sndNow", "sndTo", "SabI"):
+    for k in ("TonStart", "TonCur", "TonCP", "TonAsk", "TonPic", "sndNow", "sndTo", "SabI", "FurrowOn"):
         L.append(f'[h: x{k} = getLibProperty("{k}", L)]')
     L.append('[h, if(json.type(xTonCP) != "OBJECT"): xTonCP = "{}"]')
-    L.append('[h: macro.return = json.set("{}", "start", xTonStart, "cur", xTonCur, "cp", xTonCP, "ask", xTonAsk, "pic", xTonPic, "amb", xsndNow, "to", xsndTo, "hb", hb, "t", t, "st", st, "wn", wn, "sabI", xSabI)]')
+    L.append('[h: macro.return = json.set("{}", "start", xTonStart, "cur", xTonCur, "cp", xTonCP, "ask", xTonAsk, "pic", xTonPic, "amb", xsndNow, "to", xsndTo, "hb", hb, "t", t, "st", st, "wn", wn, "mf", mf, "fv", xFurrowOn, "sabI", xSabI)]')
     return "\n".join(L) + "\n"
 
 
@@ -548,7 +586,7 @@ def tonight_mts():
     one, two = (_url.quote(x, safe=" ") .replace(" ", "+") for x in tonight_html().split("__STATE__"))
     return "\n".join(['[h: assert(isGM(), "S7 Tonight: GM only.", 0)]', f'[h, macro("tstate@lib:{NS}"): ""]', '[h: st = replace(encode(macro.return), "\\\\+", "%20")]',
                       f'[h: p = decode("{one}") + st + decode("{two}")]',
-                      '[frame5("S7 Tonight", "width=460; height=900; temporary=0"): {[r: p]}]']) + "\n"
+                      '[frame5("S7 Tonight", "width=410; height=900; temporary=0"): {[r: p]}]']) + "\n"
 
 
 def tact_mts():
@@ -602,7 +640,7 @@ def ttok_mts():
         '[h, if(cmd == ""): broadcast("<b>S7 Tonight</b>: button " + lab + " not found on " + getName(id) + ".", "gm")]',
         '[h: pub = startsWith(cmd, "/me ")][h, if(pub): cmd = substring(cmd, 4)]',
         '[h: out = if(cmd == "", "", execMacro(cmd))]',
-        '[h, if(pub): broadcast("<i>" + getName(id) + " " + trim(out) + "</i>", "all")]']) + "\n"
+        '[h, if(pub): broadcast("<i>" + replace(getName(id), " [0-9]+", "") + " " + trim(out) + "</i>", "all")]']) + "\n"
 
 
 def tpic_mts():
@@ -669,8 +707,29 @@ def refresh_mts():
                       f'[h, if(f1), code: {{[h, macro("ritual@lib:{NS}"): ""]}};{{}}]', f'[h, if(f2), code: {{[h, macro("tpush@lib:{NS}"): ""]}};{{}}]']) + "\n"
 
 
+def pcin_mts():
+    """macro.return = how many PC tokens stand in the box map|x0|y0|x1|y1 (cells)."""
+    return "\n".join(['[h: b = macro.args][h: mp = listGet(b, 0, "|")][h: c = 0]',
+                      '[h, foreach(n, "' + ",".join(PCS) + '"), code: {[h: id = findToken(n, mp)][h: x = -9999][h: y = -9999][h, if(id != ""): x = getTokenX(0, id, mp)][h, if(id != ""): y = getTokenY(0, id, mp)]'
+                      '[h: c = c + if(x >= number(listGet(b, 1, "|")) && y >= number(listGet(b, 2, "|")) && x <= number(listGet(b, 3, "|")) && y <= number(listGet(b, 4, "|")), 1, 0)]}]',
+                      '[h: macro.return = c]']) + "\n"
+
+
+def bowl_mts():
+    """Fire-bowls in J. macro.args = E, S, W, N (light that bowl) or R (reset). The halo shows which bowls burn; gold when the path is complete."""
+    return "\n".join(['[h: assert(isGM(), "GM only.", 0)][h: d = macro.args][h: t = findToken("S7 Tension")][h: sp = getProperty("SunPath", t)]',
+                      '[h: done = if(sp == "ESWN" && d != "R", 1, 0)][h: seq = if(d == "R", "", if(done, sp, sp + d))][h: ok = startsWith("ESWN", seq)][h: new = if(ok, seq, "")]',
+                      '[h: nm = json.set("{}", "E", "east", "S", "south", "W", "west", "N", "north")]',
+                      '[h: setProperty("SunPath", new, t)]',
+                      '[h, foreach(k, "E,S,W,N"), code: {[h: id = findToken("Fire-bowl, " + json.get(nm, k) + " (J4)")][h: lit = if(indexOf(new, k) >= 0, 1, 0)]'
+                      '[h, if(id != ""): setHalo(if(new == "ESWN", "#FFD700", if(lit, "#FF6A00", "None")), id)]}]',
+                      '[h: g = if(d == "R", "reset.", if(done, "already complete, nothing changed.", if(!ok, "wrong order (" + seq + "): every bowl goes dark, start again.", if(seq == "ESWN", "<b>complete</b> (east, south, west, north).", seq + " so far, correct."))))]',
+                      '[h: broadcast("<b>Sun-Path</b>: " + g, "gm")]',
+                      '[h, if(d != "R" && !done): broadcast(if(ok, "<i>The " + json.get(nm, d) + " fire-bowl catches with a low roar.</i>", "<i>The " + json.get(nm, d) + " bowl flares, and every fire in the hall gutters out.</i>"))]']) + "\n"
+
+
 def extra_files():
     """Files that build_s7_finale.lore_mtlib() must add to the add-on, next to the ones it already writes."""
     pub = "library/mtscript/public/"
     return [(pub + "tonight.mts", tonight_mts()), (pub + "tstate.mts", tstate_mts()), (pub + "tpush.mts", tpush_mts()),
-            (pub + "tact.mts", tact_mts()), (pub + "ttok.mts", ttok_mts()), (pub + "tpic.mts", tpic_mts()), (pub + "tinit.mts", tinit_mts()), (pub + "pic.mts", PIC_MTS), (pub + "tsnd.mts", tsnd_mts()), (pub + "refresh.mts", refresh_mts())]
+            (pub + "tact.mts", tact_mts()), (pub + "ttok.mts", ttok_mts()), (pub + "tpic.mts", tpic_mts()), (pub + "tinit.mts", tinit_mts()), (pub + "pic.mts", PIC_MTS), (pub + "tsnd.mts", tsnd_mts()), (pub + "pcin.mts", pcin_mts()), (pub + "bowl.mts", bowl_mts()), (pub + "refresh.mts", refresh_mts())]
