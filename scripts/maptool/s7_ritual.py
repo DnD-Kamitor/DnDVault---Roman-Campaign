@@ -198,6 +198,10 @@ def ract_mts():
     L.append('[h: force = json.get(macro.args, "f")][h: inbox = 1]')
     L.append('[h, if(box != "" && force != 1), code: {[h, macro("pcin@lib:' + NS + '"): box][h: inbox = macro.return]};{}]')
     L.append('[h, if(inbox == 0): broadcast("<b>Portal</b>: nobody stands " + listGet(box, 5, "|") + ", so nothing was moved. If you are sure: " + macroLink("move the party anyway", "ract@lib:' + NS + '", "none", json.set(macro.args, "f", 1)) + ".", "gm")]')
+    # round 3: a room button pulls the whole party out of the Red Hall, so it asks first when a PC stands there
+    L.append('[h: inhall = 0][h, if(a == "goroom" && force != 1), code: {[h, macro("pcin@lib:' + NS + '"): ' + M + ' + "|40|8|69|37"][h: inhall = macro.return]};{}]')
+    L.append('[h, if(inhall > 0): broadcast("<b>Party move</b>: the party is in the Red Hall, so nothing was moved. If you are sure: " + macroLink("move the party anyway", "ract@lib:' + NS + '", "none", json.set(macro.args, "f", 1)) + ".", "gm")]')
+    L.append('[h, if(inhall > 0): inbox = 0]')
     # moved = "" at the end means: the action did not happen (no PC moved). Then the scene marker, the clock and an open picture stay as they were.
     L.append('[h: moved = "-"][h, if(inbox == 0): moved = ""][h, if(inbox == 0): a = "none"]')
     # players with a black screen (start of the evening, after a reconnect): show them the first PC token on the map where the party is
@@ -238,6 +242,8 @@ def ract_mts():
     # QA 11 dec: a second click on "apply now" used to subtract again; now it applies once until Tension reset.
     L.append('[h, if(a == "sabapply" && getLibProperty("SabApplied", L) == 1), code: {[h: a = "none"][h: broadcast("<b>Sabotage</b> was already applied. Use Tension reset first to apply again.", "gm")]};{}]')
     L.append('[h, if(a == "sabapply" && t == 0): broadcast("<b>Sabotage</b>: Tension is 0, there is nothing to take off. Set the start Tension first, then click again. Nothing was spent.", "gm")][h, if(t == 0 && a == "sabapply"): a = "none"]')
+    L.append('[h: red = 0][h, if(a == "sabapply"): red = if(getLibProperty("SabH", L) == 1, 1, 0) + if(getLibProperty("SabM", L) == 1, 1, 0) + if(getLibProperty("SabI", L) == 1, 1, 0)]')
+    L.append('[h, if(a == "sabapply" && red == 0): broadcast("<b>Sabotage</b>: none of H, I or M is ticked (S7 Ritual panel), so there is nothing to take off. Nothing was spent.", "gm")][h, if(a == "sabapply" && red == 0): a = "none"]')
     L.append('[h, if(a == "sabapply"), code: {[h: setLibProperty("SabApplied", 1, L)][h: x = getLibProperty("SabH", L)][h, if(x == ""): x = 0][h: y = getLibProperty("SabM", L)][h, if(y == ""): y = 0][h: z = getLibProperty("SabI", L)][h, if(z == ""): z = 0]'
              '[h: r = number(x) + number(y) + number(z)][h, if(r > 2): r = 2][h, if(r > t): r = t][h: t = t - r]'
              '[h: setProperty("Tension", t, tid, ' + M + ')][h: setLabel("Tension " + t + "/6", tid)][h: setLibProperty("HBTension", t, L)]'
@@ -276,7 +282,7 @@ def ract_mts():
              '[h, if(id != ""): moved = listAppend(moved, n)]}]'
              '[h: x0 = number(listGet(listGet(cells, 0, ";"), 0, ":"))][h: y0 = number(listGet(listGet(cells, 0, ";"), 1, ":"))]'
              '[h, if(moved != ""): setMapVisible(1, ' + M + ')][h, if(moved != ""): exposePCOnlyArea(' + M + ')]'
-             '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", x0, "y", y0)), 0, "all")]'
+             '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", x0, "y", y0, "z", 0.45)), 0, "all")]'
              '[h: broadcast("<b>Portal</b> skull hill to K: " + if(moved == "", "<b>no PC tokens found on ' + FORT + '; nothing moved, views unchanged.</b>", moved), "gm")][h: cm = ' + M + ']};{}]')
     # v2 portals: village, South Grove, Red Hall. PCs are taken from whichever of the two maps they are on.
     for code, target, cells, zoom, name in (("V", FORT, VILLAGE_IN, 0.4, "North Grove to the village"), ("S", FORT, SOUTH_GROVE_IN, 0.45, "the village to the South Grove"),
@@ -320,7 +326,7 @@ def ract_mts():
     L.append('[h, if(a == "look"), code: {[h: setMapVisible(1, ' + M + ')][h: rr = "' + rooms + '"][h: x0 = 0][h: y0 = 0]'
              '[h, foreach(e, rr, "", ";"), code: {[h, if(listGet(e, 0, ":") == v): x0 = number(listGet(e, 1, ":"))][h, if(listGet(e, 0, ":") == v): y0 = number(listGet(e, 2, ":"))]}]'
              '[h: rd = if(v == "F", 15, 4)][h, macro("pcin@lib:' + NS + '"): ' + M + ' + "|" + (x0 - rd) + "|" + (y0 - rd) + "|" + (x0 + rd) + "|" + (y0 + rd)][h: near = macro.return]'
-             '[h: args = json.set("{}", "map", ' + M + ', "x", x0, "y", y0)][h, if(v == "F"): args = json.set(args, "z", ' + str(HALL_VIEW[2]) + ', "x", ' + str(HALL_VIEW[0]) + ', "y", ' + str(HALL_VIEW[1]) + ')]'
+             '[h: args = json.set("{}", "map", ' + M + ', "x", x0, "y", y0, "z", 0.45)][h, if(v == "F"): args = json.set(args, "z", ' + str(HALL_VIEW[2]) + ', "x", ' + str(HALL_VIEW[0]) + ', "y", ' + str(HALL_VIEW[1]) + ')]'
              '[h: execLink(macroLinkText("look@lib:' + NS + '", "none", args), 0, "all")]'
              '[h: broadcast("<b>View</b>: everyone looks at room " + v + "." + if(near == 0, " <b>No PC is near it: players may see black. Use Move the party there.</b>", ""), "gm")]};{}]')
     # v3: a view alone shows black when no PC stands in that room, so these links bring the party along (only tokens that are on this map)
@@ -331,7 +337,7 @@ def ract_mts():
                  '[h, foreach(n, "' + pcs + '"), code: {[h: id = findToken(n, ' + M + ')][h: c = listGet(cells, i, ";")][h: i = i + 1]'
                  '[h, if(id != ""): moveToken(number(listGet(c, 0, ":")), number(listGet(c, 1, ":")), 0, id)][h, if(id != ""): moved = listAppend(moved, n)]}]'
                  '[h, if(moved != ""): setMapVisible(1, ' + M + ')][h, if(moved != ""): exposePCOnlyArea(' + M + ')]'
-                 '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", ' + str(x0) + ', "y", ' + str(y0) + ')), 0, "all")]'
+                 '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", ' + str(x0) + ', "y", ' + str(y0) + ', "z", 0.45)), 0, "all")]'
                  '[h: broadcast("<b>Party to ' + ("the threshold" if code == "T" else "room " + code) + '</b>: " + if(moved == "", "<b>no PC tokens on this map yet (use the portal first); nothing moved.</b>", moved), "gm")]};{}]')
     # optional night switch: torch + sight Normal for the PCs on the map; restore on off
     L.append('[h, if(a == "night"), code: {[h: setLibProperty("NightPrep", v, L)]'

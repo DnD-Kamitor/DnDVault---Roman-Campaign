@@ -214,20 +214,96 @@ setop("Threshold Seal (J-F)", HALL, gmNotes="Invisible wall across the opening J
       "Buttons on Janus: 'Open the threshold (removes seal)' moves this token aside (to 30,46), 'Close the threshold (seal back)' puts it back.")
 
 # ---- 11. test round 2 (13 Dec)
-import build_s7_finale as B  # noqa: E402  (marker_png: own artwork)
 for c in ("NW", "NE", "SW", "SE"):
     t = one("Chain Winch " + c, HALL)
     setop(t["name"], HALL, macrosub=[swap(t, "Lock chain", f'[h, macro("lock@lib:{NS}"): "{c}"]')])
 setop("Mars", HALL, macrosub=[swap(mars, "Mars phase 3: bloodline severed", f'[h, macro("mars3@lib:{NS}"): ""]')])
 for n in ("Will-o-Wisp", "Will-o-Wisp 1", "Will-o-Wisp 7", "Will-o-Wisp 8", "Will-o-Wisp 9", "Will-o-Wisp 10"):
     setop(n, FORT, **HIDE)                                      # [check with GM] left over from an earlier session, between the North Grove and the village
-K3 = OUT.resolve().with_name("marker_K3.png")
-K3.write_bytes(B.marker_png("K3", (40, 28, 20, 255), (214, 170, 80, 255)))   # [proposal, check with GM] the old markers K3F, K3O, K3T showed the first letter of each rune
-for n in ("Niche, cattle rune (K3)", "Niche, house rune (K3)", "Niche, arrow rune (K3)"):
-    setop(n, HALL, img=str(K3))
 help_ = one("Lib:Simple5eHelp", LIB)                            # the manual no longer opens by itself; its link is still in the chat
 OFF = '[h: "S7: no window at the start"]'
 setop("Lib:Simple5eHelp", LIB, macrosub=[msub(help_, "onCampaignLoad", "[macro(vGMMacroLink):\"\"]", OFF), msub(help_, "onCampaignLoad", "[macro(vPlayerFirstMacroLink):\"\"]", OFF + " ")])
+
+# ---- 12. test round 3 (13 Dec)
+from PIL import Image, ImageDraw  # noqa: E402
+
+
+def rune_marker(lines):
+    """Own artwork: a round marker with a rune drawn in straight strokes (the player text already describes these shapes)."""
+    im = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse((8, 8, 247, 247), fill=(40, 28, 20, 255), outline=(214, 170, 80, 255), width=16)
+    for ln in lines:
+        d.line(ln, fill=(214, 170, 80, 255), width=18, joint="curve")
+        for x, y in ln:
+            d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(214, 170, 80, 255))
+    return im.resize((128, 128), Image.LANCZOS)
+
+
+def note(name, mp, *pairs):
+    """Replace parts of a GM note. Section 7 must not have touched it, and every old text must be there exactly once."""
+    assert not any(o.get("name") == name and o.get("map") == mp and "gmNotes" in o for o in ops), name
+    t = one(name, mp)["gmNotes"]
+    for a, b in pairs:
+        assert t.count(a) == 1, (name, mp, t.count(a), a[:60])
+        t = t.replace(a, b)
+    setop(name, mp, gmNotes=t)
+
+
+def rules(name, mp, text):
+    """New rules in front of the first player part (tier 2 text and audio line stay as they are)."""
+    t = one(name, mp)["gmNotes"]
+    note(name, mp, (t.split("\n<!--tier2-->")[0] if "<!--tier2-->" in t else t, text))
+
+
+# 12a. The GM notes follow the evening book. The niches: three different markers, the old 50 x 50 size (a new image resets the size), names that match the player text.
+NICHE = ("Evening book, scene 3. The riddle: 'Both sides feed me, and I belong to neither.' Putting a rune (or a bone) in its niche is the answer; saying it aloud counts too.\n"
+         "- TIWAZ (war, arrow) = the RIGHT answer: they pass unnoticed. The bone curtain to J opens, no roll. The chieftains stay bound; no confession (unless Religion/Persuasion DC 14).\n"
+         "- OTHALAN (home, diamond on two legs) = wrong for the temple, but the chieftains are freed: no Life Drain, they confess (advantage on the Blood step in the Red Hall). Curtain opens, no roll.\n"
+         "- FEHU (cattle, silver) or another answer = wrong: each wraith uses Life Drain once. After FEHU they let the party through; curtain DC 12 Wis or +1 corruption.\n"
+         "No fight, no skeletons. Reading the runes: History DC 13, or Thusnelda. Hint: the box hums at TIWAZ and goes cold at OTHALAN. Rivia's amber OTHALAN sign may go in and come out again.")
+K3 = (("Niche, cattle rune (K3)", "Niche, one eye", "FEHU, cattle (K3)", [[(100, 60), (100, 200)], [(100, 108), (160, 64)], [(100, 152), (160, 108)]], {}),
+      ("Niche, house rune (K3)", "Niche, the nose", "OTHALAN, home (K3)", [[(84, 200), (166, 108), (128, 60), (90, 108), (172, 200)]], {"x": 575, "y": 1775}),   # 25 px aside: it lay over a corner of The teeth (K1)
+      ("Niche, arrow rune (K3)", "Niche, the other eye", "TIWAZ, war (K3)", [[(128, 60), (128, 200)], [(84, 104), (128, 60), (172, 104)]], {}))
+for old_, name_, gm_, strokes, pos in K3:
+    f = OUT.resolve().with_name("niche_" + gm_.split(",")[0].lower() + ".png")
+    rune_marker(strokes).save(f)
+    rules(old_, HALL, NICHE)
+    setop(old_, HALL, img=str(f), w=50, h=50, gmName=gm_, rename=name_, **pos)                # [proposal, check with GM] names without the rune and the room code
+rules("The bone curtain (O5)", HALL, "Evening book, scene 3. Soft lock between K and J (there is no door). Opens without a roll after TIWAZ or OTHALAN in the niche, or after the confession. "
+      "After FEHU, or if they push through without an answer: per player DC 12 Wis or +1 corruption. Remove the token (or move it to the GM layer) once it opens.")
+rules("The pillar (I1)", HALL, "Evening book, scene 4 (the pump). Nothing lives in it: no yochlol, no fight.\n"
+      "- Calm it: Investigation DC 14 or tinker's tools (Rivia's moment), or Nature / Medicine DC 14; Julia Jana's Twilight light gives advantage. Failed: DC 13 Con or poisoned until the next short rest (or +1 corruption if the player prefers).\n"
+      "- Burn it: 1 action with fire or radiant, no roll. Everyone within 10 ft: DC 13 Con or poisoned (the smoke).\n"
+      "Either way -1 Tension: button 'pump stilled: sabotage I'. The oil from G lies behind the Red Hall.")
+pil = [o for o in ops if o.get("name") == "The pillar (I1)" and "gmNotes" in o][-1]               # [proposal, check with GM] two player sentences that announced the dropped yochlol
+for a in (" Something curls inside it, waiting for the god to call.", " The thing inside never woke."):
+    assert pil["gmNotes"].count(a) == 1, a
+    pil["gmNotes"] = pil["gmNotes"].replace(a, "")
+note("The iron-bound chest (G1)", HALL, ("winches (DC 13), the yochlol (I), healing.", "winches (DC 13), healing."),
+     ("oil (2 jars: burn the pillar in I or the vein knot, or advantage on the winch with the stuck pawl)", "oil (2 jars: advantage on the winch with the cracked pawl)"),
+     ("| Who: Everyone", "| The chest belongs to the god: whoever takes something without greeting him, DC 12 Wis or +1 corruption (evening book, side rooms). | Who: Everyone"))
+THUS = ("Evening book, scene 1. THUSNELDA, the seer of the village, he/him. AC 12, HP 27, speed 30 ft. He believes his blood on the centre stone breaks the spear; in truth it feeds the war god.\n"
+        "Clock: 2 rounds, 3 if Hild talked in the village (scene 0b). One round = every player does or says one thing.\n"
+        "- See through it: Religion/History DC 14 (TIWAZ cut over old sun signs), Arcana DC 14, or read the Greek letters under the scratches (no roll).\n"
+        "- Convince: Persuasion DC 14 with proof (advantage), DC 18 with words only; box within 30 ft: disadvantage.\n"
+        "- Grab: Athletics DC 13 (contest), stops the clock.\n"
+        "Clock at 0: his blood reaches the stone. He dies, or lives at 0 HP if someone catches him; the ritual starts with +1 Tension and War Cry charged. No guardians, no golems.\n"
+        "Saved and convinced: he comes along. In the Red Hall he sings (advantage on one ritual roll per round) and can take the doorkeeper's post.")
+for n_, mp in (("Thusnelda 1", FORT), ("Thusnelda", FORT), ("Thusnelda", HALL)):
+    rules(n_, mp, THUS)
+note("Mars", HALL, ("Phase 1 chains loose: AC 22, 4 Pilum (T2), 2 legendary, LR 3/day.", "Phase 1 chains loose: AC 22, 3 Pilum tonight (4 only with tuning T2 on, for Brian), 2 legendary (1 if the vein-knot is cut), LR 3/day."),
+     ("Phase 1: 4 Pilum (3 without tuning T2), 2 legendary actions", "Phase 1: 3 Pilum (4 only with tuning T2), 2 legendary actions"))
+jt = one("Janus", HALL)["gmNotes"]
+note("Janus", HALL, (jt, "Evening book, scene 6: he is an ally, nailed into the doorway. Freeing him = 3 successes before 2 failures (a failure: 2d6 necrotic for the speaker and +1 Tension). "
+                         "The text below is OLD PREP; where it differs, the book wins.\n\n" + jt))
+
+# 12b. [proposal, check with GM] the hover name gave the monster type away; the GM still sees the old name behind it
+for i in (1, 2):
+    setop(f"Chieftain Wraith {i}", HALL, gmName=f"Chieftain Wraith {i}", rename=f"Suit of mail {i}")
+hb_ = [o for o in ops if o["op"] == "gmmacro" and o["label"] == "Onthul: hoofdmannen (K)"]
+assert len(hb_) == 1 and hb_[0]["command"].count("Chieftain Wraith") == 2
+hb_[0]["command"] = hb_[0]["command"].replace("Chieftain Wraith", "Suit of mail")
 
 OUT.write_text(json.dumps(ops, indent=1, ensure_ascii=False), encoding="utf-8")
 print(len(ops), "ops")
