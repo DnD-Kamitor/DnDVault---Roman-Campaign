@@ -62,7 +62,7 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 |---|----|---------|----|
 | 0:00-0:10 | [0 Ontwaken](#s0) | Fort Vindula · gaven-kaartjes op tafel | 4 gaven uitdelen (Iris' veer blijft liggen) |
 | *0:10-0:15* | [0b Het dorp](#s0b) *(voorstel, mag weg)* | paneel Portal `North Grove → village` · Village `spears block the lane` / `spears step aside` | Hild: *"He took no water."* |
-| 0:10-0:40 | [1 Zuidelijke Gaard](#s1) | paneel Portal `village → South Grove` · Thusnelda `Ritual clock: start (2 rounds, village hostile)`, dan `Ritual clock: next round` · paneel Portal `South Grove → skull hill` | Thusnelda doorzien of zijn bloed bereikt de steen |
+| 0:15-0:40 | [1 Zuidelijke Gaard](#s1) | paneel Portal `village → South Grove` · Thusnelda `Ritual clock: start (2 rounds, village hostile)`, dan `Ritual clock: next round` · paneel Portal `South Grove → skull hill` | Thusnelda doorzien of zijn bloed bereikt de steen |
 | 0:40-0:55 | [2 Pelgrimspad](#s2) | Fort Vindula, de heuvel · paneel Portal `skull hill → K` | de rite leren of breken |
 | 0:55-1:20 | [3 K, poortwachters](#s3) | BloodOmenss · paneel Show players room `K` · Heartbeat `0 slow` | raadsel: TIWAZ, OTHALAN of FEHU |
 | 1:20-1:30 | [4 I, de pomp](#s4) | Show players room `I` | de groei kalmeren of de pilaar verbranden |
@@ -257,6 +257,7 @@ de ●-momenten in F, de epiloog.
   - **Ursula:** geen duel; Vercingetorix knielt voor wie het zon-geraakte wapen laat zien (A2, stap 5). Haar bijl blijft
     in de box; de vloek (DC 14) vervalt. Geen U-1/U-2.
   - **Twee of meer weg:** ook `Tuning T2 off`. Mars blijft verder gelijk.
+- **Als Brian meedoet, MapTool:** noem zijn token precies `Brian`; dan nemen alle portals hem mee.
 - **Als Brian meedoet** (misschien, Chris 12 dec; speelde sinds sessie 2 niet): half-ork **Berserker**, Foederatus,
   Folk Hero; spreekt gebroken Latijn (woorden van hooguit 2 lettergrepen), begrijpt alles. Zijn blad staat op level 4:
   **speel hem op level 7** (snel: HP 45 + 3×(1d12 gem. 7 + 3) = **75**, Extra Attack, Feral Instinct (voordeel op initiatief),
@@ -441,7 +442,7 @@ without looking up: he took no water."* Dan Portal `village → South Grove`.
 
 ---
 
-### Scène 1. De Zuidelijke Gaard, zeven stenen (0:10-0:40) {#s1}
+### Scène 1. De Zuidelijke Gaard, zeven stenen (0:15-0:40; zonder 0b vanaf 0:10) {#s1}
 
 **Type:** rollenspel/sociaal met een klok. **Beloning:** Thusnelda leeft en gaat mee (in F: voordeel op één ritueelworp
 per ronde, en hij kan de post van de deurwachter nemen). **Straf (klok af):** zijn bloed bereikt de middensteen: hij
@@ -1056,8 +1057,11 @@ rode ring die dat bereik aangeeft.
 - **Midden:** de god (na `Onthul: Mars`, zijn twee wolven komen mee). Vier winches eromheen; `Lock chain` laat nu echt de
   ketting naar de god zien, `Unlock chain` haalt hem weg.
 - **Oost:** aambeeld (F1), dood graan (F2), smidse (F4). **West:** halve muren (F5), ancilia (F6), wolvin (F7), suovetaurilia
-  (F8), **ploegschaar (F9)**. **Noord, bij de deuren:** termini (F10), hier tillen ze de ploeg. **Zuid:** de post (F3), specht (F11).
+  (F8), **ploegschaar (F9, verborgen:
+  pas bij DC 13 gevonden of na alkoof 7 klik je `Onthul: ploegschaar (F9)`)**. **Noord, bij de deuren:** termini (F10), hier tillen ze de ploeg. **Zuid:** de post (F3), specht (F11).
 - **Gouden rand = echt en aanraakbaar, lichtblauwe rand = spectraal.** Niet uitleggen; wie het ziet, ziet het.
+- **Thusnelda en Janus naar de hal:** paneel Red Hall `bring Thusnelda` / `Janus (freed)`: ze staan dan binnen de deuren.
+  Neemt een van hen de post: sleep het token op de zetel (F3, zuid).
 - **Ploeg-pad:** paneel Red Hall `show furrow`. **Opnieuw beginnen of testen:** `reset winches + wolves`.
 
 **Box nog dicht als het ritueel begint:** openen is één actie binnen 5 ft van het aambeeld, geen worp; de speer gaat op
@@ -1401,6 +1405,7 @@ Zonder antwoord geldt de standaard. De volledige, ontdubbelde lijst (alle rappor
 | 10 | **Vertelling:** "de oorlogsgod", alleen Romeinen zeggen "Mars"? | Ja. |
 | 11 | **Graad:** ploeg 0-3 Schoon / 4+ Duur, aambeeld 0-3 Duur / 4+ Bijna? | Ja. |
 | 12 | **Met 4 spelers** Mars op `Tuning T2 off`? | Ja; met Brian erbij weer aan. |
+| 14 | **Het dorp (0b):** is Wulf in sessie 6 aan Hild teruggegeven en begraven? | Nog onbekend; vraag het de spelers. Tot dan Hilds tweede zin weglaten. |
 | 13 | **Nieuwe regels** (hoofdmannen, Caesar, oorlogsgod, hints): zo laten of herschrijven? | Zo laten; vervangen mag aan tafel. |
 
 De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het boslicht) staan in

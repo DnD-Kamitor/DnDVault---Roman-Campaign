@@ -1,7 +1,7 @@
 # S7 ronde 24-30: `s7_finale_v2.cmpgn` (13 dec 2026)
 
 Vraag van Chris: ritueelruimte te klein, dorp niet af, meer MapTool-functies gebruiken, en een kopie bewaren.
-De oude save is niet aangeraakt (md5 `49061296`); v2 is een apart bestand (md5 `314890d8`).
+De oude save is niet aangeraakt (md5 `49061296`); v2 is een apart bestand (md5 `2da9bda5`).
 
 | Ronde | Wat | Bewijs |
 |---|---|---|
@@ -25,3 +25,10 @@ in de QA-sandbox (`qa/run.sh`) `ops ops.json` en `save`. Bewerken gebeurt zo in 
 
 **Beeld:** pictogrammen van game-icons.net (Lorc, Delapouite, Willdabeast, CC BY 3.0), bewerkt. Hal: bewerking van een
 Dice Grimorium-kaart (Patreon): niet in git.
+
+## Ronde 31-33 (na een tweede paar ogen)
+
+- **31 Ploegschaar verklapte het verborgen pad** (gouden rand + "it casts a shadow"). Nu op de GM-laag; knop `Onthul: ploegschaar (F9)`.
+- **32 Thusnelda en bevrijde Janus** naar de hal met één klik; portals nemen een token `Brian` mee als het bestaat.
+- **33 Bewijs erbij:** lore-popups geopend op de spelerclient (V1 en F8: juiste tekst; laag 2 pas na vrijgave). Add-on vergeleken met
+  de oude save: alleen `look`, `ract` en `ritual` gewijzigd.

@@ -77,7 +77,7 @@ lore("The half walls (F5)", HALL, "halfwall", hx(6), hy(12.6),
      "Every wall here was started by someone who believed it would be the last one they needed.")
 lore("The twelve shields (F6)", HALL, "ancilia", hx(4), hy(12.6),
      "Twelve shields hang here in a row, each shaped like a figure of eight, all of them identical. Your fingers go through the first. And the second.",
-     G + "The ancilia: one fell from the sky, eleven copies were made so that a thief could not find the real one. Hint: hide the real thing among the false. In this hall only the anvil, the ploughshare and the spear are solid. History or Religion DC 13; a Roman priest knows it without a roll. | Who: everyone",
+     G + "The ancilia: one fell from the sky, eleven copies were made so that a thief could not find the real one. Hint: hide the real thing among the false. In this hall only the anvil, the seat, the ploughshare and the spear are solid. History or Religion DC 13; a Roman priest knows it without a roll. | Who: everyone",
      "One shield fell from heaven, the priests say, and a king had eleven more made to hide it. It is an old trick: if you own one true thing, bury it in a pile of beautiful lies. So what in this hall can you actually touch?")
 lore("The she-wolf (F7)", HALL, "shewolf", hx(3), hy(14.5),
      "A bronze she-wolf, life-sized, head low, watching the door. Two hollows are worn in the floor beneath her, the size of two small children.",
@@ -89,8 +89,12 @@ lore("The suovetaurilia relief (F8)", HALL, "suove", hx(3), hy(16.6),
      "They are not walking to an altar. They are walking around a field. All the way around, and back to the gate. What is inside the ring is clean afterwards; what is outside stays outside.")
 lore("The rusty ploughshare (F9)", HALL, "ploughshare", hx(5.2), hy(16.6),
      "Between a legion's eagle and a heap of gold rings lies a lump of old bronze, green and dull, wedge-shaped, as long as a forearm. It casts a shadow. Nothing else in the pile does.",
-     "SOLID AND REAL. Romulus' ploughshare, carried off by Brennus in 390 BC; to the god it is only loot. Found with Investigation or Perception DC 13, or automatically after gallery alcove 7. Needed for the plough path (strip the spear, set the point in the share, plough the ring). | Who: whoever searches the loot",
+     "HIDDEN (GM layer) until found: then click GM button \"Onthul: ploegschaar (F9)\". SOLID AND REAL. Romulus' ploughshare, carried off by Brennus in 390 BC; to the god it is only loot. Found with Investigation or Perception DC 13, or automatically after gallery alcove 7. Needed for the plough path (strip the spear, set the point in the share, plough the ring). | Who: whoever searches the loot",
      "The edge is worn smooth by earth, not by battle. Somebody once drew a line in the ground with this, and lifted it where the gates should be, and said: inside is ours.")
+# the plough path is hidden: the share stays on the GM layer until a player finds it
+add("set", map=HALL, name="The rusty ploughshare (F9)", layer="GM", visible=False)
+add("gmmacro", label="Onthul: ploegschaar (F9)", group="Onthul", command='[h: m = "BloodOmenss"][h: cur = getCurrentMapName()][h: setCurrentMap(m)][h: id = findToken("The rusty ploughshare (F9)", m)]'
+    '[h, if(id != ""): setLayer("OBJECT", id)][h, if(id != ""): setVisible(1, id)][h: setCurrentMap(cur)][h: broadcast("<b>Onthuld</b>: " + if(id == "", "niets gevonden", "The rusty ploughshare (F9)"), "gm")]')
 lore("The boundary stones (F10)", HALL, "termini", hx(17), hy(7.2),
      "Four squat stones stand just inside the doors, each with a groove worn around its neck where garlands used to hang. Everything else in the hall leans a little toward the red light. These stand straight.",
      G + "Termini. Terminus moved for nobody, not even for Jupiter. Hint: a boundary, once drawn, holds. History or Religion DC 13. | Who: everyone",

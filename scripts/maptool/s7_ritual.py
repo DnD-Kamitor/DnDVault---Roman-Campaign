@@ -11,7 +11,7 @@ NS = "net.shadowofmars.lore"
 LIB = "Lib:ShadowOfMars"
 MAP = "BloodOmenss"
 FORT = "Fort Vindula"
-PCS = ["Julia Jana", "Tanit bint Abdmelqart", "Rivia Calida Mendera", "Ursula Günther"]
+PCS = ["Julia Jana", "Tanit bint Abdmelqart", "Rivia Calida Mendera", "Ursula Günther", "Brian"]   # Brian: only if he plays; a missing token is skipped
 # landing cells (MapTool grid cells), one per PC
 SKULL_HILL = [(240, 103), (241, 103), (242, 103), (240, 104), (241, 104)]   # foot of the bone bridge path
 ROOM_K = [(8, 17), (8, 18), (8, 19), (8, 20), (7, 20)]                      # K, east of the wraiths (7,17)+(7,19) and the objects
@@ -155,7 +155,7 @@ def ritual_mts():
              + ' + "<br><b>" + ' + link("Janus doors &rarr; the RED HALL", "vportal", "H") + ' + "</b><br>"]')
     L.append('[h: p = p + "<b>Village</b>: " + ' + link("spears block the lane", "spears", 1) + ' + " " + ' + link("spears step aside", "spears", 0) + ' + "<br>"]')
     L.append('[h: p = p + "<b>Red Hall</b>: " + ' + link("show furrow", "furrow", 1) + ' + " " + ' + link("hide furrow", "furrow", 0)
-             + ' + " | " + ' + link("reset winches + wolves", "winchreset", "") + ' + "<br>"]')
+             + ' + " | bring " + ' + link("Thusnelda", "bring", "Thusnelda") + ' + " " + ' + link("Janus (freed)", "bring", "Janus") + ' + " | " + ' + link("reset winches + wolves", "winchreset", "") + ' + "<br>"]')
     rl = " + \" \" + ".join(link(r, "look", r) for r in ROOMS)
     L.append('[h: p = p + "<b>Show players room</b>: " + ' + rl + ' + "<br><i>Fog: reveal rooms by hand (Fog tools). Templates: Draw tools (Line for Lightning Bolt).</i><hr>"]')
     # optional night switch (OFF by default)
@@ -265,6 +265,9 @@ def ract_mts():
              '[h: broadcast("<b>Village</b>: the spears " + if(v == "1", "block the lane.", "step aside."), "gm")]};{}]')
     L.append('[h, if(a == "furrow"), code: {[h: id = findToken("The furrow")][h, if(id != ""): setVisible(number(v), id)]'
              '[h: broadcast("<b>The furrow</b> " + if(v == "1", "is visible: a ring of clean earth round the god, open at the doors.", "is hidden."), "gm")]};{}]')
+    L.append('[h, if(a == "bring"), code: {[h: id = findToken(v, ' + M + ')][h, if(id != ""): setLayer("TOKEN", id)][h, if(id != ""): setVisible(1, id)]'
+             '[h, if(id != ""): moveToken(if(v == "Janus", 52, 57), 13, 0, id)]'
+             '[h: broadcast("<b>" + v + "</b>" + if(id == "", " not found.", " stands inside the doors of the Red Hall."), "gm")]};{}]')
     L.append('[h, if(a == "winchreset"), code: {[h, foreach(n, "Chain Winch NW,Chain Winch NE,Chain Winch SW,Chain Winch SE"), code: {[h: id = findToken(n)][h, if(id != ""): setState("Restrained", 0, id)][h, if(id != ""): setHalo("None", id)]}]'
              '[h, foreach(n, "' + ",".join(CHAINS) + '"), code: {[h: id = findToken(n)][h, if(id != ""): setVisible(0, id)]}]'
              '[h, foreach(n, "Shadow wolf 1,Shadow wolf 2"), code: {[h: id = findToken(n)][h, if(id != ""): setTokenOpacity(0.9, id)]}]'

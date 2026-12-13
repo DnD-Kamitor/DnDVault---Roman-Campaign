@@ -11,7 +11,7 @@ import net.rptools.maptool.model.player.*;
 
 /** QA harness: polls <out>/cmd.txt; each new line is a command. Results -> stdout "QA ..." and <out>/ack (line count). */
 public class QA {
-  static String out; static int port = 51320;
+  static String out; static int port = Integer.getInteger("qa.port", 51320);
   static void ui(Runnable r) { try { EventQueue.invokeAndWait(r); } catch (Throwable t) { log("UIERR " + t); } }
   static void log(String s) { System.out.println("QA " + s); System.out.flush(); }
   static ZoneRenderer zr(String name) { for (ZoneRenderer r : MapTool.getFrame().getZoneRenderers()) if (r.getZone().getName().equals(name)) return r; return null; }
