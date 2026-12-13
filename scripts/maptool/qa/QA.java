@@ -115,6 +115,8 @@ public class QA {
       case "frame": ui(() -> { try { MapTool.getFrame().getDockingManager().showFrame(a); log("frame " + a); } catch (Throwable t) { log("ERR " + t); } }); break;
       case "hideframe": ui(() -> { try { MapTool.getFrame().getDockingManager().hideFrame(a); log("hid " + a); } catch (Throwable t) { log("ERR " + t); } }); break;
       case "frames": ui(() -> { try { Object dm = MapTool.getFrame().getDockingManager(); log("frames " + dm.getClass().getMethod("getAllFrameNames").invoke(dm)); } catch (Throwable t) { log("ERR " + t); } }); break;
+      case "ops": ui(() -> { try { log(Ops.run(a)); } catch (Throwable t) { log("OPSERR " + t); t.printStackTrace(System.out); } }); break;
+      case "mts": ui(() -> { try { MapTool.getFrame().getCommandPanel().commitCommand(Files.readString(Paths.get(a))); log("mts ok"); } catch (Throwable t) { log("ERR " + t); } }); break;
       case "save": ui(() -> { try { net.rptools.maptool.util.PersistenceUtil.saveCampaign(MapTool.getCampaign(), new java.io.File(a)); log("saved " + a); } catch (Throwable t) { log("ERR " + t); } }); break;
       case "runmacros": new Thread(() -> { try { String[] q = a.split("\\|", 3); final java.util.List<MacroButtonProperties> ms = new ArrayList<>(); final Token[] tk = new Token[1];
           ui(() -> { ZoneRenderer r = zr(q[0]); if (r != MapTool.getFrame().getCurrentZoneRenderer()) MapTool.getFrame().setCurrentZoneRenderer(r); if (q[1].equals("@campaign")) ms.addAll(MapTool.getCampaign().getMacroButtonPropertiesArray()); else if (q[1].equals("@gm")) ms.addAll(MapTool.getCampaign().getGmMacroButtonPropertiesArray()); else { tk[0] = r.getZone().getTokenByName(q[1]); if (tk[0] != null) ms.addAll(tk[0].getMacroList(true)); } });

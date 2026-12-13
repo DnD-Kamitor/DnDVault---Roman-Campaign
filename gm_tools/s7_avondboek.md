@@ -61,7 +61,8 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 | Tijd | Scène | MapTool (kaart · knoppen) | Moet erin |
 |---|----|---------|----|
 | 0:00-0:10 | [0 Ontwaken](#s0) | Fort Vindula · gaven-kaartjes op tafel | 4 gaven uitdelen (Iris' veer blijft liggen) |
-| 0:10-0:40 | [1 Zuidelijke Gaard](#s1) | Fort Vindula · Thusnelda `Ritual clock: start (2 rounds, village hostile)`, dan `Ritual clock: next round` · paneel Portal `South Grove → skull hill` | Thusnelda doorzien of zijn bloed bereikt de steen |
+| *0:10-0:15* | [0b Het dorp](#s0b) *(voorstel, mag weg)* | paneel Portal `North Grove → village` · Village `spears block the lane` / `spears step aside` | Hild: *"He took no water."* |
+| 0:10-0:40 | [1 Zuidelijke Gaard](#s1) | paneel Portal `village → South Grove` · Thusnelda `Ritual clock: start (2 rounds, village hostile)`, dan `Ritual clock: next round` · paneel Portal `South Grove → skull hill` | Thusnelda doorzien of zijn bloed bereikt de steen |
 | 0:40-0:55 | [2 Pelgrimspad](#s2) | Fort Vindula, de heuvel · paneel Portal `skull hill → K` | de rite leren of breken |
 | 0:55-1:20 | [3 K, poortwachters](#s3) | BloodOmenss · paneel Show players room `K` · Heartbeat `0 slow` | raadsel: TIWAZ, OTHALAN of FEHU |
 | 1:20-1:30 | [4 I, de pomp](#s4) | Show players room `I` | de groei kalmeren of de pilaar verbranden |
@@ -69,7 +70,7 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 | 1:40-1:50 | [Galerij](#galerij) | gang K → J, verteld | alkoven, geen gevecht |
 | **1:50-2:25** | [5 J, Vercingetorix](#s5) | Show players room `J` · Heartbeat `1 fast` · Vercingetorix `Champion's Duel`, `Dread Spatha (×3 Multiattack)` · vuurschalen `Light the bowl` · na zijn dood Heartbeat `2 double` | duel, Zonnepad, bijl reinigen, laatste minuut |
 | 2:25-2:30 | [Caesars alkoof](#caesar) | gang J → drempel, verteld | Caesar |
-| 2:30-2:45 | [6 Janus, F, de oorlogsgod](#s6) | Heartbeat `3 silence` · Janus `Voice: Threshold of Janus` (oude tekst, zie scène 6) · Show players room `F`, Heartbeat `2 double` | Janus bevrijden (3 vóór 2), het koopje |
+| 2:30-2:45 | [6 Janus, F, de oorlogsgod](#s6) | Heartbeat `3 silence` · Janus `Voice: Threshold of Janus` (oude tekst, zie scène 6) · paneel Portal **`Janus doors → the RED HALL`**, Heartbeat `2 double` | Janus bevrijden (3 vóór 2), het koopje |
 | **2:45-3:25** | [7 Ritueel](#s7) | Mars `Mars phase 1: chains loose` · paneel Tension, Sabotage `apply now`, Ritual step `next` · winches `Lock chain` | kettingen, bloed, aambeeld of ploeg |
 | **3:25-3:50** | [8 Speer breekt, epiloog](#s8) | Heartbeat `off` | graad, prijs, een jaar later |
 
@@ -205,7 +206,7 @@ Janus · 3:35 epiloog begonnen.
 0. Lore-extra's (de clips) en de ○-momenten aan de wanden van J (Ursula's ever-standaard).
    Zijkamers die de spelers toch willen zien: één zin en één object per kamer, geen clip.
 1. De galerij naar 3 alkoven (Vercingetorix, de legaat, Romulus' voor). Caesar blijft.
-2. Zuidelijke Gaard naar 10 minuten (de 10-min-versie, zie scène 1).
+2. Het dorp (0b) naar één zin. Zuidelijke Gaard naar 10 minuten (de 10-min-versie, zie scène 1).
 3. Pelgrimspad naar 5 minuten (één worp per speler).
 4. Vercingetorix knielt zonder duel (zon-geraakt wapen laten zien, belofte, klaar). Hij knielt **voor Ursula**; zij
    geeft de zon-slag. Zo houdt ze haar moment.
@@ -395,6 +396,48 @@ gedaan is, draagt niemand hem nog).
 (op wacht bij de schedelmond, of ze verkent boven). Stuur vóór de sessie de drie bijl-hints (privéberichten).
 
 **Schrappen bij uitloop:** niets; deze scène is al kort.
+
+---
+
+### Scène 0b. Het dorp kijkt toe (0:10-0:15, voorstel) {#s0b}
+
+**Voorstel van 13 dec, check met GM.** De vijf minuten gaan af van de Gaard (die wordt 25 min); de checkpoints schuiven niet.
+
+**Type:** rollenspel/sociaal, één keuze, geen gevecht. **Beloning:** Hild praat, en ze zijn op tijd: Thusnelda's klok
+start op **3 rondes** (knop `Ritual clock: start (3 rounds)`). **Straf:** stenen van achter de huizen, **1d4 bludgeoning**
+voor ieder, en de klok start gewoon op 2. Nooit extra gevecht.
+
+**Lees voor (aankomst):**
+
+> *The path runs through the village. Two fires burn where ten should be. Bowls of milk stand on the inside of every
+> doorstep, and they are not for you. One by one the doors close, until the only sound is a hand mill, turning, and then
+> that stops too. Six spears stand across the lane. The one-handed man in front of them looks at the box.*
+>
+> *"You were told to leave that outside," says Eburwin. "Walk through, or put it down. But do not stand still in my
+> street."*
+
+**MapTool:** paneel Portal `North Grove → village`, dan Village `spears block the lane`. Daarna `spears step aside` en Portal
+`village → South Grove`.
+
+**De keuze (de eerste goede daad of zin is genoeg; geen reeks worpen):**
+
+| Wat ze doen | Worp |
+|---|---|
+| Zeggen dat de jongen bij zijn botten ligt, of zijn lied zingen | geen: Hild staat op |
+| Haar molen draaien, iets van zichzelf op een drempel leggen, wapens laag en zwijgend doorlopen | geen |
+| Zweren aan de deurpost dat de box vandaag weggaat en niet terugkomt | Persuasion DC 13 |
+| Dreigen, duwen, met de box zwaaien | geen: stenen (straf) |
+
+**Hild (als het lukt):** *"He went before light. He took the knife and no water. A man who means to come back takes
+water."* Is de jongen begraven, dan ook: *"Every night since that spring. And last night I heard nothing."* (Niet zeker of
+dat aan tafel is gebeurd: zie D.) Eburwin tikt één keer met zijn speer; de rij gaat open.
+
+**Wat er ligt (klikbaar, hooguit één of twee):** de stille molen (V1), de deurpost met kerven (V2), Thusnelda's wetsteen
+(V3: bloeddruppels naar het zuiden), Gerlinds lootjes (V4: Tiwaz was eerst rechter), het speerrek met de ploeg zonder ijzer
+(V5), de kommen melk (V6: wie hier iets op een drempel legt, krijgt voordeel op de eerste worp bij Janus; voorstel).
+
+**Schrappen bij uitloop:** alles behalve één zin: *"You walk through the village. Nobody stops you. A woman at a quern says,
+without looking up: he took no water."* Dan Portal `village → South Grove`.
 
 ---
 
@@ -978,7 +1021,8 @@ haar volgende Wis-save). Fragment **J-1**. Tanit ○: de biecht (zij kent de ges
 **Lore-extra:** T1 de kerfstokken (chieftains_01; elke kerf trekt de kettingen van Janus een tand strakker) · T2 de kloof
 (cleft_01, open; heet: wie in dierengedaante gaat, 2d6 vuur).
 
-**F, aankomst (lees voor):** hartslag `2 double`, paneel **Show players room**: `F`.
+**F, aankomst (lees voor):** hartslag `2 double`, paneel Portal: **`Janus doors → the RED HALL`** (zet de PC's binnen de deuren
+en opent de fog; nieuw in v2, zie MapTool hieronder).
 
 > *The god's room is a hoard. Every wall is stacked with what he has taken, layer on layer like the cut side of a
 > quarry: flint and bone at the bottom, then bronze shields, then the eagles of lost legions, then gold that still smells
@@ -1004,8 +1048,17 @@ haar volgende Wis-save). Fragment **J-1**. Tanit ○: de biecht (zij kent de ges
 | **de roestige ploegschaar** tussen de buit | Romulus' bronzen ploegschaar, door Brennus in 390 v.C. meegenomen; voor de god alleen buit | ploeg-pad (Investigation/Perception DC 13, of automatisch na galerij-alkoof 7) |
 | de levende vloer | een jaar bloed uit de pomp; eronder gewone aarde | waar de voor loopt, verdort het bloed |
 
-**MapTool:** het altaar-token in het midden is nu **open grond waar de geketende god staat**; vertel het aambeeld aan de
-kant (bij de zetel of tegen de westmuur, kies zelf). De winch-tokens en `Lock chain` werken zoals gebouwd.
+**MapTool (v2, 13 dec): de Rode Hal.** Het ritueel speelt in een eigen grote zaal naast de kerker, op dezelfde kaart
+(BloodOmenss). Vloer: een kruis van 25 vakjes van arm tot arm (125 ft), het midden 16 × 16 (80 ft). De oude kamer F (7 × 7) is
+alleen nog het voorportaal. War Cry (30 ft) dekt dus **niet** meer alles: in de vier armen staan ze erbuiten. Alleen jij ziet de
+rode ring die dat bereik aangeeft.
+
+- **Midden:** de god (na `Onthul: Mars`, zijn twee wolven komen mee). Vier winches eromheen; `Lock chain` laat nu echt de
+  ketting naar de god zien, `Unlock chain` haalt hem weg.
+- **Oost:** aambeeld (F1), dood graan (F2), smidse (F4). **West:** halve muren (F5), ancilia (F6), wolvin (F7), suovetaurilia
+  (F8), **ploegschaar (F9)**. **Noord, bij de deuren:** termini (F10), hier tillen ze de ploeg. **Zuid:** de post (F3), specht (F11).
+- **Gouden rand = echt en aanraakbaar, lichtblauwe rand = spectraal.** Niet uitleggen; wie het ziet, ziet het.
+- **Ploeg-pad:** paneel Red Hall `show furrow`. **Opnieuw beginnen of testen:** `reset winches + wolves`.
 
 **Box nog dicht als het ritueel begint:** openen is één actie binnen 5 ft van het aambeeld, geen worp; de speer gaat op
 het aambeeld. Ursula's DC 14 valt dan (niet als de bijl al gereinigd is). De volgende aanval van de oorlogsgod gaat naar
@@ -1048,7 +1101,7 @@ voorkomen.
 
 ---
 
-### Scène 7. Het Ontbindingsritueel (2:45-3:25, speer gebroken om 3:25) {#s7}
+### Scène 7. Het Ontbindingsritueel in de Rode Hal (2:45-3:25, speer gebroken om 3:25) {#s7}
 
 **Type:** gevecht plus vaardigheidsuitdaging onder vuur (het ritueel). **Beloning:** de speer breekt; de graad hangt af
 van de Spanning en van het pad (aambeeld of ploeg). **Straf:** elke mislukte ritueelworp **+1 Spanning**, en de
@@ -1357,6 +1410,12 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 
 ## E. Vóór zondag in MapTool (kort) {#e}
 
+- **Twee saves (13 dec): kies er één.** `s7_finale_v2.cmpgn` = nieuw: Rode Hal, levend dorp, extra paneelknoppen.
+  `s7_finale.cmpgn` = de vorige versie, **onaangeraakt** (kopie: `s7_finale_SAFE_r23_20261213.cmpgn`, alleen-lezen). Bevalt v2
+  niet, open dan gewoon de oude; daar speel je het ritueel in de kleine kamer F en vertel je het dorp.
+  Getest in MapTool met een GM én een aparte spelerclient: alle drie de nieuwe portals, speren aan/uit, vier kettingen → fase 2,
+  rode gloed, voor, lore-kliks, reset. **Niet getest:** met vier spelers tegelijk, en met de hand tegen de muren van de hal lopen.
+
 - **Plaatjes en Mars-uiterlijk (md5 `c80e16bb`):** geen monster meer met alleen letters: boogschutters,
   speerdragers, hobgoblins, goblin en ogers (kaarten *attack* en *Fort Vindula*) hebben echte plaatjes; Janus in S7 toont het
   Janus-beeld. Mars heeft groep **Looks** met drie knoppen: *the armoured god* (start), *the armoured giant* en *the burning
@@ -1388,7 +1447,7 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 - **Ronde 15 (de fix voor de fout bij tegelijk verbinden) zit NIET in deze save** (niet getest). Blijf spelers **één voor
   één** laten verbinden.
 
-- Laad `s7_finale.cmpgn`. Loop K → J → F door met de knoppen van het paneel.
+- Laad `s7_finale_v2.cmpgn` (of de oude). Loop K → J → F door met de knoppen van het paneel.
 - Kijk als speler of de hover op Notes werkt.
 - Controleer het plaatje van het Mars-token vóór de onthulling (het is nu een vrouw met een witte hoofddoek).
 - De PC's staan niet op BloodOmenss: knip en plak ze, of gebruik het portal in het paneel.
