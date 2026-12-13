@@ -43,7 +43,12 @@ public class Ops {
     if (o.has("z")) t.setZOrder(i(o, "z", 0));
     if (o.has("props")) for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("props").entrySet()) t.setProperty(e.getKey(), e.getValue().getAsString());
     if (o.has("states")) for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("states").entrySet()) t.setState(e.getKey(), e.getValue().getAsBoolean());
+    if (o.has("resetprops")) for (JsonElement e : o.getAsJsonArray("resetprops")) t.resetProperty(e.getAsString());   // back to the campaign default (computed) value
+    // token VBL/MBL: one rectangle [x, y, w, h] in the token's own coordinates (0,0 = top left of the token), not map coordinates
+    if (o.has("tokenwall")) { JsonArray q = o.getAsJsonArray("tokenwall"); Area a = new Area(new Rectangle(q.get(0).getAsInt(), q.get(1).getAsInt(), q.get(2).getAsInt(), q.get(3).getAsInt()));
+      for (Zone.TopologyType tt : Zone.TopologyType.values()) t.setMaskTopology(tt, null); for (String tt : s(o, "walltypes", "WALL_VBL,MBL").split(",")) t.setMaskTopology(Zone.TopologyType.valueOf(tt), new Area(a)); }
     if (b(o, "nomacros", false)) t.deleteAllMacros(true);
+    if (o.has("macrodelete")) for (MacroButtonProperties q : new ArrayList<>(t.getMacroList(true))) if (q.getLabel() != null && q.getLabel().matches(s(o, "macrodelete", "$^"))) t.deleteMacro(q.getIndex());
     if (o.has("macros")) for (JsonElement e : o.getAsJsonArray("macros")) { JsonObject m = e.getAsJsonObject(); MacroButtonProperties p = null;
         for (MacroButtonProperties q : t.getMacroList(true)) if (s(m, "label", "").equals(q.getLabel())) p = q;
         if (p == null) p = new MacroButtonProperties(t.getMacroNextIndex());
@@ -70,7 +75,7 @@ public class Ops {
           if (b(o, "remove", false)) break; net.rptools.maptool.model.Label x = new net.rptools.maptool.model.Label(s(o, "text", ""), i(o, "x", 0), i(o, "y", 0)); x.setFontSize(i(o, "size", 22)); x.setForegroundColor(Color.decode(s(o, "fg", "#f3e3bd"))); x.setBackgroundColor(Color.decode(s(o, "bg", "#1d1512"))); x.setShowBackground(true); z.putLabel(x); break; }
         case "gmmacro": { MacroButtonProperties p = null; java.util.List<MacroButtonProperties> ms = new ArrayList<>(MapTool.getCampaign().getGmMacroButtonPropertiesArray());
           for (MacroButtonProperties q : ms) if (s(o, "label", "").equals(q.getLabel())) p = q; if (p == null) { p = new MacroButtonProperties(MapTool.getCampaign().getGmMacroButtonNextIndex()); ms.add(p); }
-          p.setSaveLocation("GmPanel"); p.setLabel(s(o, "label", "")); p.setCommand(s(o, "command", "")); p.setGroup(s(o, "group", "S7")); p.setColorKey(s(o, "color", "maroon")); p.setFontColorKey("white"); p.setAutoExecute(true); MapTool.getCampaign().setGmMacroButtonPropertiesArray(ms); break; }
+          p.setSaveLocation("GmPanel"); p.setLabel(s(o, "label", "")); p.setCommand(s(o, "command", "")); p.setGroup(s(o, "group", "S7")); p.setColorKey(s(o, "color", "maroon")); p.setFontColorKey("white"); p.setAutoExecute(true); p.setAllowPlayerEdits(false); MapTool.getCampaign().setGmMacroButtonPropertiesArray(ms); break; }
         case "gmmacrodelete": { java.util.List<MacroButtonProperties> ms = new ArrayList<>(MapTool.getCampaign().getGmMacroButtonPropertiesArray()); int n0 = ms.size(); ms.removeIf(q -> q.getLabel() != null && q.getLabel().matches(s(o, "match", "$^"))); MapTool.getCampaign().setGmMacroButtonPropertiesArray(ms); st.merge("gm buttons removed", n0 - ms.size(), Integer::sum); break; }
         case "gmmacrosub": { java.util.List<MacroButtonProperties> ms = new ArrayList<>(MapTool.getCampaign().getGmMacroButtonPropertiesArray()); int n = 0;
           for (MacroButtonProperties q : ms) if (q.getLabel() != null && q.getLabel().startsWith(s(o, "label", "")) && (q.getCommand().contains(s(o, "find", "")) || q.getCommand().contains(s(o, "put", "")))) { if (!q.getCommand().contains(s(o, "put", ""))) q.setCommand(q.getCommand().replace(s(o, "find", ""), s(o, "put", ""))); n++; }

@@ -7,8 +7,8 @@ cp "$SRC"/*.java "$SRC"/*.sh "$D/"; cd "$D"; sed -i "s/:77/:$G/g; s/:78/:$P/g" h
 CP=$(ls /opt/maptool/lib/app/*.jar | paste -sd:); /usr/lib/jvm/temurin-21-jdk/bin/javac -nowarn -cp "$CP" -d h QA.java Ops.java 2>&1 | grep -v '^Note' || true
 cat > env.sh <<X
 export QA_DIR=$PWD QA_PORT=$((51400+N))
-pgrep -f "Xvfb :$G " >/dev/null || (Xvfb :$G -screen 0 1920x1080x24 >/dev/null 2>&1 &)
-pgrep -f "Xvfb :$P " >/dev/null || (Xvfb :$P -screen 0 1920x1080x24 >/dev/null 2>&1 &)
+[ -e /tmp/.X11-unix/X$G ] || setsid sh -c 'echo \$\$ > $PWD/xG.pid; exec Xvfb :$G -screen 0 1920x1080x24' >/dev/null 2>&1 &
+[ -e /tmp/.X11-unix/X$P ] || setsid sh -c 'echo \$\$ > $PWD/xP.pid; exec Xvfb :$P -screen 0 1920x1080x24' >/dev/null 2>&1 &
 sleep 1
 X
 cat > player.sh <<X
@@ -17,6 +17,6 @@ cat > player.sh <<X
 bash run.sh pl :$P - >/dev/null; touch sb_pl/out/cmd.txt; sleep 25; qp "closedialogs" "connect \${1:-Player1}"; wp; sleep 40; lp 2
 X
 cat > down.sh <<X
-kill \$(cat sb_gm/pid) \$(cat sb_pl/pid) 2>/dev/null; pkill -f "Xvfb :$G "; pkill -f "Xvfb :$P "; true
+for f in sb_gm/pid sb_pl/pid xG.pid xP.pid; do [ -f \$f ] && kill \$(cat \$f) 2>/dev/null; done; true   # only our own processes
 X
 echo "sandbox $D displays :$G :$P port $((51400+N))"

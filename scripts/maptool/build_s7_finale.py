@@ -785,11 +785,13 @@ def lore_mtlib():
                  ("library/mtscript/public/listen.mts", LISTEN_MTS),
                  # step 8: heartbeat overlay, GM ritual panel, portal/look (s7_ritual.py)
                  ("events.json", json.dumps({"events": [{"name": "onInit", "mts": "onInit"}], "legacyEvents": []}, indent=1)),
-                 ("library/mtscript/public/onInit.mts", R.ONINIT_MTS),   # QA 11 dec: MapTool looks event macros up under public/
+                 ("library/mtscript/public/onInit.mts", R.ONINIT_MTS + (HERE / "hall/sound/onInit_append.mts").read_text(encoding="utf-8")),   # QA 11 dec: MapTool looks event macros up under public/
                  ("library/mtscript/public/hb.mts", R.HB_MTS),
                  ("library/mtscript/public/look.mts", R.LOOK_MTS),
                  ("library/mtscript/public/ritual.mts", R.ritual_mts()),
                  ("library/mtscript/public/ract.mts", R.ract_mts())]
+        files += R.extra_files()   # v3: S7 Tonight panel (tonight_map.json) and the refresh helper
+        files += [(f"library/mtscript/public/{n}.mts", (HERE / f"hall/sound/{n}.mts").read_text(encoding="utf-8")) for n in ("sound", "sndact", "sndplay")]
         for name, data in files:
             zi = zipfile.ZipInfo(name, (2026, 12, 11, 0, 0, 0))   # fixed date: same bytes every build
             z.writestr(zi, data)

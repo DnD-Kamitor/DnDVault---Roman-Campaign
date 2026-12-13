@@ -23,8 +23,16 @@ buiten J en F. Aan tafel: Iris, Julia Jana, Tanit, Rivia, Ursula (Brian speelt n
 staat voor de volgende verbindt. Komt het venster toch: speler klikt **Close** en verbindt zo nodig opnieuw (alleen verbonden: geen fout).
 Klik in het **S7 Ritual**-paneel eerst één keer op de titel van het paneel; de eerste klik op een link werd in de test soms gemist.
 
-**MapTool:** open `s7_finale.cmpgn` (niet `15nov`, niet `3nov`). GM-knop **S7 Ritual panel** opent het paneel met
-hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room". Knopnamen in dit boek staan er letterlijk. Let op: **Show players room** verschuift alleen het beeld van de spelers; fog open je met de hand.
+**MapTool:** open `s7_finale_v3.cmpgn` (niet `15nov`, niet `3nov`). Twee GM-knoppen, groep **S7**:
+
+- **`S7 Tonight`** (nieuw): de hele avond van boven naar beneden, per scène de eerste woorden van de voorleestekst en de knoppen
+  die je dan nodig hebt. Rood = de grote stap (groep verplaatsen, initiatief). Blauw ◉ = **plaatje voor iedereen** (spelers klikken het weg; jij met
+  `HIDE PICTURE`). Bovenaan de klok (`start the session clock` bij de eerste voorleestekst) en de drie checkpoints. Verborgen dingen
+  van het ploeg-pad staan apart, onder *Only after they found it themselves*.
+- **`S7 Ritual panel`**: zoals je het kent (hartslag, Spanning, sabotage, ritueelstap, gaven, portal). Knopnamen in dit boek staan er
+  letterlijk. **Show players room** verschuift alleen het beeld: staat er geen PC in die kamer, dan zien ze zwart. Gebruik dan
+  **Move the party there + show** (I, H, M, N, B, en `J, at the threshold` voor Janus).
+- **`S7 Sound`** (hoeft niet): staat uit tot je een geluidsmap instelt, zie [E](#e).
 
 ---
 
@@ -62,15 +70,15 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 |---|----|---------|----|
 | 0:00-0:10 | [0 Ontwaken](#s0) | Fort Vindula · gaven-kaartjes op tafel | 4 gaven uitdelen (Iris' veer blijft liggen) |
 | *0:10-0:15* | [0b Het dorp](#s0b) *(voorstel, mag weg)* | paneel Portal `North Grove → village` · Village `spears block the lane` / `spears step aside` | Hild: *"He took no water."* |
-| 0:15-0:40 | [1 Zuidelijke Gaard](#s1) | paneel Portal `village → South Grove` · Thusnelda `Ritual clock: start (2 rounds, village hostile)`, dan `Ritual clock: next round` · paneel Portal `South Grove → skull hill` | Thusnelda doorzien of zijn bloed bereikt de steen |
+| 0:15-0:40 | [1 Zuidelijke Gaard](#s1) | paneel Portal `village → South Grove` · Thusnelda `Ritual clock: start (2 rounds, village hostile)` (sprak Hild: `start (3 rounds)`), dan `Ritual clock: next round` · paneel Portal `South Grove → skull hill` | Thusnelda doorzien of zijn bloed bereikt de steen |
 | 0:40-0:55 | [2 Pelgrimspad](#s2) | Fort Vindula, de heuvel · paneel Portal `skull hill → K` | de rite leren of breken |
-| 0:55-1:20 | [3 K, poortwachters](#s3) | BloodOmenss · paneel Show players room `K` · Heartbeat `0 slow` | raadsel: TIWAZ, OTHALAN of FEHU |
-| 1:20-1:30 | [4 I, de pomp](#s4) | Show players room `I` | de groei kalmeren of de pilaar verbranden |
+| 0:55-1:20 | [3 K, poortwachters](#s3) | BloodOmenss (het portal zet ze in K) · Heartbeat `0 slow` | raadsel: TIWAZ, OTHALAN of FEHU |
+| 1:20-1:30 | [4 I, de pomp](#s4) | paneel Move the party there + show `I` | de groei kalmeren of de pilaar verbranden |
 | 1:30-1:40 | [Pauze](#pauze) | | short rest in K |
 | 1:40-1:50 | [Galerij](#galerij) | gang K → J, verteld | alkoven, geen gevecht |
 | **1:50-2:25** | [5 J, Vercingetorix](#s5) | Show players room `J` · Heartbeat `1 fast` · Vercingetorix `Champion's Duel`, `Dread Spatha (×3 Multiattack)` · vuurschalen `Light the bowl` · na zijn dood Heartbeat `2 double` | duel, Zonnepad, bijl reinigen, laatste minuut |
 | 2:25-2:30 | [Caesars alkoof](#caesar) | gang J → drempel, verteld | Caesar |
-| 2:30-2:45 | [6 Janus, F, de oorlogsgod](#s6) | Heartbeat `3 silence` · Janus `Voice: Threshold of Janus` (oude tekst, zie scène 6) · paneel Portal **`Janus doors → the RED HALL`**, Heartbeat `2 double` | Janus bevrijden (3 vóór 2), het koopje |
+| 2:30-2:45 | [6 Janus, F, de oorlogsgod](#s6) | Heartbeat `3 silence` · Move the party there + show `J, at the threshold` · `Onthul: Janus (drempel)` · paneel Portal **`Janus doors → the RED HALL`**, Heartbeat `2 double` | Janus bevrijden (3 vóór 2), het koopje |
 | **2:45-3:25** | [7 Ritueel](#s7) | Mars `Mars phase 1: chains loose` · paneel Tension, Sabotage `apply now`, Ritual step `next` · winches `Lock chain` | kettingen, bloed, aambeeld of ploeg |
 | **3:25-3:50** | [8 Speer breekt, epiloog](#s8) | Heartbeat `off` | graad, prijs, een jaar later |
 
@@ -79,9 +87,9 @@ hartslag, Spanning, sabotage, ritueelstap, gaven, portal en "Show players room".
 **Onthullen** (ronde 14, getest 12 dec): alle NPC's staan verborgen op de GM-laag. Eén klik in het **GM-paneel**, groep
 **Onthul**: `Onthul: Thusnelda 1 (Gaard)` bij aankomst in de Gaard · `Onthul: hoofdmannen (K)` bij binnenkomst in K ·
 `Onthul: Thusnelda in K (kwam mee)` · Vercingetorix staat al zichtbaar in J · `Onthul: Janus (drempel)` ·
-`Onthul: Mars (verbergt Glabrezu)` als hij uit het licht stapt. **Niet meer klikken:** `Onthul: golems 3+4 (klok 0)`,
-`Onthul: 2 naga's (brug)`, `Onthul: Glabrezu (koopje)` (die monsters zijn geschrapt). Zien spelers zwart: **Show players
-room** schuift alleen het beeld, fog open je met de hand (Expose). Lees gewoon voor; het token is bijzaak.
+`Onthul: Mars (de oorlogsgod)` als hij uit het licht stapt. Dezelfde knoppen staan in **S7 Tonight** bij hun scène
+(`reveal ...`). De knoppen van geschrapte monsters zijn weg. Zien spelers zwart: **Move the party there + show**, of fog
+met de hand (Expose). Lees gewoon voor; het token is bijzaak.
 
 **Schrapvolgorde** ([A2](#a2)): lore-clips en ○-momenten → galerij op 3 alkoven → Gaard 10 min → pelgrimspad 5 min → duel weg →
 Janus' uitdaging op 1 worp → "een jaar later" één regel. **Nooit schrappen:** I (de pomp), Caesars alkoof, Janus' vraag,
@@ -330,7 +338,7 @@ start van het ritueel `apply now`.
 |---|---|---|---|
 | K | de botten omgooien (na de biecht) | Athletics DC 10 | Alleen sfeer: Summon the Fallen wordt vanavond toch niet gebruikt (zie C6) |
 | I | de groei kalmeren (Rivia) of de pilaar verbranden | Investigation DC 14 of actie, vuur | −1 Spanning |
-| I3 | de aderknoop | vuur automatisch, of Athletics DC 13 | Mars heeft in fase 1 maar 1 legendary action |
+| I3 | de aderknoop | vuur automatisch, of Athletics DC 13 | Mars heeft in fase 1 maar 1 legendary action (aanvinken in het paneel: zijn knoppen nemen het over) |
 | H | het reservoir | vuur, of 2 spelers Athletics DC 13; daarna DC 12 Con | −1 Spanning |
 | M | de eedketting | Athletics DC 12 / tools DC 10 | −1 Spanning |
 | B | de seizoensklok | Religion of Investigation DC 13 | War Cry laadt niet extra op door mislukte worpen |
@@ -437,7 +445,7 @@ dat aan tafel is gebeurd: zie D.) Eburwin tikt één keer met zijn speer; de rij
 (V3: bloeddruppels naar het zuiden), Gerlinds lootjes (V4: Tiwaz was eerst rechter), het speerrek met de ploeg zonder ijzer
 (V5), de kommen melk (V6: wie hier iets op een drempel legt, krijgt voordeel op de eerste worp bij Janus; voorstel).
 
-**Schrappen bij uitloop:** alles behalve één zin: *"You walk through the village. Nobody stops you. A woman at a quern says,
+**Schrappen bij uitloop:** alles behalve één zin: *"You walk through the village. Nobody stops you. A woman at a hand mill says,
 without looking up: he took no water."* Dan Portal `village → South Grove`.
 
 ---
@@ -464,11 +472,10 @@ steen naar het midden. Zeg elke klokronde hoe ver het is (*"a finger's width fro
 
 **MapTool:** Fort Vindula, de steenring (ForestRitualSite). Token **Thusnelda 1** (GM-laag, in de ring): eerst
 zichtbaar maken (`Onthul: Thusnelda 1 (Gaard)`), dan knop `Ritual clock: start (2 rounds, village hostile)` bij
-binnenkomst, dan elke ronde `Ritual clock: next round`. **De golems niet onthullen** (de knop `Onthul: golems 3+4 (klok
-0)` negeren; de klokknop kan bij 0 nog "golems" noemen: negeren). Daarna in het paneel bij **Portal**: `South Grove →
-skull hill`.
+binnenkomst (sprak Hild in 0b: `Ritual clock: start (3 rounds)`), dan elke ronde `Ritual clock: next round`. Bij 0 zegt de
+knop wat er gebeurt (*Klok af* hieronder). Daarna in het paneel bij **Portal**: `South Grove → skull hill`.
 
-**De klok:** **2 rondes** (het dorp is vijandig). Eén klokronde = iedere speler doet of zegt één ding.
+**De klok:** **2 rondes** (het dorp is vijandig), **3** als Hild in 0b praatte. Eén klokronde = iedere speler doet of zegt één ding.
 
 | Wat | Worp |
 |---|---|
@@ -803,8 +810,8 @@ vraagt; Religion/History DC 13 of Tanit.)
 > *"Again," he says, in Latin thick with an accent older than the Empire. "Always again. Tell me this time is the one
 > that ends it."*
 
-**MapTool:** paneel **Show players room**: `J`. Token **Vercingetorix** (S7_Vercingetorix_Bound): knoppen
-`Champion's Duel`, `Dread Spatha (×3 Multiattack)` (één klik = één aanval), `Parry (reaction)`. De vier vuurschalen (**S7_Obj_J4_Firebowl_E/_S/_W/_N**, midden
+**MapTool:** paneel **Show players room**: `J`. Token **Vercingetorix, Bound**: knoppen
+`Champion's Duel`, `Dread Spatha (×3 Multiattack)` (één klik = één aanval), `Parry (reaction)`. De vier vuurschalen (**Fire-bowl, east/south/west/north (J4)**, midden
 op elke wand): knop `Light the bowl`. Opnieuw beginnen: `Sun-Path reset` (token S7 Tension of het paneel).
 
 **Het zonnewapen (nodig om hem te laten sterven), drie wegen:**
@@ -959,7 +966,8 @@ toch, maar kan de post niet nemen).
 
 **De zachte grendel (al de hele avond):** vóór Vercingetorix' dood kan niemand F in. Wie de inham of de kloof in
 stapt: DC 15 Wis of bang en terug. Gelukt: je mag F inkijken, maar elke beurt in F kost 2d6 vuur. Vercingetorix:
-*"Not before me."* Na zijn dood: geen worp. MapTool: token **S7_Obj_T0_Soft_Lock** (GM Notes).
+*"Not before me."* Na zijn dood: geen worp. MapTool: token **The red throat (T0)** (GM Notes). Het drempelzegel
+houdt lopen hier echt tegen (v3); wie het toch probeert, sleep je zelf.
 
 **Waarom Janus hier staat:** Janus wordt altijd eerst aangeroepen, vóór elke andere god. Geen gebed bereikt de oorlogsgod
 zonder langs hem te gaan. Zijn deuren staan open in oorlog en gaan dicht in vrede, en ze worden al tweehonderd jaar
@@ -979,7 +987,8 @@ opengehouden. Hij is een **bondgenoot**, gevangen.
 (Komen ze via de rotskloof T2: ze zien eerst het **jonge gezicht**, dat in het rode licht staart. Dat gezicht fluistert
 de naam: zie stuk 1.)
 
-**MapTool:** `Onthul: Janus (drempel)`. Knop `Voice: Threshold of Janus` toont de vraag hierboven. Zijn token-beschrijving
+**MapTool:** paneel `J, at the threshold` (zet de groep voor de opening; ze kijken naar binnen maar kunnen er niet door), dan
+`Onthul: Janus (drempel)`. Mag de groep door: Janus-knop `Open the threshold (removes seal)`, of direct het portal naar de Rode Hal. Knop `Voice: Threshold of Janus` toont de vraag hierboven. Zijn token-beschrijving
 kan nog de oude tekst hebben: lees uit dit boek.
 
 **Zijn vraag is raad, geen test.** Een eerlijk antwoord (een naam, of "we weten het nog niet, maar iemand zal staan"):
@@ -1068,7 +1077,7 @@ rode ring die dat bereik aangeeft.
 het aambeeld. Ursula's DC 14 valt dan (niet als de bijl al gereinigd is). De volgende aanval van de oorlogsgod gaat naar
 wie de speer aanraakte.
 
-**De oorlogsgod stapt uit het rode licht en doet zelf het koopje** (MapTool: `Onthul: Mars (verbergt Glabrezu)`; het
+**De oorlogsgod stapt uit het rode licht en doet zelf het koopje** (MapTool: `Onthul: Mars (de oorlogsgod)`; het
 glabrezu-token blijft verborgen). In de vertelling is hij **de oorlogsgod**; alleen Romeinen zeggen Mars.
 
 > *The red light comes up through the floor the way water comes up through sand, and pools in the open centre of the
@@ -1195,7 +1204,7 @@ dichthouden. Het is een post, geen troon. Wie mag:
 - **+1** de **eerste** keer dat een PC door hem of zijn wolven naar 0 HP gaat (per PC één keer).
 - **+1** per volle ronde ná de ronde van stap 2 waarin niemand op de post zit.
 - **Graad (check met GM):** **ploeg-pad:** 0-3 Schoon · 4+ Duur. **Aambeeld-pad:** 0-3 Duur · 4+ Bijna mislukt.
-  Bij 6: A4, punt 3.
+  Bij 6: A4, punt 3. De knoppen noemen voor jou (niet voor de spelers) de graad op beide paden.
 
 **Kettingen vast (lees voor):**
 
@@ -1415,7 +1424,21 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 
 ## E. Vóór zondag in MapTool (kort) {#e}
 
-- **Twee saves (13 dec): kies er één.** `s7_finale_v2.cmpgn` = nieuw: Rode Hal, levend dorp, extra paneelknoppen.
+- **Drie saves: speel met v3.** `s7_finale_v3.cmpgn` (13 dec, 91 MB, md5 `88ccfa19`) = v2 plus:
+  **S7 Tonight**-paneel, negen plaatjes voor de spelers, plaatjes voor Hild [voorstel, check met GM] en de twee wolven, en deze reparaties:
+  - Het **drempelzegel** werkte in v2 niet (spelers liepen zo langs Janus). Nu houdt het lopen tegen; ze zien Janus wel staan.
+  - **HP van de PC's:** het blad toonde oude getallen (Julia 38 in plaats van 52) en een Long Rest zou haar op 38 zetten. Nu goed:
+    Julia 52, Tanit 42, Rivia 52, Ursula 80. **Nog open:** klasse-niveaus, hit dice en spell slots staan nog op 4/5: laat de
+    spelers die zelf op 7 zetten (Tanit: zie de open vraag).
+  - Mars' knoppen kennen de aderknoop; `War Cry` zegt alleen iets tegen de spelers als hij klaar is; de Looks-knoppen zijn stil.
+  - Spanning-graad per pad zoals in scène 7; klok 0 noemt geen golems meer; winches, schalen en Mars' fase verversen het paneel.
+  - Kleine lore-tekstfixes, popup-titels zonder (F9)-codes, `(GESCHRAPT)`-knoppen weg.
+
+  Getest met GM + één spelerclient: de nieuwe knoppen geklikt, alle negen plaatjes bij de speler gezien, zegel met de muis
+  geprobeerd (dicht en open), opslaan en heropenen. **Niet getest:** vier spelers tegelijk, geluid in deze save, jouw eigen computer.
+- **Geluid (hoeft niet, uit in v3):** zet de wav-bestanden in één map en typ één keer in de chat, met jouw pad en een `/` aan het eind:
+  `[h: setLibProperty("sndBase", "file:///PAD/", "Lib:ShadowOfMars")]`. Standaard hoort alleen jij het. De clips *plough path only* verraden het ploeg-pad.
+- **De vorige saves:** `s7_finale_v2.cmpgn` = Rode Hal, levend dorp, extra paneelknoppen, zonder het bovenstaande.
   `s7_finale.cmpgn` = de vorige versie, **onaangeraakt** (kopie: `s7_finale_SAFE_r23_20261213.cmpgn`, alleen-lezen). Bevalt v2
   niet, open dan gewoon de oude; daar speel je het ritueel in de kleine kamer F en vertel je het dorp.
   Getest in MapTool met een GM én een aparte spelerclient: alle drie de nieuwe portals, speren aan/uit, vier kettingen → fase 2,
@@ -1429,7 +1452,7 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
   een stukje vloer uit dezelfde kaart (tokens *Door patch 1-11*, Object-laag; niet wissen). Mars in F heeft nu het beeld van
   een geharnaste ridder in donker stekelharnas (keuze GM). Scripts: `s7_fixes_r20.py`, `s7_fixes_r21.py`.
 - **Drempelzegel (md5 `f1d41e05`):** een onzichtbaar token *Threshold Seal (J-F)* op de GM-laag blokkeert lopen én zicht
-  door de deur J→F (waar Janus staat). Spelers kunnen F dus niet in vóór Janus' uitdaging. Na de uitdaging: Janus
+  door de deur J→F (waar Janus staat; *in v2 bleek dit niet te werken; sinds v3 alleen lopen, niet zicht*). Spelers kunnen F dus niet in vóór Janus' uitdaging. Na de uitdaging: Janus
   selecteren, knop `Open the threshold (removes seal)` (of het zegel-token wissen). Getest in MapTool: knop haalt het
   zegel weg. De zuidkamers (A-E) en G liggen achter F en komen pas na F (keuze 12 dec: Mars niet te vroeg).
 - **Save van 12 dec laat (md5 `cda33934`, ronde 17-19 + verwijderd in MapTool zelf):** objecten heten nu leesbaar
@@ -1452,16 +1475,15 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 - **Ronde 15 (de fix voor de fout bij tegelijk verbinden) zit NIET in deze save** (niet getest). Blijf spelers **één voor
   één** laten verbinden.
 
-- Laad `s7_finale_v2.cmpgn` (of de oude). Loop K → J → F door met de knoppen van het paneel.
+- Laad `s7_finale_v3.cmpgn`. Loop K → J → F door met de knoppen van het paneel.
 - Kijk als speler of de hover op Notes werkt.
 - Controleer het plaatje van het Mars-token vóór de onthulling (het is nu een vrouw met een witte hoofddoek).
 - De PC's staan niet op BloodOmenss: knip en plak ze, of gebruik het portal in het paneel.
 - **BloodOmenss is voor spelers verborgen tot het portal** (sinds 13 dec; anders kon een speler K al vooraf openen). Het
   paneel-portal `skull hill → K` en `Show players room` maken de kaart zelf zichtbaar. Werkt dat niet: menu **Map**,
   vinkje **Player Visible** aan terwijl BloodOmenss open staat.
-- PC-tokens staan sinds 12 dec op level 7 (bouwscript, waarden uit `s7_audit_spelers.md`). Vergelijk de HP met de
-  bladen van de spelers zelf; niet raden.
-- Golems, naga's, yochlol en glabrezu staan nog als verborgen tokens in de save: **laat ze verborgen** (niet onthullen).
+- PC-tokens hebben sinds 12 dec de **HP** van level 7 (waarden uit `s7_audit_spelers.md`); het niveau op het blad zegt nog 4 of 5.
+  Vergelijk met de bladen van de spelers zelf; niet raden.
 - **Wat in MapTool gezien is** (controleronde 1, `s7_visuele_qa.md`): laden zonder fout, speler verbindt, beide portals,
   het paneel en de lore-popups, de hartslag, lopen K → J → F. **Niet gezien:** de zuidkamers lopend, geluid, strict
   ownership (ronde 8/10: nu gezien, zie `s7_ronde08_10_hertest.md`), jouw eigen computer, en de knoppen die op 12 dec bijkwamen (Mars-tuning T1/T2, `Legendary: Spatha (1),

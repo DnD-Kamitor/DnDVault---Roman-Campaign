@@ -1,0 +1,121 @@
+[
+ {
+  "name": "The dead grain (F2)",
+  "field": "gmNotes",
+  "old": "Do: handle or taste it.",
+  "new": "Do: kneel and look closely (the grain is spectral, a hand goes through it).",
+  "reason": "Contradiction: pale blue rim and the evening book (scene 6: everything is spectral except anvil, ploughshare, spear) say the grain is spectral; F6's note says so too. It cannot be handled or tasted."
+ },
+ {
+  "name": "The iron seat (F3)",
+  "field": "notes",
+  "old": "On the far side of the room, between the two northern pillars, stands",
+  "new": "On the far side of the room, opposite the bronze doors, stands",
+  "reason": "Position changed in v2: the seat is now at the south end, the doors are north. Old text points players the wrong way."
+ },
+ {
+  "name": "The half walls (F5)",
+  "field": "notes",
+  "old": "Courses of good stone, each one broken off",
+  "new": "Rows of good stone, each one broken off",
+  "reason": "'Courses' is a mason's word; four players who are not native speakers will read it as lessons."
+ },
+ {
+  "name": "The twelve shields (F6)",
+  "field": "gmNotes",
+  "old": "In this hall only the anvil, the seat, the ploughshare and the spear are solid.",
+  "new": "Of all the trophies in this hall only the anvil, the seat, the ploughshare and the spear are solid (the winches, the chains and the floor are the hall itself, and solid too).",
+  "reason": "As written it tells the GM that the winches and chains cannot be touched, while ritual step 1 needs them."
+ },
+ {
+  "name": "The woodpecker (F11)",
+  "field": "notes",
+  "old": "sits on the haft of a broken standard",
+  "new": "sits on the pole of a broken legion standard",
+  "reason": "'Haft' and a bare 'standard' are hard words; meaning unchanged."
+ },
+ {
+  "name": "The woodpecker (F11)",
+  "field": "gmNotes",
+  "old": "one plain, true sentence from you about the room.",
+  "new": "one plain, true sentence from you about the room. [proposal, check with GM]",
+  "reason": "New reward that is in no GM decision; the evening book calls the woodpecker atmosphere only. Same mark as F7 and V6. Skippable."
+ },
+ {
+  "name": "The living floor (F12)",
+  "field": "notes",
+  "old": "in time with the beat you have been hearing all evening.",
+  "new": "in time with the beat you have been hearing since the skull's mouth.",
+  "reason": "Breaks the fiction: 'all evening' is the players' evening. The characters first hear the pulse at the skull's mouth (scene 2)."
+ },
+ {
+  "name": "Hild",
+  "field": "notes",
+  "old": "at her quern.",
+  "new": "at her hand mill.",
+  "reason": "'Quern' is unknown to most players; V1 and the read-aloud already say 'hand mill'."
+ },
+ {
+  "name": "Village spear 1",
+  "field": "gmNotes",
+  "old": "If it comes to blows anyway: AC 12",
+  "new": "A failure here means stones (1d4 each) and Thusnelda's clock at 2, never a fight. Only if a player attacks anyway: AC 12",
+  "reason": "GM rule of 12 Dec (failure never means extra combat) and scene 0b (penalty = stones, clock at 2) are missing from the note, so the stat line reads like the penalty. Stats kept."
+ },
+ {
+  "name": "Village spear 2",
+  "field": "gmNotes",
+  "old": "If it comes to blows anyway: AC 12",
+  "new": "A failure here means stones (1d4 each) and Thusnelda's clock at 2, never a fight. Only if a player attacks anyway: AC 12",
+  "reason": "GM rule of 12 Dec (failure never means extra combat) and scene 0b (penalty = stones, clock at 2) are missing from the note, so the stat line reads like the penalty. Stats kept."
+ },
+ {
+  "name": "Village spear 3",
+  "field": "gmNotes",
+  "old": "If it comes to blows anyway: AC 12",
+  "new": "A failure here means stones (1d4 each) and Thusnelda's clock at 2, never a fight. Only if a player attacks anyway: AC 12",
+  "reason": "GM rule of 12 Dec (failure never means extra combat) and scene 0b (penalty = stones, clock at 2) are missing from the note, so the stat line reads like the penalty. Stats kept."
+ },
+ {
+  "name": "Village spear 4",
+  "field": "gmNotes",
+  "old": "If it comes to blows anyway: AC 12",
+  "new": "A failure here means stones (1d4 each) and Thusnelda's clock at 2, never a fight. Only if a player attacks anyway: AC 12",
+  "reason": "GM rule of 12 Dec (failure never means extra combat) and scene 0b (penalty = stones, clock at 2) are missing from the note, so the stat line reads like the penalty. Stats kept."
+ },
+ {
+  "name": "Village spear 5",
+  "field": "gmNotes",
+  "old": "If it comes to blows anyway: AC 12",
+  "new": "A failure here means stones (1d4 each) and Thusnelda's clock at 2, never a fight. Only if a player attacks anyway: AC 12",
+  "reason": "GM rule of 12 Dec (failure never means extra combat) and scene 0b (penalty = stones, clock at 2) are missing from the note, so the stat line reads like the penalty. Stats kept."
+ },
+ {
+  "name": "Village spear 6",
+  "field": "gmNotes",
+  "old": "If it comes to blows anyway: AC 12",
+  "new": "A failure here means stones (1d4 each) and Thusnelda's clock at 2, never a fight. Only if a player attacks anyway: AC 12",
+  "reason": "GM rule of 12 Dec (failure never means extra combat) and scene 0b (penalty = stones, clock at 2) are missing from the note, so the stat line reads like the penalty. Stats kept."
+ },
+ {
+  "name": "The headman's door-post (V2)",
+  "field": "gmNotes",
+  "old": "An oath sworn with a hand on this post binds (hearth-post oath).",
+  "new": "An oath sworn with a hand on this post binds (hearth-post oath; village scene: Persuasion DC 13).",
+  "reason": "The note gives no DC and the old Ch4 card says 15. Scene 0b, the only source for tonight, says 13."
+ },
+ {
+  "name": "The beech-wood lots (V4)",
+  "field": "tier2",
+  "old": "Men laid down their spears at the edge of the meeting place, and he kept the line.",
+  "new": "Men carried their spears into the meeting place and nobody raised one, because he kept the line.",
+  "reason": "History: Tacitus, Germania 11 and 13, says the tribes came to the assembly armed and sat down armed. Laying weapons down at the edge is the opposite. The idea (he keeps the line) stays."
+ },
+ {
+  "name": "Bowls at the doors (V6)",
+  "field": "notes",
+  "old": "At every closed door stands a bowl of milk with a pinch of salt in it.",
+  "new": "Behind every door, just before it closes, you see a bowl of milk with a pinch of salt in it.",
+  "reason": "Impossible as written: the bowls are on the inside of closed doors, so nobody in the street can see them. Matches the read-aloud order (bowls first, then doors close)."
+ }
+]

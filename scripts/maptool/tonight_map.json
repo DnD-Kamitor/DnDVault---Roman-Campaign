@@ -1,0 +1,15 @@
+{
+ "_": "The only file the integrator edits. Scene code -> pic: [holder token, caption the players read, art key], amb: [sound key, button text], voice: [sound key, button text]. An empty list = no button.",
+ "0":  {"pic": [["S7 Pic grove", "The North Grove", "01_grove"]], "amb": [], "voice": []},
+ "0b": {"pic": [["S7 Pic village", "The village", "02_village"], ["S7 Pic Hild", "Hild", "09_hild"]], "amb": [["s7_amb_village", "wind + hand mill"]], "voice": [["s7_read_01", "read: village"]]},
+ "1":  {"pic": [["S7 Pic stones", "The South Grove", "03_stones"]], "amb": [["s7_amb_ring", "wind"]], "voice": []},
+ "2":  {"pic": [["S7 Pic bone road", "The bone road", "04_bonebridge"]], "amb": [], "voice": []},
+ "3":  {"pic": [["S7 Pic chieftains", "The gatekeepers", "05_chieftains"]], "amb": [["s7_amb_heart0", "heart, slow"]], "voice": []},
+ "4":  {"pic": [], "amb": [["s7_amb_heart0", "heart, slow"]], "voice": []},
+ "G":  {"pic": [], "amb": [], "voice": []},
+ "5":  {"pic": [], "amb": [["s7_amb_heart1", "heart, fast"], ["s7_amb_heart2", "he is dead: heart, double"]], "voice": []},
+ "C":  {"pic": [], "amb": [], "voice": []},
+ "6":  {"pic": [["S7 Pic Janus", "The doors", "06_janus"], ["S7 Pic hall", "The red hall", "07_redhall"]], "amb": [["s7_amb_hall", "hall drone"]], "voice": [["s7_read_02", "read: the hall"]]},
+ "7":  {"pic": [], "amb": [["s7_amb_hall", "hall drone"]], "voice": [["s7_read_03", "read: four chains locked"]]},
+ "8":  {"pic": [["S7 Pic ending", "Outside", "08_brokenspear"]], "amb": [], "voice": [["s7_read_06", "read: the stair up"], ["s7_read_07", "read: Vindolanda"]]}
+}

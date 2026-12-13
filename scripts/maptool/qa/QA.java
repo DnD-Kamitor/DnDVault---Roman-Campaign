@@ -106,6 +106,16 @@ public class QA {
                   sb.append("OFF ").append((int) b.getMinX()).append(",").append((int) b.getMinY()).append(" || "); } } } catch (Throwable t) { sb.append("ERR " + t); } lat.countDown(); });
           try { lat.await(10, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException e) { }
           log("text5 " + sb); } break;
+      case "gmbtn": ui(() -> { for (MacroButtonProperties m : MapTool.getCampaign().getGmMacroButtonPropertiesArray()) if (a.equals(m.getLabel())) { m.executeMacro(); log("gmbtn ran " + a); return; } log("gmbtn none " + a); }); break;
+      case "js5": { String[] q = a.split(":::", 2); final java.util.List<javafx.embed.swing.JFXPanel> fx = new java.util.ArrayList<>(); final java.util.Map<javafx.embed.swing.JFXPanel, Point> loc = new java.util.HashMap<>();
+          ui(() -> { for (Window w : Window.getWindows()) if (w.isShowing()) collectFx(w, fx); for (javafx.embed.swing.JFXPanel jp : fx) if (jp.isShowing()) loc.put(jp, jp.getLocationOnScreen()); });
+          final StringBuilder sb = new StringBuilder(); final java.util.concurrent.CountDownLatch lat = new java.util.concurrent.CountDownLatch(1);
+          javafx.application.Platform.runLater(() -> { try { for (javafx.embed.swing.JFXPanel jp : loc.keySet()) { javafx.scene.Scene sc = jp.getScene(); if (sc == null) continue;
+                for (javafx.scene.Node n : sc.getRoot().lookupAll("*")) if (n instanceof javafx.scene.web.WebView && n.isVisible()) { javafx.scene.web.WebEngine en = ((javafx.scene.web.WebView) n).getEngine();
+                  Object hit = en.executeScript("document.querySelector('" + q[0] + "') ? 1 : 0"); if (!"1".equals(String.valueOf(hit))) continue; Point o = loc.get(jp);
+                  sb.append("ORG ").append(o.x).append(" ").append(o.y).append(" RES ").append(en.executeScript(q[1])).append(" || "); } } } catch (Throwable t) { sb.append("ERR " + t); } lat.countDown(); });
+          try { lat.await(10, java.util.concurrent.TimeUnit.SECONDS); } catch (InterruptedException e) { }
+          log("js5 " + sb); } break;
       case "tokens": ui(() -> { ZoneRenderer r = MapTool.getFrame().getCurrentZoneRenderer(); int gs = r.getZone().getGrid().getSize(); StringBuilder sb = new StringBuilder();
           for (Token t : r.getZone().getAllTokens()) if (a.isEmpty() || t.getName().contains(a)) sb.append(t.getName()).append("@").append(t.getX()/gs).append(",").append(t.getY()/gs).append(" L=").append(t.getLayer()).append(" vis=").append(t.isVisible()).append(" sz=").append(t.getFootprint(r.getZone().getGrid()).getName()).append(" own=").append(t.isOwner("Player1")).append("; ");
           log("tokens " + sb); }); break;
