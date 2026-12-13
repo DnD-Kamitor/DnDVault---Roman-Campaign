@@ -14,15 +14,15 @@ lang: nl
 **Wat vaststaat (log, 10 en 11 dec):** laatste sessie. De groep heeft al gekozen: de speer wordt **vernietigd**. Er is
 één einde, in drie graden (Schoon, Duur, Bijna mislukt). Corruptie staat bij iedereen op 0. De kerker is de tempel van
 de oorlogsgod (voor Rome heet hij Mars), Janus staat alleen op de drempel. De kerker is grotendeels leeg: geen gevechten
-buiten J en F. Aan tafel: Iris, Julia Jana, Tanit, Rivia, Ursula (Brian speelt niet). Level 7.
+buiten J en F. Aan tafel: Julia Jana, Tanit, Rivia, Ursula (Iris en Brian spelen niet mee). Level 7.
 
 **Server starten:** File > Start Server. Het vinkje **Strict token ownership** moet aan staan (sinds 12 dec standaard aan in je instellingen). Zonder dat vinkje zien spelers bij hover HP/AC van NPC's en kunnen ze NPC's slepen.
 
 **Spelers één voor één laten verbinden** (opstarttest 13 dec): verbinden er twee tegelijk, dan kreeg de laatste een venster
 *An unexpected error has occurred* (NullPointerException, "zone is null"; zat ook al in de save van vóór 13 dec). Wacht tot *"Naam has connected"* in de chat
 staat voor de volgende verbindt. Komt het venster toch: speler klikt **Close** en verbindt zo nodig opnieuw (alleen verbonden: geen fout).
-De eerste klik in een paneel dat net open is, wordt soms gemist: gebeurt er niets, klik nog een keer.
-Bij het openen springt het venster **Melek's Simple 5e Manual** voor je scherm: sluit het (bij de spelers ook). Zij zien daarna **zwart** tot
+De eerste klik in een paneel dat net open is, of na een klik in het **andere** paneel, kiest vaak alleen het venster. Kijk of er een regel in de chat komt; zo niet, klik nog een keer.
+Het venster *Melek's Simple 5e Manual* opent niet meer vanzelf (de link staat nog in de chat). De spelers zien bij de start **zwart** tot
 je `players to the North Grove` klikt. Dat is normaal.
 
 **MapTool:** open `s7_finale_v3.cmpgn` (niet `15nov`, niet `3nov`). Twee GM-knoppen, groep **S7**:
@@ -33,7 +33,9 @@ je `players to the North Grove` klikt. Dat is normaal.
   van het ploeg-pad staan apart, onder *Only after they found it themselves*.
 - **`S7 Ritual panel`**: zoals je het kent (hartslag, Spanning, sabotage, ritueelstap, gaven, portal). Knopnamen in dit boek staan er
   letterlijk. **Show players room** verschuift alleen het beeld: staat er geen PC in die kamer, dan zien ze zwart. Gebruik dan
-  **Move the party there + show** (K, J, I, H, M, N, `B (only after F)`, en `J, at the threshold` voor Janus).
+  **Move the party there + show** (K, J, I, H, M, N, `B (only after F)`, en `J, at the threshold` voor Janus). Dit paneel opent **over**
+  S7 Tonight: sluit het na gebruik, of schuif het ernaast.
+- **Een geweigerde knop verandert niets:** zegt de chat *nothing moved*, dan blijven scène, klok, plaatje en het beeld van de spelers zoals ze waren.
 - **Speler valt uit of verbindt opnieuw:** hij komt op een zwart scherm terug. Klik bovenin S7 Tonight `players see black? players to the party`:
   iedereen kijkt dan weer naar de groep, op welke kaart die ook staat. Zelfde knop als je de save na een pauze opnieuw opent.
 - **Portals kijken waar de groep staat.** Staat niemand op de vertrekplek, dan gebeurt er niets en krijg je in de chat een regel met
@@ -823,7 +825,7 @@ vraagt; Religion/History DC 13 of Tanit.)
 **MapTool:** S7 Tonight rij 5 `party to J` (zet ze aan de westkant van de hal). Token **Vercingetorix, Bound**: knoppen
 `Champion's Duel`, `Dread Spatha (×3 Multiattack)` (één klik = één aanval), `Parry (reaction)`. De vier vuurschalen (**Fire-bowl, east/south/west/north (J4)**, midden
 op elke wand): knop `Light the bowl`. Een brandende schaal krijgt een oranje rand, goud als de vier in de goede
-volgorde branden; daarna doen extra klikken niets. Opnieuw beginnen: `Sun-Path reset` (token S7 Tension of het paneel).
+volgorde branden. Nog een klik op een brandende schaal doet niets (alleen jij ziet een regel). Opnieuw beginnen: `Sun-Path reset` (token S7 Tension of het paneel).
 
 **Het zonnewapen (nodig om hem te laten sterven), drie wegen:**
 1. De Belatucadrus/Grannus-zegen uit sessie 6 (als die er is).
@@ -999,7 +1001,7 @@ opengehouden. Hij is een **bondgenoot**, gevangen.
 de naam: zie stuk 1.)
 
 **MapTool:** paneel `J, at the threshold` (zet de groep voor de opening; ze kijken naar binnen maar kunnen er niet door), dan
-`Onthul: Janus (drempel)`. Mag de groep door: Janus-knop `Open the threshold (removes seal)` (weer dicht: `Close the threshold (seal back)`), of direct het portal naar de Rode Hal. Knop `Voice: Threshold of Janus` toont de vraag hierboven. Zijn token-beschrijving
+`Onthul: Janus (drempel)`. Mag de groep door: Janus-knop `Open the threshold (removes seal)` (weer dicht: `Close the threshold (seal back)`; dat weigert zolang er een PC in de opening staat), of direct het portal naar de Rode Hal. Knop `Voice: Threshold of Janus` toont de vraag hierboven. Zijn token-beschrijving
 kan nog de oude tekst hebben: lees uit dit boek.
 
 **Zijn vraag is raad, geen test.** Een eerlijk antwoord (een naam, of "we weten het nog niet, maar iemand zal staan"):
@@ -1136,7 +1138,7 @@ oorlogsgod en zijn wolven slaan. Geen extra monsters.
 
 **Initiatief** zodra iemand de box of een winch aanraakt, of de oorlogsgod aanvalt. MapTool: zet Mars op fase 1
 (`Mars phase 1: chains loose`). T2 staat in v3 al **uit** (4 spelers, 3 pilums; check met GM); met Brian erbij: `Tuning T2 on (4 pilums)`.
-Klik je fase 3 terwijl er nog geen vier winches vastzitten of stap 2 nog niet bereikt is, dan waarschuwt de chat alleen jou.
+Klik je fase 3 terwijl er nog geen vier winches vastzitten of stap 2 nog niet bereikt is, dan gebeurt er niets en krijg alleen jij een regel, met de link `do it anyway`.
 In het paneel: `Tension` op de startwaarde, dan pas sabotage `apply now` (bij Spanning 0 doet die knop niets), **Ritual step** `next` bij elke klare stap.
 
 **Startwaarde Spanning (+1 per bron):** Thusnelda's bloed op de steen · speer op de stenen gelegd · koopje aangenomen ·
@@ -1294,8 +1296,8 @@ In MapTool heet het token **Mars**. In de vertelling: **de oorlogsgod**; alleen 
   kan / B hem zelf dichtdoen / C zelf de post nemen. Op het ploeg-pad: haar licht wijst de voor.
 - **Ursula ●:** de gereinigde bijl en de slag (aambeeld-pad), of vooraan aan de ploeg.
 
-**Lore-extra's F en G:** F1 de rand met namen (mars_01, na Religion of History DC 13) · F2 de winches (caesar_01, open;
-knoppen `Lore: link to players` en `Lore: tier 2 on/off`) · F3 de ijzeren zetel (keepers_01, open) · G1 de kist
+**Lore-extra's F en G:** de rand met namen (F1; mars_01, na Religion of History DC 13) · de winches (geen code; caesar_01, open;
+knoppen `Lore: link to players` en `Lore: tier 2 on/off`) · de ijzeren zetel (F3; keepers_01, open) · G1 de kist
 (keepers_02) · G3 de tabletten (storeman_01, na History DC 13).
 
 **Schrappen bij uitloop:** niets in het ritueel zelf. Om 3:25 geldt A4, punt 1. Is er geen tijd voor het ploeg-pad in
@@ -1439,7 +1441,7 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
 
 ## E. Vóór zondag in MapTool (kort) {#e}
 
-- **Drie saves: speel met v3.** `s7_finale_v3.cmpgn` (13 dec, 91 MB, md5 `990e7247`) = v2 plus:
+- **Drie saves: speel met v3.** `s7_finale_v3.cmpgn` (13 dec, 91 MB, md5 `4f912e08`) = v2 plus:
   **S7 Tonight**-paneel, negen plaatjes voor de spelers, plaatjes voor Hild [voorstel, check met GM] en de twee wolven, en deze reparaties:
   - Het **drempelzegel** werkte in v2 niet (spelers liepen zo langs Janus). Nu houdt het lopen tegen; ze zien Janus wel staan.
   - **HP van de PC's:** het blad toonde oude getallen (Julia 38 in plaats van 52) en een Long Rest zou haar op 38 zetten. Nu goed:
@@ -1458,15 +1460,22 @@ De drie vragen aan de spelers (Myling's Rest, Hild's lied, de raadsels van het b
   **Jij beslist nog:** de **Myling** staat zichtbaar naast de groep in het noordelijk woud (verbergen?) · het blad toont **level 4/5** terwijl ze 7 zijn
   (niet aangepast) · elke speler kan elk PC-token slepen (handig bij uitval; per speler vastzetten kan).
 
-  Getest met GM + één spelerclient: de nieuwe knoppen geklikt, alle negen plaatjes bij de speler gezien, zegel met de muis
-  geprobeerd (dicht en open), opslaan en heropenen. **Niet getest:** vier spelers tegelijk, geluid in deze save, jouw eigen computer.
+  **Testronde 2 (13 dec), hersteld:** een geweigerd portal of `party to` laat scène, klok en plaatje met rust en toont de tempelkaart niet meer
+  te vroeg · `Mars phase 3` te vroeg: alleen jij ziet het · winch of vuurschaal dubbel klikken geeft de spelers geen tweede regel · `Close the
+  threshold` sluit niemand in · de ijzeren zetel past in het beeld van de Rode Hal · de handleiding opent niet meer vanzelf · zes dwaallichten tussen
+  het noordelijk woud en het dorp staan verborgen op de GM-laag [check met GM] · de drie nissen in K dragen alle drie `K3`, zonder letter van de rune
+  [voorstel, check met GM]. **Jij beslist nog:** de hoofdmannen heten bij hover *Chieftain Wraith 1* en *2* (andere naam? dan moet de
+  `Onthul`-knop mee). In het dorp loopt een dunne donkere lijn over de kaart; alleen cosmetisch, zo gelaten.
+
+  Getest op één computer met een GM en **vier spelerclients** (ronde 2); de reparaties hierboven daarna met een GM en één spelerclient.
+  **Niet getest:** jouw eigen computer, echt geluid, en verbinden via internet.
 - **Geluid (hoeft niet, uit in v3):** zet de wav-bestanden in één map en typ één keer in de chat, met jouw pad en een `/` aan het eind:
   `[h: setLibProperty("sndBase", "file:///PAD/", "Lib:ShadowOfMars")]`. Standaard hoort alleen jij het. De clips *plough path only* verraden het ploeg-pad.
 - **De vorige saves:** `s7_finale_v2.cmpgn` = Rode Hal, levend dorp, extra paneelknoppen, zonder het bovenstaande.
   `s7_finale.cmpgn` = de vorige versie, **onaangeraakt** (kopie: `s7_finale_SAFE_r23_20261213.cmpgn`, alleen-lezen). Bevalt v2
   niet, open dan gewoon de oude; daar speel je het ritueel in de kleine kamer F en vertel je het dorp.
   Getest in MapTool met een GM én een aparte spelerclient: alle drie de nieuwe portals, speren aan/uit, vier kettingen → fase 2,
-  rode gloed, voor, lore-kliks, reset. **Niet getest:** met vier spelers tegelijk, en met de hand tegen de muren van de hal lopen.
+  rode gloed, voor, lore-kliks, reset. **Niet getest:** in v2 zelf: met vier spelers tegelijk (in v3 wel gedaan), en met de hand tegen de muren van de hal lopen.
 
 - **Plaatjes en Mars-uiterlijk (md5 `c80e16bb`):** geen monster meer met alleen letters: boogschutters,
   speerdragers, hobgoblins, goblin en ogers (kaarten *attack* en *Fort Vindula*) hebben echte plaatjes; Janus in S7 toont het

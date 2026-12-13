@@ -69,7 +69,7 @@ la = [msub(mars, "Divine Pilum", "/me ", "/me " + KNOT), msub(mars, "Divine Pilu
       msub(mars, "War Cry", ', "gm")]draws a breath that makes the chains shiver.', ', "gm")][h, if(r >= 5): broadcast("<i>Mars draws a breath that makes the chains shiver.</i>")]')]
 for lab in ("the armoured god", "the armoured giant", "the burning giant"):
     la.append(msub(mars, "Look: " + lab, f'[r: "Mars now shows: {lab}."]', f'[h: broadcast("Mars now shows: {lab}.", "gm")]'))
-la += [append(mars, x) for x in ("Mars phase 1: chains loose", "Mars phase 2: chains locked", "Mars phase 3: bloodline severed")]
+la += [append(mars, x) for x in ("Mars phase 1: chains loose", "Mars phase 2: chains locked")]   # phase 3: section 11
 setop("Mars", HALL, macrosub=la)
 
 # 4. Tension: grade per path as in the book
@@ -86,7 +86,7 @@ setop("S7 Tension", HALL, macrosub=sub + [append(ten, "Sun-Path reset")],
 # 5. winches and fire-bowls refresh the open panels
 for c in ("NW", "NE", "SW", "SE"):
     t = one("Chain Winch " + c, HALL)
-    setop(t["name"], HALL, macrosub=[append(t, "Lock chain"), append(t, "Unlock chain")])
+    setop(t["name"], HALL, macrosub=[append(t, "Unlock chain")])   # Lock chain: section 11
 for c in ("east", "south", "west", "north"):
     t = one(f"Fire-bowl, {c} (J4)", HALL)
     setop(t["name"], HALL, macrosub=[append(t, "Light the bowl")])
@@ -197,13 +197,10 @@ assert len(old) == 1
 old[0]["macrosub"] = [e for e in old[0]["macrosub"] if e["label"] != "Sun-Path reset"]
 setop("S7 Tension", HALL, macrosub=[swap(ten, "Sun-Path reset", f'[h, macro("bowl@lib:{NS}"): "R"]' + REFRESH),
                                     msub(ten, "Tension reset (0)", "[h: t = 0]", f'[h: t = 0][h: setLibProperty("SabApplied", 0, "{R.LIB}")]')])
-W4 = '[h: w4 = 0][h, foreach(w, "Chain Winch NW,Chain Winch NE,Chain Winch SW,Chain Winch SE"): w4 = w4 + getState("Restrained", findToken(w))]'
-setop("Mars", HALL, props={"MarsT2": "0"}, macrosub=[msub(mars, "Mars phase 3", '[h: setProperty("MarsFase", 3)]', '[h: setProperty("MarsFase", 3)]' + W4 +
-      f'[h: rs = getLibProperty("RitStep", "{R.LIB}")][h, if(rs == ""): rs = 0][h, if(w4 < 4 || number(rs) < 2): broadcast("<b>Check</b>: phase 3 is on, but " + w4 + "/4 winches are locked and the ritual step is " + rs + ". Too early? Click Mars phase 1 or 2.", "gm")]')])
+setop("Mars", HALL, props={"MarsT2": "0"})
 for c in ("NW", "NE", "SW", "SE"):
     t = one("Chain Winch " + c, HALL)
-    setop(t["name"], HALL, macrosub=[msub(t, "Lock chain", 'if(n == 4, " | Mars set to phase 2', 'if(go, " | Mars set to phase 2'),
-          msub(t, "Unlock chain", '(Mars phase is NOT changed back automatically).", "gm")',
+    setop(t["name"], HALL, macrosub=[msub(t, "Unlock chain", '(Mars phase is NOT changed back automatically).", "gm")',
           '(Mars phase is NOT changed back automatically). " + if(number(getProperty("MarsFase", findToken("Mars"))) == 2, "Click: " + macroLink("Mars phase 1: chains loose", "tact@lib:' + NS
           + '", "none", json.set("{}", "a", "tm", "v", "BloodOmenss|Mars|Mars phase 1: chains loose")), ""), "gm")')])
 # the threshold seal is moved aside, not deleted, so it can be closed again (its wall moves along with the token)
@@ -211,9 +208,26 @@ jan = one("Janus", HALL)
 SEAL = '[h: s = findToken("Threshold Seal (J-F)")]'
 setop("Janus", HALL, macrosub=[swap(jan, "Open the threshold (removes seal)", SEAL + '[h, if(s != ""): moveToken(30, 46, 0, s)][h: broadcast(if(s == "", "Threshold already open.", "<b>Janus steps aside.</b> The way into F is open."), "gm")]')],
       macros=[{"label": "Close the threshold (seal back)", "trusted": True, "group": [m for m in jan["macros"] if m["label"].startswith("Open the threshold")][0]["group"],
-               "command": SEAL + '[h, if(s != ""): moveToken(14, 19, 0, s)][h: broadcast(if(s == "", "There is no seal token.", "<b>The threshold is closed</b> again."), "gm")]'}])
+               "command": SEAL + f'[h, macro("pcin@lib:{NS}"): "{HALL}|14|19|15|20"][h: in = macro.return][h, if(s != "" && in == 0): moveToken(14, 19, 0, s)]'   # the wall covers these cells: a PC inside would be stuck
+               '[h: broadcast(if(s == "", "There is no seal token.", if(in > 0, "<b>Not closed</b>: a PC stands in the opening and would be stuck. Move that token first, then click again.", "<b>The threshold is closed</b> again.")), "gm")]'}])
 setop("Threshold Seal (J-F)", HALL, gmNotes="Invisible wall across the opening J to the threshold. Players can look through (they must see Janus), not walk through. "
       "Buttons on Janus: 'Open the threshold (removes seal)' moves this token aside (to 30,46), 'Close the threshold (seal back)' puts it back.")
+
+# ---- 11. test round 2 (13 Dec)
+import build_s7_finale as B  # noqa: E402  (marker_png: own artwork)
+for c in ("NW", "NE", "SW", "SE"):
+    t = one("Chain Winch " + c, HALL)
+    setop(t["name"], HALL, macrosub=[swap(t, "Lock chain", f'[h, macro("lock@lib:{NS}"): "{c}"]')])
+setop("Mars", HALL, macrosub=[swap(mars, "Mars phase 3: bloodline severed", f'[h, macro("mars3@lib:{NS}"): ""]')])
+for n in ("Will-o-Wisp", "Will-o-Wisp 1", "Will-o-Wisp 7", "Will-o-Wisp 8", "Will-o-Wisp 9", "Will-o-Wisp 10"):
+    setop(n, FORT, **HIDE)                                      # [check with GM] left over from an earlier session, between the North Grove and the village
+K3 = OUT.resolve().with_name("marker_K3.png")
+K3.write_bytes(B.marker_png("K3", (40, 28, 20, 255), (214, 170, 80, 255)))   # [proposal, check with GM] the old markers K3F, K3O, K3T showed the first letter of each rune
+for n in ("Niche, cattle rune (K3)", "Niche, house rune (K3)", "Niche, arrow rune (K3)"):
+    setop(n, HALL, img=str(K3))
+help_ = one("Lib:Simple5eHelp", LIB)                            # the manual no longer opens by itself; its link is still in the chat
+OFF = '[h: "S7: no window at the start"]'
+setop("Lib:Simple5eHelp", LIB, macrosub=[msub(help_, "onCampaignLoad", "[macro(vGMMacroLink):\"\"]", OFF), msub(help_, "onCampaignLoad", "[macro(vPlayerFirstMacroLink):\"\"]", OFF + " ")])
 
 OUT.write_text(json.dumps(ops, indent=1, ensure_ascii=False), encoding="utf-8")
 print(len(ops), "ops")

@@ -22,6 +22,7 @@ ROOMS = {"K": (6, 18), "J": (13, 17), "F": (55, 23), "I": (27, 18), "H": (24, 23
 HALL_IN = [(54, 12), (55, 12), (53, 13), (56, 13), (54, 14)]                # inside the bronze doors, north side
 VILLAGE_IN = [(249, 33), (250, 33), (249, 34), (250, 34), (251, 34)]        # the lane from the North Grove
 SOUTH_GROVE_IN = [(238, 57), (239, 57), (238, 58), (239, 58), (240, 58)]    # north edge of the stone ring
+HALL_VIEW = (54, 23, 0.28)   # players' view of the Red Hall (cell, cell, zoom): doors and iron seat both fit in a 1900 x 1060 window with the chat open
 SPEARS = ["Village spear %d" % i for i in range(1, 7)]
 CHAINS = ["Chain of oath " + c for c in ("NW", "NE", "SW", "SE")]
 SABOTAGE = [("K", "K bones: no Summon the Fallen"), ("I", "I pump stilled (Rivia) or pillar burned: -1 Tension"),
@@ -134,7 +135,7 @@ def ritual_mts():
     """The GM panel (frame5). Every link calls ract@lib, which acts and redraws this panel."""
     L = ['[h: assert(isGM(), "S7 ritual panel: GM only.", 0)]'] + _state_lines()
     L.append('[h: steps = "' + ",".join(STEPS) + '"]')
-    L.append('[h: p = "<html><head><title>S7 Ritual</title><style>a{color:#ffcc66;}</style></head><body style=\'background:#1d1512;color:#eadbc0;font-family:sans-serif;font-size:11px;padding:4px\'>"]')
+    L.append('[h: p = "<html><head><title>S7 Ritual</title><style>a{color:#ffcc66;}</style></head><body style=\'background:#1d1512;color:#eadbc0;font-family:sans-serif;font-size:11px;padding:4px\'><i>No reaction? Click again: the first click after another window only selects this one. Close this panel after use.</i><br>"]')
     # heartbeat
     L.append('[h: p = p + "<b>Heartbeat</b> (overlay + red light from F): now " + if(hb < 0, "OFF", "phase " + hb) + "<br>"]')
     hbl = " + \" \" + ".join(link(lbl, "hb", v) for lbl, v in (("off", -1), ("0 slow", 0), ("1 fast", 1), ("2 double", 2), ("3 silence", 3)))
@@ -160,7 +161,7 @@ def ritual_mts():
         key = "Gift" + g.replace(" ", "")
         L.append('[h: u = getProperty("' + key + '", tid, "' + MAP + '")]')
         L.append('[h: p = p + if(u == 1, "<s>" + "' + g + '" + "</s>", ' + link(g + " (" + who + ")", "gift", g) + ') + " "]')
-    L.append('[h: p = p + " " + ' + link("reset gifts", "giftreset", "") + ' + "<hr>"]')
+    L.append('[h: p = p + " " + ' + link("reset gifts", "giftreset", "") + ' + "<br><i>Each reset undoes only its own part. To replay the finale: close without saving, open the save again.</i><hr>"]')
     # portal and room view
     L.append('[h: p = p + "<b>Players see black?</b> " + ' + link("players to the party", "toparty", "") + ' + "<br>"]')
     L.append('[h: p = p + "<b>Portal</b> (moves the PC tokens, HP stays): " + ' + link("South Grove &rarr; skull hill", "portal", 1)
@@ -197,20 +198,18 @@ def ract_mts():
     L.append('[h: force = json.get(macro.args, "f")][h: inbox = 1]')
     L.append('[h, if(box != "" && force != 1), code: {[h, macro("pcin@lib:' + NS + '"): box][h: inbox = macro.return]};{}]')
     L.append('[h, if(inbox == 0): broadcast("<b>Portal</b>: nobody stands " + listGet(box, 5, "|") + ", so nothing was moved. If you are sure: " + macroLink("move the party anyway", "ract@lib:' + NS + '", "none", json.set(macro.args, "f", 1)) + ".", "gm")]')
-    L.append('[h, if(inbox == 0): a = "none"]')
-    # a picture that is still open would cover the new scene
-    L.append('[h: tp = getLibProperty("TonPic", L)][h: mv = if(a == "portal" || a == "vportal" || a == "goroom", 1, 0)]')
-    L.append('[h, if(mv && tp != ""): execLink(macroLinkText("pic@lib:' + NS + '", "none", json.set("{}", "img", "", "cap", "")), 0, "all")][h, if(mv): setLibProperty("TonPic", "", L)]')
+    # moved = "" at the end means: the action did not happen (no PC moved). Then the scene marker, the clock and an open picture stay as they were.
+    L.append('[h: moved = "-"][h, if(inbox == 0): moved = ""][h, if(inbox == 0): a = "none"]')
     # players with a black screen (start of the evening, after a reconnect): show them the first PC token on the map where the party is
     L.append('[h: pm = ""][h: px = 0][h: py = 0]')
     L.append('[h, if(a == "toparty"), code: {[h, foreach(n, "' + ",".join(PCS) + '"), code: {[h: i1 = findToken(n, ' + M + ')][h: i2 = findToken(n, "' + FORT + '")]'
              '[h: hm = if(i1 != "", ' + M + ', "' + FORT + '")][h: hid = if(i1 != "", i1, i2)]'
              '[h, if(pm == "" && hid != ""): px = getTokenX(0, hid, hm)][h, if(pm == "" && hid != ""): py = getTokenY(0, hid, hm)][h, if(hid != "" && pm == ""): pm = hm]}]};{}]')
-    L.append('[h: pz = 0.45][h, if(pm == ' + M + ' && px >= 40): pz = 0.3][h, if(pz == 0.3): py = 20][h, if(pz == 0.3): px = 54]')
+    L.append('[h: pz = 0.45][h, if(pm == ' + M + ' && px >= 40): pz = ' + str(HALL_VIEW[2]) + '][h, if(pz == ' + str(HALL_VIEW[2]) + '): py = ' + str(HALL_VIEW[1]) + '][h, if(pz == ' + str(HALL_VIEW[2]) + '): px = ' + str(HALL_VIEW[0]) + ']')
     L.append('[h, if(pm != ""), code: {[h: setMapVisible(1, pm)][h: setCurrentMap(pm)][h: exposePCOnlyArea(pm)]'
              '[h: execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", pm, "x", px, "y", py, "z", pz)), 0, "all")][h: cm = pm]'
              '[h: broadcast("<b>View</b>: everyone looks at the party on " + pm + ".", "gm")]};{}]')
-    L.append('[h, if(a == "toparty" && pm == ""): broadcast("<b>View</b>: no PC tokens found.", "gm")]')
+    L.append('[h, if(a == "toparty" && pm == ""): broadcast("<b>View</b>: no PC tokens found.", "gm")][h, if(a == "toparty" && pm == ""): moved = ""]')
     # heartbeat + red light
     L.append('[h: rid2 = findToken("S7 Red Glow hall", ' + M + ')][h: rids = if(rid2 == "", rid, rid + "," + rid2)]')
     L.append('[h, if(a == "hb"), code: {'
@@ -270,23 +269,23 @@ def ract_mts():
              '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", "' + FORT + '", "x", x0, "y", y0)), 0, "all")]'
              '[h: broadcast("<b>Portal</b> South Grove to skull hill: " + if(moved == "", "<b>no PC tokens found on ' + FORT + '; nothing moved, views unchanged.</b>", moved), "gm")]};{}]')
     L.append('[h, if(a == "portal" && v == "2"), code: {'
-             '[h: setCurrentMap("' + FORT + '")][h: cells = "' + kk + '"][h: i = 0][h: moved = ""][h: setMapVisible(1, ' + M + ')]'
+             '[h: setCurrentMap("' + FORT + '")][h: cells = "' + kk + '"][h: i = 0][h: moved = ""]'
              '[h, foreach(n, "' + pcs + '"), code: {[h: id = findToken(n, "' + FORT + '")]'
              '[h: c = listGet(cells, i, ";")][h: i = i + 1]'
              '[h, if(id != ""): moveTokenToMap(id, ' + M + ', number(listGet(c, 0, ":")), number(listGet(c, 1, ":")))]'
              '[h, if(id != ""): moved = listAppend(moved, n)]}]'
              '[h: x0 = number(listGet(listGet(cells, 0, ";"), 0, ":"))][h: y0 = number(listGet(listGet(cells, 0, ";"), 1, ":"))]'
-             '[h, if(moved != ""): exposePCOnlyArea(' + M + ')]'
+             '[h, if(moved != ""): setMapVisible(1, ' + M + ')][h, if(moved != ""): exposePCOnlyArea(' + M + ')]'
              '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", x0, "y", y0)), 0, "all")]'
              '[h: broadcast("<b>Portal</b> skull hill to K: " + if(moved == "", "<b>no PC tokens found on ' + FORT + '; nothing moved, views unchanged.</b>", moved), "gm")][h: cm = ' + M + ']};{}]')
     # v2 portals: village, South Grove, Red Hall. PCs are taken from whichever of the two maps they are on.
     for code, target, cells, zoom, name in (("V", FORT, VILLAGE_IN, 0.4, "North Grove to the village"), ("S", FORT, SOUTH_GROVE_IN, 0.45, "the village to the South Grove"),
-                                            ("H", MAP, HALL_IN, 0.3, "through the doors of Janus, into the Red Hall")):
+                                            ("H", MAP, HALL_IN, HALL_VIEW[2], "through the doors of Janus, into the Red Hall")):
         other = MAP if target == FORT else FORT
         cs = ";".join(f"{x}:{y}" for x, y in cells)
         T, O = '"' + target + '"', '"' + other + '"'
         L.append('[h, if(a == "vportal" && v == "' + code + '"), code: {'
-                 '[h: setCurrentMap(' + T + ')][h: cm = ' + T + '][h: cells = "' + cs + '"][h: i = 0][h: moved = ""][h: setMapVisible(1, ' + T + ')]'
+                 '[h: setCurrentMap(' + T + ')][h: cm = ' + T + '][h: cells = "' + cs + '"][h: i = 0][h: moved = ""]'
                  '[h, foreach(n, "' + pcs + '"), code: {[h: id = findToken(n, ' + T + ')][h: id2 = ""][h, if(id == ""): id2 = findToken(n, ' + O + ')]'
                  '[h: c = listGet(cells, i, ";")][h: i = i + 1]'
                  '[h, if(id != ""): moveToken(number(listGet(c, 0, ":")), number(listGet(c, 1, ":")), 0, id)]'
@@ -294,8 +293,8 @@ def ract_mts():
                  '[h, if(id2 != ""): moveTokenToMap(id2, ' + T + ', number(listGet(c, 0, ":")), number(listGet(c, 1, ":")))]'
                  '[h, if(id2 != ""): setCurrentMap(' + T + ')]'
                  '[h, if(id != "" || id2 != ""): moved = listAppend(moved, n)]}]'
-                 '[h: x0 = number(listGet(listGet(cells, 0, ";"), 0, ":"))][h: y0 = number(listGet(listGet(cells, 0, ";"), 1, ":"))' + (' + 8' if code == "H" else ' + 7') + ']'
-                 '[h, if(moved != ""): exposePCOnlyArea(' + T + ')]'
+                 '[h: x0 = number(listGet(listGet(cells, 0, ";"), 0, ":"))][h: y0 = number(listGet(listGet(cells, 0, ";"), 1, ":"))' + (f' + {HALL_VIEW[1] - HALL_IN[0][1]}' if code == "H" else ' + 7') + ']'
+                 '[h, if(moved != ""): setMapVisible(1, ' + T + ')][h, if(moved != ""): exposePCOnlyArea(' + T + ')]'
                  '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + T + ', "x", x0, "y", y0, "z", ' + str(zoom) + ')), 0, "all")]'
                  '[h: broadcast("<b>Portal</b> ' + name + ': " + if(moved == "", "<b>no PC tokens found; nothing moved.</b>", moved), "gm")]};{}]')
     L.append('[h, if(a == "spears"), code: {[h: setLibProperty("SpearsOn", v, L)][h: setCurrentMap("' + FORT + '")][h: cm = "' + FORT + '"]'
@@ -316,20 +315,22 @@ def ract_mts():
     # room view
     rooms = ";".join(f"{r}:{x}:{y}" for r, (x, y) in ROOMS.items())
     # R13: BloodOmenss starts hidden from players (no spoiler of K before the portal); showing a room reveals the map
+    L.append('[h: onmap = 1][h, if(a == "look"), code: {[h, macro("pcin@lib:' + NS + '"): ' + M + ' + "|-999|-999|999|999"][h: onmap = macro.return]};{}]')
+    L.append('[h, if(onmap == 0): broadcast("<b>View</b>: no PC is in the temple yet, so the players were not sent there and the map stays hidden. Use the portal first.", "gm")][h, if(onmap == 0): moved = ""][h, if(onmap == 0): a = "none"]')
     L.append('[h, if(a == "look"), code: {[h: setMapVisible(1, ' + M + ')][h: rr = "' + rooms + '"][h: x0 = 0][h: y0 = 0]'
              '[h, foreach(e, rr, "", ";"), code: {[h, if(listGet(e, 0, ":") == v): x0 = number(listGet(e, 1, ":"))][h, if(listGet(e, 0, ":") == v): y0 = number(listGet(e, 2, ":"))]}]'
              '[h: rd = if(v == "F", 15, 4)][h, macro("pcin@lib:' + NS + '"): ' + M + ' + "|" + (x0 - rd) + "|" + (y0 - rd) + "|" + (x0 + rd) + "|" + (y0 + rd)][h: near = macro.return]'
-             '[h: args = json.set("{}", "map", ' + M + ', "x", x0, "y", y0)][h, if(v == "F"): args = json.set(args, "z", 0.3, "x", 54, "y", 20)]'
+             '[h: args = json.set("{}", "map", ' + M + ', "x", x0, "y", y0)][h, if(v == "F"): args = json.set(args, "z", ' + str(HALL_VIEW[2]) + ', "x", ' + str(HALL_VIEW[0]) + ', "y", ' + str(HALL_VIEW[1]) + ')]'
              '[h: execLink(macroLinkText("look@lib:' + NS + '", "none", args), 0, "all")]'
              '[h: broadcast("<b>View</b>: everyone looks at room " + v + "." + if(near == 0, " <b>No PC is near it: players may see black. Use Move the party there.</b>", ""), "gm")]};{}]')
     # v3: a view alone shows black when no PC stands in that room, so these links bring the party along (only tokens that are on this map)
     for code, cells in GOROOM.items():
         cs = ";".join(f"{x}:{y}" for x, y in cells)
         x0, y0 = {"T": (15, 20)}.get(code) or ROOMS[code]
-        L.append('[h, if(a == "goroom" && v == "' + code + '"), code: {[h: setMapVisible(1, ' + M + ')][h: cells = "' + cs + '"][h: i = 0][h: moved = ""]'
+        L.append('[h, if(a == "goroom" && v == "' + code + '"), code: {[h: cells = "' + cs + '"][h: i = 0][h: moved = ""]'
                  '[h, foreach(n, "' + pcs + '"), code: {[h: id = findToken(n, ' + M + ')][h: c = listGet(cells, i, ";")][h: i = i + 1]'
                  '[h, if(id != ""): moveToken(number(listGet(c, 0, ":")), number(listGet(c, 1, ":")), 0, id)][h, if(id != ""): moved = listAppend(moved, n)]}]'
-                 '[h, if(moved != ""): exposePCOnlyArea(' + M + ')]'
+                 '[h, if(moved != ""): setMapVisible(1, ' + M + ')][h, if(moved != ""): exposePCOnlyArea(' + M + ')]'
                  '[h, if(moved != ""): execLink(macroLinkText("look@lib:' + NS + '", "none", json.set("{}", "map", ' + M + ', "x", ' + str(x0) + ', "y", ' + str(y0) + ')), 0, "all")]'
                  '[h: broadcast("<b>Party to ' + ("the threshold" if code == "T" else "room " + code) + '</b>: " + if(moved == "", "<b>no PC tokens on this map yet (use the portal first); nothing moved.</b>", moved), "gm")]};{}]')
     # optional night switch: torch + sight Normal for the PCs on the map; restore on off
@@ -341,11 +342,15 @@ def ract_mts():
              '[h, if(id != "" && v == "0"): setSightType(getProperty("S7SightOrig", id, ' + M + '), id, ' + M + ')]'
              '[h, if(id != "" && v == "0"): setLight("D20", "Torch - 20", 0, id, ' + M + ')]}]'
              '[h: broadcast("<b>Night mode</b> " + if(v == "1", "ON: torches lit, sight Normal. Now set Map > Vision > Night by hand.", "OFF: sight restored, torches out. Set Map > Vision back to Off by hand."), "gm")]};{}]')
+    # the action succeeded: close a picture that would cover the new scene, and mark the scene of the S7 Tonight button (s) as current
+    L.append('[h: tp = getLibProperty("TonPic", L)][h: mv = if((a == "portal" || a == "vportal" || a == "goroom") && moved != "", 1, 0)]')
+    L.append('[h, if(mv && tp != ""): execLink(macroLinkText("pic@lib:' + NS + '", "none", json.set("{}", "img", "", "cap", "")), 0, "all")][h, if(mv): setLibProperty("TonPic", "", L)]')
+    L.append('[h: sc = json.get(macro.args, "s")][h, if(sc != "" && moved != ""): setLibProperty("TonCur", sc, L)]')
     L.append('[h, if(getCurrentMapName() != cm): setCurrentMap(cm)]')
     # S7 Tonight (13 Dec): its buttons pass q=1, so a click there does not pop up the old panel. If the old panel is open, it is redrawn.
     L.append('[h: s7q = json.get(macro.args, "q")][h: s7redraw = 1][h, if(s7q == 1): s7redraw = isFrameVisible("S7 Ritual")]')
     L.append('[h, if(s7redraw), code: {[h, macro("ritual@lib:' + NS + '"): ""]};{}]')
-    L.append('[h, if(s7q != 1 && isFrameVisible("S7 Tonight")), code: {[h, macro("tpush@lib:' + NS + '"): ""]};{}]')
+    L.append('[h, if((s7q != 1 || force == 1) && isFrameVisible("S7 Tonight")), code: {[h, macro("tpush@lib:' + NS + '"): ""]};{}]')
     return "\n".join(L) + "\n"
 
 
@@ -594,9 +599,9 @@ def tact_mts():
     ns = NS
     L = ['[h: assert(isGM(), "GM only.", 0)]'] + _ARGS + [
         '[h: a = json.get(ar, "a")][h: v = json.get(ar, "v")][h: sc = json.get(ar, "s")][h: L = "' + LIB + '"]',
-        '[h, if(sc != ""): setLibProperty("TonCur", sc, L)]',
+        '[h, if(sc != "" && a != "r"): setLibProperty("TonCur", sc, L)]',   # a == "r": ract@lib marks the scene, and only when the action happened
         # existing panel actions (ract@lib); q=1: do not pop up the old panel
-        f'[h, if(a == "r"), code: {{[h, macro("ract@lib:{ns}"): json.set("{{}}", "a", json.get(ar, "ra"), "v", json.get(ar, "rv"), "q", 1)]}};{{}}]',
+        f'[h, if(a == "r"), code: {{[h, macro("ract@lib:{ns}"): json.set("{{}}", "a", json.get(ar, "ra"), "v", json.get(ar, "rv"), "q", 1, "s", sc)]}};{{}}]',
         # existing GM buttons ("Onthul: ...")
         '[h, if(a == "gm"), code: {[h, macro(v + "@gm"): ""]};{}]',
         # same steps as the GM button "Onthul: ploegschaar (F9)"; that button may be edited by players, so MapTool does not let another macro run it with GM rights
@@ -718,18 +723,44 @@ def pcin_mts():
 def bowl_mts():
     """Fire-bowls in J. macro.args = E, S, W, N (light that bowl) or R (reset). The halo shows which bowls burn; gold when the path is complete."""
     return "\n".join(['[h: assert(isGM(), "GM only.", 0)][h: d = macro.args][h: t = findToken("S7 Tension")][h: sp = getProperty("SunPath", t)]',
-                      '[h: done = if(sp == "ESWN" && d != "R", 1, 0)][h: seq = if(d == "R", "", if(done, sp, sp + d))][h: ok = startsWith("ESWN", seq)][h: new = if(ok, seq, "")]',
+                      '[h: dup = if(d != "R" && sp != "ESWN" && indexOf(sp, d) >= 0, 1, 0)][h: done = if((sp == "ESWN" && d != "R") || dup, 1, 0)][h: seq = if(d == "R", "", if(done, sp, sp + d))][h: ok = startsWith("ESWN", seq)][h: new = if(ok, seq, "")]',
                       '[h: nm = json.set("{}", "E", "east", "S", "south", "W", "west", "N", "north")]',
                       '[h: setProperty("SunPath", new, t)]',
                       '[h, foreach(k, "E,S,W,N"), code: {[h: id = findToken("Fire-bowl, " + json.get(nm, k) + " (J4)")][h: lit = if(indexOf(new, k) >= 0, 1, 0)]'
                       '[h, if(id != ""): setHalo(if(new == "ESWN", "#FFD700", if(lit, "#FF6A00", "None")), id)]}]',
-                      '[h: g = if(d == "R", "reset.", if(done, "already complete, nothing changed.", if(!ok, "wrong order (" + seq + "): every bowl goes dark, start again.", if(seq == "ESWN", "<b>complete</b> (east, south, west, north).", seq + " so far, correct."))))]',
+                      '[h: g = if(d == "R", "reset.", if(dup, "the " + json.get(nm, d) + " bowl already burns, nothing changed (" + sp + " so far).", if(done, "already complete, nothing changed.", if(!ok, "wrong order (" + seq + "): every bowl goes dark, start again.", if(seq == "ESWN", "<b>complete</b> (east, south, west, north).", seq + " so far, correct.")))))]',
                       '[h: broadcast("<b>Sun-Path</b>: " + g, "gm")]',
                       '[h, if(d != "R" && !done): broadcast(if(ok, "<i>The " + json.get(nm, d) + " fire-bowl catches with a low roar.</i>", "<i>The " + json.get(nm, d) + " bowl flares, and every fire in the hall gutters out.</i>"))]']) + "\n"
+
+
+def lock_mts():
+    """Lock one chain winch (macro.args = NW, NE, SW, SE). 4/4 sets Mars to phase 2. A winch that is already locked: one line to the GM, nothing for the players."""
+    return "\n".join(['[h: assert(isGM(), "GM only.", 0)][h: c = macro.args][h: cm = getCurrentMapName()]' + f'[h, if(cm != "{MAP}"): setCurrentMap("{MAP}")]',
+                      '[h: id = findToken("Chain Winch " + c)][h: ch = findToken("Chain of oath " + c)][h: m = findToken("Mars")]',
+                      '[h: was = getState("Restrained", id)][h, if(was == 0): setState("Restrained", 1, id)]',
+                      '[h: n = 0][h, foreach(w, "Chain Winch NW,Chain Winch NE,Chain Winch SW,Chain Winch SE"): n = n + getState("Restrained", findToken(w))]',
+                      '[h: go = if(was == 0 && n == 4 && number(getProperty("MarsFase", m)) < 2, 1, 0)][h, if(go): setProperty("MarsFase", 2, m)][h, if(go): setProperty("AC", 16, m)]',
+                      '[h, if(was == 0): setHalo("#D4A017", id)][h, if(ch != ""): setVisible(1, ch)]',
+                      '[h: broadcast(if(was == 0, "", "Winch " + c + " was already locked, nothing changed. ") + "<b>Winches locked: " + n + "/4</b>" + if(go, " | Mars set to phase 2: AC 16, no Legendary Resistance, speed 0, Multiattack 2, 2 legendary.", ""), "gm")]',
+                      '[h, if(was == 0): broadcast("<i>The winch locks: the chain snaps taut.</i>")]',
+                      '[h, if(cm != getCurrentMapName()): setCurrentMap(cm)]', f'[h, macro("refresh@lib:{NS}"): ""]']) + "\n"
+
+
+def mars3_mts():
+    """Mars phase 3. Too early (not 4 winches, or ritual step below 2): only the GM hears it, with a link to do it anyway (f = 1)."""
+    return "\n".join(['[h: assert(isGM(), "GM only.", 0)]'] + _ARGS + _state_lines() + [
+        '[h: f = if(json.type(ar) == "OBJECT", json.get(ar, "f"), "")][h: early = if((wn < 4 || number(st) < 2) && f != 1, 1, 0)][h: again = if(number(mf) == 3, 1, 0)]',
+        f'[h, if(early && !again): broadcast("<b>Mars phase 3 was not switched on</b>: " + wn + "/4 winches are locked and the ritual step is " + st + " (it needs 4 and 2). The players saw nothing. If you are sure: " + macroLink("do it anyway", "mars3@lib:{NS}", "none", json.set("{{}}", "f", 1)) + ".", "gm")]',
+        '[h, if(again): broadcast("<b>Mars</b> is already in phase 3, nothing changed.", "gm")]',
+        '[h, if(!early && !again), code: {' + f'[h: cm = getCurrentMapName()][h, if(cm != "{MAP}"): setCurrentMap("{MAP}")]'
+        '[h: setProperty("MarsFase", 3, mid)][h: setProperty("AC", 16, mid)][h: setHalo("#CC0000", mid)]'
+        '[h: broadcast("<b>Mars phase 3</b>: AC 16, no LR, Multiattack 1, 1 legendary action, NO Divine Smite.", "gm")]'
+        '[h: broadcast("<i>Mars staggers as the old words unbind him.</i>")]'
+        '[h, if(cm != getCurrentMapName()): setCurrentMap(cm)]};{}]', f'[h, macro("refresh@lib:{NS}"): ""]']) + "\n"
 
 
 def extra_files():
     """Files that build_s7_finale.lore_mtlib() must add to the add-on, next to the ones it already writes."""
     pub = "library/mtscript/public/"
     return [(pub + "tonight.mts", tonight_mts()), (pub + "tstate.mts", tstate_mts()), (pub + "tpush.mts", tpush_mts()),
-            (pub + "tact.mts", tact_mts()), (pub + "ttok.mts", ttok_mts()), (pub + "tpic.mts", tpic_mts()), (pub + "tinit.mts", tinit_mts()), (pub + "pic.mts", PIC_MTS), (pub + "tsnd.mts", tsnd_mts()), (pub + "pcin.mts", pcin_mts()), (pub + "bowl.mts", bowl_mts()), (pub + "refresh.mts", refresh_mts())]
+            (pub + "tact.mts", tact_mts()), (pub + "ttok.mts", ttok_mts()), (pub + "tpic.mts", tpic_mts()), (pub + "tinit.mts", tinit_mts()), (pub + "pic.mts", PIC_MTS), (pub + "tsnd.mts", tsnd_mts()), (pub + "pcin.mts", pcin_mts()), (pub + "bowl.mts", bowl_mts()), (pub + "lock.mts", lock_mts()), (pub + "mars3.mts", mars3_mts()), (pub + "refresh.mts", refresh_mts())]
