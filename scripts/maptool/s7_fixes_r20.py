@@ -7,7 +7,8 @@ The doors are part of the third-party map image, so they cannot be deleted. Each
 patch token on the Object layer (visible, not snapping): a crop of the same map image taken from the floor right next to
 the door (chosen automatically as the side with the least wall and door colour), so the opening reads as an open passage.
 The patches are cut at build time from the map asset inside the save (no map pixels are stored in this repo); positions
-are in DOORS below (MapTool px, 5 px margin). Append-only, so XStream links stay valid. Idempotent (skips if present).
+are in DOORS below (render px, 5 px margin); tokens are placed shifted by the map token's anchor
+(75, 39), because MapTool draws the map image shifted by its anchor and cmpgn_render.py does not. Append-only, so XStream links stay valid. Idempotent (skips if present).
 """
 import io
 import re
@@ -72,8 +73,9 @@ def patch(s, log, B, src_zip):
     name = [n for n in zf.namelist() if n.startswith(f"assets/{md5}.")][0]
     bg = Image.open(io.BytesIO(zf.read(name)))
     entries = []
+    ax, ay = int(f("anchorX")), int(f("anchorY"))  # MapTool draws the map image shifted by its anchor
     for i, mx, my, mw, mh, png in patches(bg, f("x"), f("y"), f("scaleX"), f("scaleY")):
-        e = B.plain_token(f"Door patch {i + 1}", png, f"s7_door_patch_{i + 1}", mx, my, "OBJECT", True, "",
+        e = B.plain_token(f"Door patch {i + 1}", png, f"s7_door_patch_{i + 1}", mx + ax, my + ay, "OBJECT", True, "",
                           "Covers a door painted into the map image (GM removed the doors, 12 Dec). Do not delete.", size=mw)
         e = re.sub(r"<height>\d+</height>", f"<height>{mh}</height>", e, count=1)
         e = re.sub(r"<isoHeight>\d+</isoHeight>", f"<isoHeight>{mh}</isoHeight>", e, count=1)
