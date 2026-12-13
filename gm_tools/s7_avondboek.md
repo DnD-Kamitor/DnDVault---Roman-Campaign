@@ -34,7 +34,8 @@ je `players to the North Grove` klikt. Dat is normaal.
 - **`S7 Ritual panel`**: zoals je het kent (hartslag, Spanning, sabotage, ritueelstap, gaven, portal). Knopnamen in dit boek staan er
   letterlijk. **Show players room** verschuift alleen het beeld: staat er geen PC in die kamer, dan zien ze zwart. Gebruik dan
   **Move the party there + show** (K, J, I, H, M, N, `B (only after F)`, en `J, at the threshold` voor Janus).
-  Staat er al iemand in de Rode Hal, dan vraagt die knop eerst om bevestiging (link `move the party anyway` in de chat). Dit paneel opent **over**
+  Staat er al iemand in de Rode Hal, dan vraagt die knop eerst om bevestiging (link `move the party anyway` in de chat).
+  Voor `B (only after F)` is dat dus altijd zo: klik de link. Dit paneel opent **over**
   S7 Tonight: sluit het na gebruik, of schuif het ernaast.
 - **Een geweigerde knop verandert niets:** zegt de chat *nothing moved*, dan blijven scène, klok, plaatje en het beeld van de spelers zoals ze waren.
 - **Speler valt uit of verbindt opnieuw:** hij komt op een zwart scherm terug. Klik bovenin S7 Tonight `players see black? players to the party`:
