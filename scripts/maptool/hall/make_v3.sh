@@ -22,6 +22,7 @@ python3 "$H/build_v3.py" "$ART" "$W/v2state.json" "$W/ops_v3.json"
 qg "ops $W/ops_v3.json"; wg; qg "save $W/v3.cmpgn"; wg
 lg 6
 cd "$W"; grep "^QA ops" sbuild/sb_gm/stdout.log; [ "$(grep -c "^QA ops ok" sbuild/sb_gm/stdout.log)" = 2 ] || { echo "ops failed"; exit 1; }
-python3 "$M/cmpgn_inspect.py" --check v3.cmpgn > check.txt && grep -iE "check|missing|broken|fail" check.txt | head -20
+python3 "$M/cmpgn_inspect.py" --check v3.cmpgn > check.txt || { tail -20 check.txt; exit 1; }
+grep "MISSING" check.txt; grep -q "0 MISSING, 0 BROKEN" check.txt || { echo "assets broken"; exit 1; }
 [ "$(stat -c %s v3.cmpgn)" -lt 130000000 ] || { echo "too big"; exit 1; }
 cp v3.cmpgn "$OUT"; md5sum "$OUT"; ls -l "$OUT"
